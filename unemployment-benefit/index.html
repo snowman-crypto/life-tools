@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
-<title>2027 실업급여 하한 역전 판독기 | 포핑거</title>
+<title>2027 실업급여 하한 역전 판독기</title>
 <meta name="description" content="2027년 이직자의 실업급여 하한 68,480원과 현행 상한 68,100원 역전 구간을 판독하고, 1일 구직급여, 소정급여일수, 총 예상액, 신청 D-day와 180일 체크리스트를 계산합니다.">
 <style>
 /* ============================================================
@@ -338,6 +338,7 @@ button{ -webkit-tap-highlight-color: transparent; }
 .btn:active{ transform:translateY(1px); }
 .btn-primary{ background:var(--btn); color:var(--btn-ink); border:1px solid var(--btn); }
 .cta-note{ margin:10px 0 0; font-size:.74rem; color:var(--muted); line-height:1.5; }
+.stibee-cta{ border-color:var(--a-line); }
 
 /* ---------- 접힘 설명 (<details>) ---------- */
 details.more{
@@ -736,6 +737,13 @@ details.more > .pills{ margin:10px 12px; }
     <p>주 5일 근무자의 6개월은 156일이라 180일까지 24일이 모자라요. 피보험단위기간을 셈하는 방법과 이직확인서에서 내 숫자를 확인하는 법을 글에 정리해 뒀어요.</p>
     <a class="btn btn-primary" id="cta-guide" href="https://fourfinger.tistory.com/133?utm_source=calc_d2" data-utm-source="calc_d2" target="_blank" rel="noopener">실업급여 180일 계산 글 보기</a>
     <p class="cta-note" id="cta-note">기준일 2026-12-21. 실제 수급 자격과 금액은 고용센터 최종 심사 기준이며 2027년 최대(상한)액은 미고시 상태입니다. 이 계산기는 참고용 추정치이고 법적 효력이 없어요.</p>
+  </section>
+
+  <!-- 7. 스티비 구독 CTA -->
+  <section class="card cta stibee-cta" id="stibee-cta" aria-labelledby="stibee-cta-title">
+    <h2 id="stibee-cta-title">바뀌는 기준 알림 받기</h2>
+    <p>2027 실업급여와 생활금융 기준 변경 소식을 이메일로 보내 드려요. 버튼을 누르면 새 창에서 스티비 구독 폼이 열려요.</p>
+    <a class="btn btn-primary" id="stibee-cta-btn" href="https://page.stibee.com/subscriptions/537659" target="_blank" rel="noopener noreferrer" data-utm-source="calc_d2">무료 체크리스트 받기</a>
   </section>
 
 </main>
