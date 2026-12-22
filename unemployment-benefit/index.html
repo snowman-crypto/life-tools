@@ -4,89 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <title>2027 실업급여 하한 역전 판독기</title>
 <meta name="description" content="2027년 이직자의 실업급여 하한 68,480원과 현행 상한 68,100원 역전 구간을 판독하고, 1일 구직급여, 소정급여일수, 총 예상액, 신청 D-day와 180일 체크리스트를 계산합니다.">
 <style>
 /* ============================================================
-   포핑거 D 2호 2027 실업급여 하한 역전 + 신청 D-day 판독기
-   단일 파일 / 외부 CDN 없음 / 모바일 우선 / 라이트, 다크 대응
+   포핑거 D 2호 2027 실업급여 하한 역전 판독기
+   토스 스타일 UX 다이어트 / 단일 파일 / 외부 CDN 없음
    ============================================================ */
 :root{
   color-scheme: light;
-  --bg:#eef2f7;
-  --bg-grad: radial-gradient(1100px 480px at 50% -120px, #d8e2ef 0%, rgba(238,242,247,0) 70%);
-  --surface:#ffffff;
-  --surface-2:#f8fafc;
-  --ink:#0f172a;
-  --ink-2:#334155;
-  --muted:#64748b;
-  --line:#e2e8f0;
-  --line-2:#cbd5e1;
-  --a:#1d4ed8;
-  --a-bg:#eff6ff;
-  --a-line:#bfdbfe;
-  --b:#0f766e;
-  --b-bg:#f0fdfa;
-  --b-line:#99f6e4;
-  --good:#047857;
-  --good-bg:#ecfdf5;
-  --good-line:#a7f3d0;
-  --warn:#b45309;
-  --warn-bg:#fffbeb;
-  --warn-line:#fde68a;
-  --bad:#b91c1c;
-  --bad-bg:#fef2f2;
-  --bad-line:#fecaca;
-  --btn:#0f172a;
-  --btn-ink:#ffffff;
-  --tag-ink:#ffffff;
-  --toast-bg:#0f172a;
-  --toast-fg:#f8fafc;
-  --focus:#2563eb;
-  --focus-ring: rgba(37,99,235,.18);
-  --disclosure-bg: rgba(255,255,255,.94);
+  --bg:#F2F4F6;
+  --surface:#FFFFFF;
+  --surface-2:#F2F4F6;
+  --ink:#191F28;
+  --ink-2:#4E5968;
+  --muted:#6B7684;
+  --line:#E5E8EB;
+  --line-2:#D1D6DB;
+  --card-border: transparent;
+  --a:#3182F6;
+  --a-bg:#E8F3FF;
+  --a-line:#C9DEFF;
+  --b:#00B2A9;
+  --b-bg:#E5F8F7;
+  --b-line:#B9EBE7;
+  --good:#00A661;
+  --good-bg:#E6F8EF;
+  --good-line:#B7EBD1;
+  --warn:#E86A00;
+  --warn-bg:#FFF3E4;
+  --warn-line:#FFD4A8;
+  --bad:#D92D20;
+  --bad-bg:#FEF0EF;
+  --bad-line:#F8C9C5;
+  --btn:#3182F6;
+  --btn-ink:#FFFFFF;
+  --toast-bg:#191F28;
+  --toast-fg:#FFFFFF;
+  --focus:#3182F6;
+  --focus-ring: rgba(49,130,246,.18);
+  --disclosure-bg:#F2F4F6;
   --bar-bg: rgba(255,255,255,.97);
-  --shadow: 0 1px 2px rgba(15,23,42,.05), 0 10px 26px -16px rgba(15,23,42,.22);
-  --radius: 18px;
+  --shadow: 0 1px 2px rgba(25,31,40,.03);
+  --radius: 24px;
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
   --bg:#0b1220;
-  --bg-grad: radial-gradient(1100px 480px at 50% -120px, #16243d 0%, rgba(11,18,32,0) 70%);
-  --surface:#111a2b;
-  --surface-2:#0e1626;
-  --ink:#e6edf7;
-  --ink-2:#cbd5e1;
-  --muted:#94a3b8;
-  --line:#1f2c44;
-  --line-2:#2d3d5c;
-  --a:#60a5fa;
-  --a-bg: rgba(59,130,246,.12);
-  --a-line: rgba(96,165,250,.38);
-  --b:#2dd4bf;
-  --b-bg: rgba(45,212,191,.10);
-  --b-line: rgba(45,212,191,.38);
-  --good:#34d399;
-  --good-bg: rgba(52,211,153,.10);
-  --good-line: rgba(52,211,153,.38);
-  --warn:#fbbf24;
-  --warn-bg: rgba(251,191,36,.10);
-  --warn-line: rgba(251,191,36,.38);
-  --bad:#f87171;
-  --bad-bg: rgba(248,113,113,.10);
-  --bad-line: rgba(248,113,113,.38);
-  --btn:#e2e8f0;
-  --btn-ink:#0b1220;
-  --tag-ink:#0b1220;
-  --toast-bg:#e2e8f0;
-  --toast-fg:#0b1220;
-  --focus:#93c5fd;
-  --focus-ring: rgba(147,197,253,.22);
-  --disclosure-bg: rgba(11,18,32,.94);
-  --bar-bg: rgba(11,18,32,.97);
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -16px rgba(0,0,0,.7);
+  --surface:#151E2E;
+  --surface-2:#1C2839;
+  --ink:#F2F4F6;
+  --ink-2:#C6CED9;
+  --muted:#8B95A5;
+  --line:#26344A;
+  --line-2:#33455F;
+  --card-border:#26344A;
+  --a:#5B9BFF;
+  --a-bg: rgba(49,130,246,.16);
+  --a-line: rgba(91,155,255,.42);
+  --b:#2DD4BF;
+  --b-bg: rgba(45,212,191,.12);
+  --b-line: rgba(45,212,191,.4);
+  --good:#34D399;
+  --good-bg: rgba(52,211,153,.12);
+  --good-line: rgba(52,211,153,.4);
+  --warn:#FFB454;
+  --warn-bg: rgba(255,180,84,.12);
+  --warn-line: rgba(255,180,84,.4);
+  --bad:#FF8A80;
+  --bad-bg: rgba(255,138,128,.12);
+  --bad-line: rgba(255,138,128,.4);
+  --btn:#3182F6;
+  --btn-ink:#FFFFFF;
+  --toast-bg:#F2F4F6;
+  --toast-fg:#191F28;
+  --focus:#7FB0FF;
+  --focus-ring: rgba(127,176,255,.25);
+  --disclosure-bg: rgba(11,18,32,.96);
+  --bar-bg: rgba(21,30,46,.97);
+  --shadow: none;
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
@@ -97,8 +95,6 @@ body{
   font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
   color:var(--ink);
   background-color:var(--bg);
-  background-image:var(--bg-grad);
-  background-repeat:no-repeat;
   line-height:1.5;
   word-break:keep-all;
   overflow-wrap:anywhere;
@@ -111,316 +107,320 @@ button{ -webkit-tap-highlight-color: transparent; }
 :focus-visible{ outline:3px solid var(--focus); outline-offset:2px; border-radius:10px; }
 .skip{ position:absolute; left:-9999px; top:0; background:var(--btn); color:var(--btn-ink); padding:10px 14px; z-index:200; border-radius:0 0 10px 0; }
 .skip:focus{ left:0; }
-.wrap{ width:100%; max-width:860px; margin:0 auto; padding:0 16px; }
-.pc{ display:none; }
-@media (min-width:720px){ .pc{ display:inline; } }
+.wrap{ width:100%; max-width:560px; margin:0 auto; padding:0 20px; }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 
 /* ---------- hero ---------- */
-.hero{ padding:8px 0 2px; }
+.hero{ padding:10px 0 2px; }
 .topline{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
-.brand{ display:inline-flex; align-items:center; gap:8px; font-size:.8rem; font-weight:700; color:var(--muted); letter-spacing:.01em; }
-.brand::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--good); flex:0 0 auto; }
+.brand{ display:inline-flex; align-items:center; gap:8px; font-size:.82rem; font-weight:700; color:var(--muted); letter-spacing:.01em; }
+.brand::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--a); flex:0 0 auto; }
 .theme-btn{
-  min-height:44px; min-width:44px; padding:0 14px; border-radius:999px;
-  border:1px solid var(--line-2); background:var(--surface); color:var(--ink-2);
+  min-height:44px; min-width:44px; padding:0 10px; border-radius:999px;
+  border:0; background:transparent; color:var(--muted);
   font-size:.8rem; font-weight:700; cursor:pointer; white-space:nowrap;
 }
-.eyebrow{ margin:6px 0 0; font-size:.74rem; font-weight:800; letter-spacing:.05em; color:var(--a); text-transform:uppercase; }
-.hero h1{ margin:4px 0 6px; font-size:clamp(1.2rem, 6vw, 2.25rem); line-height:1.2; letter-spacing:-.035em; font-weight:800; }
+.hero h1{ margin:8px 0 8px; font-size:clamp(1.55rem, 7.4vw, 2.2rem); line-height:1.28; letter-spacing:-.035em; font-weight:800; color:var(--ink); }
 .hero h1 .hl{ color:var(--a); }
-.lead{ margin:0; color:var(--muted); font-size:.9rem; line-height:1.5; }
-.hero-sub{ margin:7px 0 0; padding:7px 10px; border-radius:12px; border:1px solid var(--warn-line); background:var(--warn-bg); font-size:.82rem; color:var(--ink-2); line-height:1.45; }
-.hero-sub strong{ color:var(--warn); }
+.lead{ margin:0; color:var(--muted); font-size:.95rem; line-height:1.5; font-weight:500; }
 
 /* ---------- cards ---------- */
 .card{
   background:var(--surface);
-  border:1px solid var(--line);
+  border:1px solid var(--card-border);
   border-radius:var(--radius);
   box-shadow:var(--shadow);
-  padding:14px;
-  margin-top:10px;
+  padding:20px;
+  margin-top:12px;
 }
-.sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-.sec-head h2{ margin:0; font-size:1.05rem; font-weight:800; letter-spacing:-.01em; }
+.sec-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+.sec-head h2{ margin:0; font-size:1.05rem; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
 .hint{ font-size:.8rem; color:var(--muted); font-weight:500; }
 
 /* ---------- chips ---------- */
 .chips{ display:flex; flex-wrap:wrap; gap:8px; }
 .chip{
-  min-height:44px; padding:0 14px; border-radius:999px;
-  border:1px solid var(--line-2); background:var(--surface-2); color:var(--ink-2);
+  min-height:48px; padding:0 14px; border-radius:14px;
+  border:0; background:var(--surface-2); color:var(--ink-2);
   font-weight:700; font-size:.9rem; cursor:pointer;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  transition: background-color .15s ease, color .15s ease;
 }
-.chip:hover{ border-color:var(--ink-2); }
-.chip[aria-pressed="true"]{ background:var(--btn); color:var(--btn-ink); border-color:var(--btn); }
-.tools{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px; }
-.tools .hint{ margin-right:auto; }
+.chip[aria-pressed="true"]{ background:var(--a); color:#FFFFFF; }
+.tools{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .mini-btn{
-  min-height:44px; padding:0 12px; border-radius:10px;
-  border:1px solid var(--line-2); background:var(--surface); color:var(--ink-2);
-  font-weight:600; font-size:.84rem; cursor:pointer;
+  min-height:46px; padding:0 14px; border-radius:14px;
+  border:0; background:var(--surface-2); color:var(--ink-2);
+  font-weight:700; font-size:.86rem; cursor:pointer;
 }
-.mini-btn:hover{ background:var(--surface-2); }
+.mini-btn.mini-primary{ background:var(--a-bg); color:var(--a); flex:1 1 auto; }
+.mini-btn:hover{ filter:brightness(.98); }
 
 /* ---------- fields ---------- */
-.fields{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.fields{ display:grid; grid-template-columns:1fr 1fr; gap:12px 8px; }
+.field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
 .field.span2{ grid-column:1 / -1; }
-.flabel{ display:flex; align-items:center; gap:6px; font-size:.82rem; font-weight:700; color:var(--muted); }
-.opt{ font-weight:600; font-size:.68rem; padding:1px 6px; border-radius:6px; background:var(--surface-2); border:1px solid var(--line); color:var(--muted); }
+.flabel{ display:flex; align-items:center; gap:6px; font-size:.84rem; font-weight:700; color:var(--ink-2); }
+.opt{ font-weight:600; font-size:.68rem; padding:1px 6px; border-radius:6px; background:var(--surface-2); color:var(--muted); }
 .input-with-suffix{
   display:flex; align-items:center; min-width:0;
-  border:1px solid var(--line-2); border-radius:12px; background:var(--surface);
-  transition: border-color .15s ease, box-shadow .15s ease;
+  border:1.5px solid transparent; border-radius:14px; background:var(--surface-2);
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
 }
-.input-with-suffix:focus-within{ border-color:var(--focus); box-shadow:0 0 0 3px var(--focus-ring); }
+.input-with-suffix:focus-within{ border-color:var(--a); box-shadow:0 0 0 3px var(--focus-ring); background:var(--surface); }
 .input-with-suffix input{
-  flex:1 1 auto; min-width:0; width:100%; height:48px;
+  flex:1 1 auto; min-width:0; width:100%; height:52px;
   border:0; outline:0; background:transparent; color:var(--ink);
-  font-size:1.05rem; font-weight:700; padding:0 4px 0 12px;
+  font-size:1.05rem; font-weight:700; padding:0 4px 0 14px;
   font-variant-numeric:tabular-nums;
 }
-.input-with-suffix input::placeholder{ color:var(--muted); opacity:.65; font-weight:500; font-size:.9rem; }
-.input-with-suffix .suffix{ flex:0 0 auto; padding:0 12px 0 4px; color:var(--muted); font-size:.84rem; font-weight:600; white-space:nowrap; }
+.input-with-suffix input::placeholder{ color:var(--muted); opacity:.6; font-weight:500; font-size:.9rem; }
+.input-with-suffix .suffix{ flex:0 0 auto; padding:0 14px 0 4px; color:var(--muted); font-size:.84rem; font-weight:600; white-space:nowrap; }
 .date-input{
-  width:100%; min-width:0; height:48px; padding:0 12px;
-  border:1px solid var(--line-2); border-radius:12px; background:var(--surface); color:var(--ink);
+  width:100%; min-width:0; height:52px; padding:0 14px;
+  border:1.5px solid transparent; border-radius:14px; background:var(--surface-2); color:var(--ink);
   font-size:1.02rem; font-weight:700; font-variant-numeric:tabular-nums;
 }
-.date-input:focus{ outline:0; border-color:var(--focus); box-shadow:0 0 0 3px var(--focus-ring); }
+.date-input:focus{ outline:0; border-color:var(--a); box-shadow:0 0 0 3px var(--focus-ring); background:var(--surface); }
 .date-wrap{ position:relative; display:block; }
 .date-wrap .date-input{ color:transparent; caret-color:transparent; }
 .date-wrap .date-input::-webkit-datetime-edit{ color:transparent; }
 .date-wrap .date-display{
-  position:absolute; left:12px; right:44px; top:0; height:48px;
+  position:absolute; left:14px; right:44px; top:0; height:52px;
   display:flex; align-items:center; pointer-events:none;
   font-size:1.02rem; font-weight:700; font-variant-numeric:tabular-nums;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink);
 }
 .date-wrap .date-display.empty{ color:var(--muted); font-weight:600; font-size:.95rem; }
 .date-wrap .date-input::-webkit-calendar-picker-indicator{ opacity:1; cursor:pointer; }
-.field-check{ align-self:end; min-height:48px; font-size:.8rem; }
+.field-check{ align-self:end; min-height:48px; font-size:.82rem; }
 .mode{
   grid-column:1 / -1; display:flex; gap:4px; padding:4px;
-  background:var(--surface-2); border:1px solid var(--line); border-radius:12px;
+  background:var(--surface-2); border-radius:14px;
 }
 .mode button{
-  flex:1 1 0; min-width:0; min-height:44px; padding:0 8px; border:0; border-radius:9px;
+  flex:1 1 0; min-width:0; min-height:44px; padding:0 8px; border:0; border-radius:10px;
   background:transparent; color:var(--muted); font-weight:700; font-size:.85rem; cursor:pointer;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
-.mode button[aria-pressed="true"]{ background:var(--surface); color:var(--ink); box-shadow:var(--shadow); }
+.mode button[aria-pressed="true"]{ background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(25,31,40,.08); }
 .hours-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .hours-row .chips{ flex:1 1 auto; }
 .hours-input{ flex:1 1 110px; min-width:110px; }
 .checkline{
-  display:flex; align-items:center; gap:10px; min-height:44px; padding:6px 10px;
-  border:1px solid var(--line); border-radius:12px; background:var(--surface-2);
+  display:flex; align-items:center; gap:10px; min-height:48px; padding:6px 12px;
+  border-radius:14px; background:var(--surface-2);
   font-size:.84rem; color:var(--ink-2); font-weight:600; line-height:1.4; cursor:pointer;
 }
 .checkline input{ width:20px; height:20px; flex:0 0 auto; accent-color:var(--a); }
 
 /* ---------- pills / verdict ---------- */
-.pills{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; min-height:26px; }
+.pills{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; min-height:26px; }
 .pill{
   display:inline-flex; align-items:center; gap:4px;
-  font-size:.78rem; font-weight:700; padding:4px 9px; border-radius:999px;
-  border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); line-height:1.35;
+  font-size:.78rem; font-weight:700; padding:5px 10px; border-radius:999px;
+  background:var(--surface-2); color:var(--ink-2); line-height:1.35;
 }
-.pill.warn{ background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn); }
-.pill.ok{ background:var(--good-bg); border-color:var(--good-line); color:var(--good); }
-.pill.bad{ background:var(--bad-bg); border-color:var(--bad-line); color:var(--bad); }
+.pill.warn{ background:var(--warn-bg); color:var(--warn); }
+.pill.ok{ background:var(--good-bg); color:var(--good); }
+.pill.bad{ background:var(--bad-bg); color:var(--bad); }
 .verdict{
-  display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px;
-  font-weight:800; font-size:.82rem; background:var(--surface-2); border:1px solid var(--line); color:var(--muted);
+  display:inline-flex; align-items:center; min-height:30px; padding:0 11px; border-radius:999px;
+  font-weight:700; font-size:.78rem; background:var(--surface-2); color:var(--muted);
   white-space:nowrap;
 }
-.verdict.win{ background:var(--good-bg); border-color:var(--good-line); color:var(--good); }
-.verdict.warn{ background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn); }
+.verdict.win{ background:var(--good-bg); color:var(--good); }
+.verdict.warn{ background:var(--warn-bg); color:var(--warn); }
 
 /* ---------- flip panel ---------- */
 .flip-grid{ display:grid; gap:8px; }
-.flip-row{ padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); min-width:0; }
-.flip-row.rev{ border-color:var(--warn-line); background:var(--warn-bg); }
-.flip-row.draft{ border-style:dashed; border-color:var(--warn-line); }
+.flip-row{ padding:12px 14px; border-radius:16px; background:var(--surface-2); min-width:0; }
+.flip-row.rev{ background:var(--warn-bg); }
+.flip-row.draft{ background:var(--surface-2); }
 .flip-row.active{ box-shadow:0 0 0 2px var(--a) inset; }
 .flip-row.rev.active{ box-shadow:0 0 0 2px var(--warn) inset; }
 .flip-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
-.flip-head h3{ margin:0; font-size:.94rem; font-weight:800; letter-spacing:-.01em; }
-.bar-line{ display:grid; grid-template-columns:60px minmax(0,1fr) 78px; gap:8px; align-items:center; margin-top:6px; }
-.bar-k{ font-size:.76rem; font-weight:800; color:var(--muted); white-space:nowrap; }
-.bar-track{ height:14px; border-radius:999px; background:var(--line); overflow:hidden; min-width:0; }
+.flip-head h3{ margin:0; font-size:.92rem; font-weight:800; letter-spacing:-.01em; }
+.bar-line{ display:grid; grid-template-columns:64px minmax(0,1fr) 82px; gap:8px; align-items:center; margin-top:6px; }
+.bar-k{ font-size:.76rem; font-weight:700; color:var(--muted); white-space:nowrap; }
+.bar-track{ height:12px; border-radius:999px; background:var(--line); overflow:hidden; min-width:0; }
 .bar{ height:100%; border-radius:999px; }
 .bar-floor{ background:var(--b); }
 .bar-cap{ background:var(--a); }
 .flip-row.rev .bar-floor{ background:var(--warn); }
 .bar-v{ font-size:.84rem; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.flip-sub{ margin:8px 0 0; font-size:.79rem; color:var(--ink-2); line-height:1.5; }
-.tiny{ margin:12px 0 0; font-size:.74rem; color:var(--muted); line-height:1.5; }
+.flip-sub{ margin:10px 0 0; font-size:.82rem; color:var(--ink-2); line-height:1.55; }
+.tiny{ margin:10px 0 0; font-size:.78rem; color:var(--muted); line-height:1.55; }
 
 /* ---------- result ---------- */
-.res-top{ display:grid; gap:8px; }
-@media (min-width:600px){ .res-top{ grid-template-columns:1.1fr .9fr; } }
-.res-main{ padding:12px; border-radius:14px; border:1px solid var(--a-line); background:var(--a-bg); min-width:0; }
-.res-main.inv{ border-color:var(--warn-line); background:var(--warn-bg); }
-.res-tag{ display:inline-block; font-size:.76rem; font-weight:800; color:var(--a); margin-bottom:2px; }
-.res-main.inv .res-tag{ color:var(--warn); }
-.res-price{ display:flex; align-items:baseline; flex-wrap:wrap; gap:3px; font-weight:800; letter-spacing:-.02em; line-height:1.15; font-variant-numeric:tabular-nums; }
-.res-price .num{ font-size:clamp(1.9rem, 7.6vw, 2.6rem); }
-.res-price .u{ font-size:.9rem; font-weight:700; color:var(--ink-2); }
-.res-sub{ margin-top:5px; font-size:.78rem; color:var(--muted); font-weight:600; line-height:1.45; }
-.res-side{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-@media (min-width:600px){ .res-side{ grid-template-columns:1fr; } }
-.save-cell{ display:flex; flex-direction:column; gap:2px; min-width:0; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); }
-.save-k{ font-size:.76rem; font-weight:700; color:var(--muted); }
-.save-cell strong{ font-size:1.16rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink); line-height:1.25; }
-.breakdown{ margin-top:12px; border:1px solid var(--line); border-radius:14px; padding:2px 12px; background:var(--surface-2); }
-.bd-row{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem; color:var(--ink-2); }
+.result{ padding:22px 20px 18px; }
+.res-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+.res-heading{ margin:0; font-size:.9rem; font-weight:700; color:var(--muted); letter-spacing:-.01em; }
+.res-top{ display:block; }
+.res-main{ padding:0; min-width:0; }
+.res-price{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px; font-weight:800; letter-spacing:-.03em; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--ink); }
+.res-price .num{ font-size:clamp(2.15rem, 9.8vw, 2.75rem); }
+.res-price .u{ font-size:.95rem; font-weight:700; color:var(--muted); }
+.res-sub{ margin-top:8px; font-size:.86rem; color:var(--muted); font-weight:600; line-height:1.45; }
+.res-side{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+.save-cell{ display:flex; flex-direction:column; gap:3px; min-width:0; padding:12px 14px; border-radius:16px; background:var(--surface-2); }
+.save-k{ font-size:.78rem; font-weight:600; color:var(--muted); }
+.save-cell strong{ font-size:1.05rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink); line-height:1.25; }
+.breakdown{ margin-top:0; padding:2px 14px 8px; }
+.bd-row{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:.86rem; color:var(--ink-2); }
 .bd-row:last-child{ border-bottom:0; }
 .bd-row span{ min-width:0; }
 .bd-row strong{ font-variant-numeric:tabular-nums; font-weight:800; white-space:nowrap; color:var(--ink); }
 .bd-row.bd-main{ font-weight:800; color:var(--ink); }
 .bd-row.bd-main strong{ color:var(--a); }
-.draft-box{ margin-top:12px; padding:12px 14px; border-radius:14px; border:1px dashed var(--warn-line); background:var(--warn-bg); }
+.draft-box{ margin-top:10px; padding:12px 14px; border-radius:16px; background:var(--warn-bg); }
 .draft-box p{ margin:6px 0 0; font-size:.84rem; color:var(--ink-2); line-height:1.5; }
 .draft-box strong{ color:var(--warn); }
-.save-box{ margin-top:10px; padding:12px; border-radius:14px; border:1px solid var(--good-line); background:var(--good-bg); }
-.save-main{ font-weight:700; font-size:.95rem; line-height:1.5; color:var(--ink); }
+.draft-box details.more{ background:var(--surface); }
+.save-box{ margin-top:10px; padding:12px 14px 12px; border-radius:16px; background:var(--a-bg); }
+.save-main{ font-weight:700; font-size:.9rem; line-height:1.5; color:var(--ink); }
 .save-nums{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
-.save-note{ margin:8px 0 0; font-size:.76rem; color:var(--muted); line-height:1.45; }
-.notice-line{ margin:10px 0 0; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); font-size:.8rem; color:var(--ink-2); line-height:1.45; }
-.share-box{ margin-top:12px; padding:12px; border-radius:14px; border:1px solid var(--a-line); background:var(--a-bg); }
-.share-line{ margin:6px 0 10px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface); font-size:.84rem; font-weight:600; line-height:1.5; user-select:all; -webkit-user-select:all; }
-.share-box .mini-btn{ width:100%; min-height:44px; font-weight:800; background:var(--btn); color:var(--btn-ink); border-color:var(--btn); }
-.res-empty{ font-size:.9rem; color:var(--muted); line-height:1.5; margin:0; }
+.save-note{ margin:8px 0 0; font-size:.78rem; color:var(--muted); line-height:1.5; }
+.save-box details.more{ background:var(--surface); }
+.notice-line{ margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--surface-2); font-size:.8rem; color:var(--ink-2); line-height:1.45; }
+.share-box{ margin:10px 14px 14px; padding:12px; border-radius:14px; background:var(--a-bg); }
+.share-line{ margin:6px 0 10px; padding:10px 12px; border-radius:12px; background:var(--surface); font-size:.84rem; font-weight:600; line-height:1.5; user-select:all; -webkit-user-select:all; }
+.share-box .mini-btn{ width:100%; min-height:46px; font-weight:800; background:var(--btn); color:var(--btn-ink); }
+.res-empty{ font-size:.9rem; color:var(--muted); line-height:1.5; margin:12px 0 0; }
 
 /* ---------- dday ---------- */
-.dday-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-@media (min-width:640px){ .dday-grid{ grid-template-columns:repeat(4, 1fr); } }
-.dday-cell{ display:flex; flex-direction:column; gap:2px; padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); min-width:0; }
+.dday-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+@media (min-width:600px){ .dday-grid{ grid-template-columns:repeat(4, 1fr); } }
+.dday-cell{ display:flex; flex-direction:column; gap:3px; padding:12px 13px; border-radius:16px; background:var(--surface-2); min-width:0; }
 .dday-cell strong{ font-size:1rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink); line-height:1.3; }
 .dday-cell .save-k{ line-height:1.35; }
-.dday-sub{ font-size:.73rem; color:var(--muted); line-height:1.4; }
-.dday-cell.dday-key{ border-color:var(--a-line); background:var(--a-bg); }
+.dday-sub{ font-size:.74rem; color:var(--muted); line-height:1.4; }
+.dday-cell.dday-key{ background:var(--a-bg); }
+.dday-cell.dday-key strong{ color:var(--a); }
 .warn-line{
-  display:flex; align-items:flex-start; gap:8px; margin:12px 0 0; padding:10px 12px;
-  border-radius:12px; border:1px solid var(--warn-line); background:var(--warn-bg);
+  display:flex; align-items:flex-start; gap:8px; margin:12px 0 0; padding:11px 13px;
+  border-radius:14px; background:var(--warn-bg);
   color:var(--warn); font-size:.84rem; font-weight:700; line-height:1.45;
 }
-.warn-line::before{ content:"!"; flex:0 0 auto; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; background:var(--warn); color:var(--warn-bg); font-size:.72rem; font-weight:900; margin-top:1px; }
+.warn-line::before{ content:"!"; flex:0 0 auto; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; background:var(--warn); color:#FFFFFF; font-size:.72rem; font-weight:900; margin-top:1px; }
 
 /* ---------- checklist ---------- */
-.checklist{ list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.checklist{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
 .check-item{
-  display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:6px 9px;
-  border:1px solid var(--line); border-radius:12px; background:var(--surface-2);
-  cursor:pointer; font-size:.84rem; line-height:1.42; color:var(--ink-2);
+  display:flex; align-items:flex-start; gap:10px; min-height:48px; padding:8px 10px;
+  border-radius:14px; background:var(--surface-2);
+  cursor:pointer; font-size:.85rem; line-height:1.45; color:var(--ink-2);
 }
 .check-item input{ width:20px; height:20px; margin:2px 0 0; accent-color:var(--a); flex:0 0 auto; }
-.check-item.checked{ border-color:var(--good-line); background:var(--good-bg); color:var(--ink); }
-.unit-calc{ margin-top:10px; padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); }
+.check-item.checked{ background:var(--good-bg); color:var(--ink); }
+.unit-calc{ margin-top:10px; padding:12px 14px; border-radius:16px; background:var(--surface-2); }
 .unit-row{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px; }
 .unit-row label{ font-size:.86rem; font-weight:700; color:var(--ink-2); }
-.unit-row .input-with-suffix{ width:130px; max-width:100%; }
+.unit-row .input-with-suffix{ width:140px; max-width:100%; background:var(--surface); }
 .unit-out{ margin-top:8px; font-size:.86rem; font-weight:700; color:var(--ink); line-height:1.5; }
 
 /* ---------- CTA ---------- */
-.cta h2{ margin:0 0 6px; font-size:1.05rem; font-weight:800; }
-.cta p{ margin:0 0 12px; font-size:.9rem; color:var(--muted); line-height:1.5; }
+.cta{ text-align:left; }
+.cta h2{ margin:0 0 6px; font-size:1.15rem; font-weight:800; letter-spacing:-.02em; }
+.cta p{ margin:0 0 14px; font-size:.9rem; color:var(--muted); line-height:1.55; }
 .btn{
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px 6px;
-  min-height:52px; padding:10px 16px; border-radius:14px;
+  min-height:54px; padding:10px 16px; border-radius:16px;
   font-weight:800; font-size:.98rem; text-decoration:none; text-align:center; cursor:pointer;
   transition: transform .12s ease, opacity .15s ease;
 }
 .btn:active{ transform:translateY(1px); }
-.btn-primary{ background:var(--btn); color:var(--btn-ink); border:1px solid var(--btn); }
-.cta-note{ margin:10px 0 0; font-size:.74rem; color:var(--muted); line-height:1.5; }
-.stibee-cta{ border-color:var(--a-line); }
+.btn-primary{ background:var(--btn); color:var(--btn-ink); }
+.btn-ghost{ background:var(--a-bg); color:var(--a); margin-top:8px; }
+.cta-note{ margin:12px 0 0; font-size:.74rem; color:var(--muted); line-height:1.5; }
 
 /* ---------- 접힘 설명 (<details>) ---------- */
 details.more{
-  margin-top:10px; border:1px solid var(--line); border-radius:12px;
-  background:var(--surface-2); overflow:hidden;
+  margin-top:10px; border-radius:16px; background:var(--surface-2); overflow:hidden;
 }
 details.more > summary{
   display:flex; align-items:center; justify-content:space-between; gap:8px;
-  min-height:44px; padding:9px 12px; cursor:pointer; list-style:none;
-  font-size:.82rem; font-weight:800; color:var(--ink-2); line-height:1.4;
+  min-height:50px; padding:12px 16px; cursor:pointer; list-style:none;
+  font-size:.88rem; font-weight:700; color:var(--ink-2); line-height:1.4;
 }
 details.more > summary::-webkit-details-marker{ display:none; }
+details.more > summary .sum-t{ flex:1 1 auto; min-width:0; }
 details.more > summary::after{
-  content:"+"; flex:0 0 auto; width:22px; height:22px; border-radius:50%;
-  display:grid; place-items:center; background:var(--surface); border:1px solid var(--line-2);
-  font-size:.86rem; font-weight:800; color:var(--muted);
+  content:""; flex:0 0 auto; width:8px; height:8px; margin-right:3px;
+  border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+  transform:rotate(45deg); transition:transform .2s ease;
 }
-details.more[open] > summary::after{ content:"\2212"; }
+details.more[open] > summary::after{ transform:rotate(-135deg); margin-top:-4px; }
 details.more[open] > summary{ border-bottom:1px solid var(--line); }
-details.more .more-body{ padding:10px 12px 12px; }
+details.more .more-body{ padding:12px 16px 14px; }
 details.more .more-body > :first-child{ margin-top:0; }
 details.more .more-body > :last-child{ margin-bottom:0; }
 details.more .tiny{ margin-top:8px; }
 details.more .flip-sub{ margin-top:10px; }
-details.more > .breakdown{ margin-top:0; border:0; border-radius:0; background:transparent; padding:2px 12px 8px; }
-details.more > .share-box{ margin:10px 12px 12px; }
-details.more > .pills{ margin:10px 12px; }
-.save-box details.more{ background:var(--surface); margin-top:10px; }
-.save-box details.more .save-nums{ margin-top:10px; }
+details.more > .breakdown{ margin-top:0; }
+details.more > .share-box{ margin:10px 14px 14px; }
+details.more > .pills{ margin:12px 16px; }
+.save-box .more, .draft-box .more{ margin-top:10px; }
+.save-box .more-body{ padding:12px 0 2px; }
+.save-box .more-body .save-nums{ margin-top:0; }
+.fold{ margin-top:10px; }
+.fold details.more{ margin-top:0; background:var(--surface); border:1px solid var(--card-border); border-radius:20px; box-shadow:var(--shadow); }
+.fold details.more + details.more{ margin-top:10px; }
+.fold .more-body{ padding:14px 18px 16px; }
 
 /* ---------- 하단 고정 미니 결과바 ---------- */
 .bottom-dock{ position:fixed; left:0; right:0; bottom:0; z-index:50; pointer-events:none; }
 .bottom-dock > *{ pointer-events:auto; }
 .result-bar{
-  background:var(--bar-bg); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  border-top:1px solid var(--line-2);
-  box-shadow:0 -10px 24px -18px rgba(15,23,42,.55);
+  background:var(--bar-bg); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  box-shadow:0 -8px 20px -18px rgba(25,31,40,.35);
   transition:transform .22s ease, opacity .22s ease;
 }
 .result-bar.is-quiet{ transform:translateY(110%); opacity:0; pointer-events:none; }
-.result-bar-in{ display:flex; align-items:center; gap:8px; padding-top:7px; padding-bottom:7px; }
+.result-bar-in{ display:flex; align-items:center; gap:8px; padding:8px 14px; }
 .result-bar-text{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
-.result-bar-k{ font-size:.68rem; font-weight:800; letter-spacing:.05em; color:var(--a); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.result-bar-v{ font-size:clamp(.78rem, 3.5vw, .92rem); font-weight:800; color:var(--ink); line-height:1.3; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.result-bar-k{ font-size:.68rem; font-weight:700; color:var(--a); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.result-bar-v{ font-size:clamp(12px, 3.3vw, 14px); font-weight:800; color:var(--ink); line-height:1.3; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .result-bar-btn{
-  flex:0 0 auto; min-height:44px; padding:0 13px; border-radius:999px;
-  border:1px solid var(--btn); background:var(--btn); color:var(--btn-ink);
-  font-size:.82rem; font-weight:800; cursor:pointer; white-space:nowrap;
+  flex:0 0 auto; min-height:44px; padding:0 14px; border-radius:14px;
+  border:0; background:var(--btn); color:var(--btn-ink);
+  font-size:.84rem; font-weight:800; cursor:pointer; white-space:nowrap;
 }
 
 /* ---------- toast / disclosure ---------- */
 .toast{
   position:fixed; left:50%; bottom:calc(136px + env(safe-area-inset-bottom, 0px)); z-index:60;
   transform:translate(-50%, 8px); max-width:calc(100vw - 28px); width:max-content;
-  padding:12px 16px; border-radius:12px; background:var(--toast-bg); color:var(--toast-fg);
+  padding:12px 16px; border-radius:14px; background:var(--toast-bg); color:var(--toast-fg);
   font-size:.86rem; font-weight:700; line-height:1.45; text-align:center;
-  box-shadow:0 12px 30px -10px rgba(0,0,0,.45);
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.35);
   opacity:0; visibility:hidden; pointer-events:none;
   transition: opacity .18s ease, transform .18s ease, visibility .18s;
 }
 .toast.show{ opacity:1; visibility:visible; transform:translate(-50%, 0); }
 .disclosure{
-  background:var(--disclosure-bg); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  background:var(--disclosure-bg);
   border-top:1px solid var(--line);
-  padding:8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
-  font-size:.72rem; line-height:1.4; color:var(--muted); text-align:center;
+  padding:5px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  font-size:.68rem; line-height:1.4; color:var(--muted); text-align:center;
 }
 
 @media (prefers-reduced-motion: reduce){
   *{ transition:none !important; animation:none !important; scroll-behavior:auto !important; }
 }
 @media (max-width:380px){
-  .wrap{ padding:0 12px; }
-  .card{ padding:14px; }
+  .wrap{ padding:0 14px; }
+  .card{ padding:18px 16px; }
   .fields{ grid-template-columns:1fr; }
   .field.span2{ grid-column:auto; }
   .save-nums{ grid-template-columns:1fr; }
   .dday-grid{ grid-template-columns:1fr; }
-  .chip{ padding:0 11px; font-size:.85rem; }
+  .chip{ padding:0 12px; font-size:.86rem; }
+  .bar-line{ grid-template-columns:56px minmax(0,1fr) 76px; }
+  .result-bar-v{ font-size:12px; }
+  .result-bar-btn{ padding:0 12px; }
 }
 </style>
-<!-- 초기 테마(깜빡임 방지): 저장된 선호 → 없으면 OS 설정 -->
 <script>
 (function(){
   try{
@@ -431,6 +431,7 @@ details.more > .pills{ margin:10px 12px; }
 })();
 </script>
 </head>
+
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
@@ -440,10 +441,8 @@ details.more > .pills{ margin:10px 12px; }
       <span class="brand">포핑거 생활 계산기</span>
       <button type="button" id="theme-toggle" class="theme-btn" aria-label="화면 테마 바꾸기">테마 자동</button>
     </div>
-    <p class="eyebrow">D-2 / 2027 실업급여 하한 역전 판독기</p>
-    <h1>2027년 이직이면 하루 최소(하한)가<br><span class="hl">하루 최대(상한)를 넘습니다</span></h1>
-    <p class="lead">이직일, 만 나이, 가입기간, 월급을 넣으면 1일 구직급여와<br class="pc"> 소정급여일수, 총 예상액, 신청 D-day까지 바로 계산해 드립니다.</p>
-    <p class="hero-sub">2027년 이직이면 하루 최소(하한)가 68,480원, 현행 하루 최대(상한)가 68,100원이라 <strong>380원 역전</strong>됩니다. 2027년 최대(상한)액은 아직 고시 전이에요.</p>
+    <h1>2027년 이직이면<br><span class="hl">하한이 상한을 넘어요</span></h1>
+    <p class="lead">하한 68,480원이 현행 상한 68,100원을 넘어요.</p>
   </div>
 </header>
 
@@ -452,19 +451,18 @@ details.more > .pills{ margin:10px 12px; }
   <!-- 1. 조건 입력 -->
   <section class="card" aria-labelledby="input-title">
     <div class="sec-head">
-      <h2 id="input-title">1. 내 조건 넣기</h2>
-      <span class="hint">입력하는 즉시 계산됩니다</span>
+      <h2 id="input-title">내 조건</h2>
     </div>
     <div class="fields">
       <label class="field span2">
-        <span class="flabel">이직일 (퇴사일)</span>
+        <span class="flabel">이직일(퇴사일)</span>
         <span class="date-wrap">
           <input id="leave-date" class="date-input" type="date" min="2026-01-01" max="2027-12-31" aria-label="이직일 또는 퇴사일">
           <span class="date-display empty" id="leave-date-display" aria-hidden="true">날짜를 선택하세요</span>
         </span>
       </label>
       <label class="field">
-        <span class="flabel">이직일 기준 만 나이</span>
+        <span class="flabel">만 나이</span>
         <span class="input-with-suffix">
           <input id="age" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 50" aria-label="이직일 기준 만 나이">
           <span class="suffix">세</span>
@@ -472,7 +470,7 @@ details.more > .pills{ margin:10px 12px; }
       </label>
       <label class="checkline field-check">
         <input type="checkbox" id="disabled">
-        <span>장애인 등록 (50세 이상과 같은 표)</span>
+        <span>장애인 등록</span>
       </label>
       <div class="field span2">
         <span class="flabel">평균임금 기준</span>
@@ -508,8 +506,7 @@ details.more > .pills{ margin:10px 12px; }
       </div>
     </div>
     <div class="tools">
-      <span class="hint">값이 비면 예시로 먼저 확인해 보세요.</span>
-      <button type="button" class="mini-btn" id="btn-example">예시 값 넣어보기</button>
+      <button type="button" class="mini-btn mini-primary" id="btn-example">예시 값 넣어보기</button>
       <button type="button" class="mini-btn" id="btn-reset">초기화</button>
     </div>
     <details class="more" id="wage-details">
@@ -520,93 +517,22 @@ details.more > .pills{ margin:10px 12px; }
     </details>
   </section>
 
-  <!-- 2. 2027 하한 역전 한눈에 보기 -->
-  <section class="card" aria-labelledby="flip-title">
-    <div class="sec-head">
-      <h2 id="flip-title">2. 2027년 하한 역전 한눈에 보기</h2>
-      <span class="verdict" id="flip-badge">이직일 입력 대기</span>
-    </div>
-    <div class="flip-grid">
-      <article class="flip-row" id="flip-2026">
-        <div class="flip-head">
-          <h3>2026년 이직</h3>
-          <span class="pill ok">확정, 최소(하한)가 더 낮음</span>
-        </div>
-        <div class="bar-line">
-          <span class="bar-k">최소(하한)</span>
-          <div class="bar-track"><div class="bar bar-floor" id="bar-2026-floor" style="width:25.6%"></div></div>
-          <strong class="bar-v">66,048원</strong>
-        </div>
-        <div class="bar-line">
-          <span class="bar-k">최대(상한)</span>
-          <div class="bar-track"><div class="bar bar-cap" id="bar-2026-cap" style="width:51.25%"></div></div>
-          <strong class="bar-v">68,100원</strong>
-        </div>
-      </article>
-
-      <article class="flip-row rev" id="flip-2027">
-        <div class="flip-head">
-          <h3>2027년 이직 (현행 시행령 유지)</h3>
-          <span class="pill warn">역전 380원</span>
-        </div>
-        <div class="bar-line">
-          <span class="bar-k">최소(하한)</span>
-          <div class="bar-track"><div class="bar bar-floor" id="bar-2027-floor" style="width:56%"></div></div>
-          <strong class="bar-v">68,480원</strong>
-        </div>
-        <div class="bar-line">
-          <span class="bar-k">최대(상한)</span>
-          <div class="bar-track"><div class="bar bar-cap" id="bar-2027-cap" style="width:51.25%"></div></div>
-          <strong class="bar-v">68,100원</strong>
-        </div>
-      </article>
-
-      <article class="flip-row draft" id="flip-2027-draft">
-        <div class="flip-head">
-          <h3>2027년 이직 (상한 103% 연동 개정안)</h3>
-          <span class="pill warn">미확정</span>
-        </div>
-        <div class="bar-line">
-          <span class="bar-k">최소(하한)</span>
-          <div class="bar-track"><div class="bar bar-floor" id="bar-draft-floor" style="width:56%"></div></div>
-          <strong class="bar-v">68,480원</strong>
-        </div>
-        <div class="bar-line">
-          <span class="bar-k">최대(상한)</span>
-          <div class="bar-track"><div class="bar bar-cap" id="bar-draft-cap" style="width:82.1%"></div></div>
-          <strong class="bar-v">약 70,568원</strong>
-        </div>
-      </article>
-    </div>
-    <details class="more" id="flip-details">
-      <summary>연도별 기준과 역전 계산 자세히 보기</summary>
-      <div class="more-body">
-        <p class="flip-sub">2026년 이직: 최저임금 10,320원 기준. 하루 최소(하한)가 하루 최대(상한)보다 2,052원 낮아, 1일 8시간 근로자는 평균임금에 따라 66,048원에서 68,100원 사이로 정해져요.</p>
-        <p class="flip-sub">2027년 이직 (현행 시행령 유지): 최저임금 10,700원 기준. 하루 최소(하한) 68,480원이 현행 하루 최대(상한) 68,100원을 380원 넘어서, 1일 8시간 근로자는 평균임금과 관계없이 하루 최소(하한) 68,480원이 적용돼요.</p>
-        <p class="flip-sub">2027년 이직 (상한 103% 연동 개정안): 2026년 9월 입법예고된 시행령 개정안(기초일액 상한 = 최저임금 × 8시간 × 1.374)을 적용하면 하루 최대(상한)는 약 70,568원이에요. 하루 최소(하한)의 103% 단순 계산은 70,534원이고, 둘 다 공포 전이라 미확정입니다.</p>
-        <p class="tiny">막대 눈금은 64,000원부터 72,000원 구간을 확대한 것입니다. 최대(상한)액과 최소(하한)액은 신청일이 아니라 이직일 기준으로 적용돼요. 역전은 1일 8시간 기준이고, 단시간 근로자는 하루 최소(하한)가 근로시간에 비례해 낮아져 역전되지 않아요. 2027년 최대(상한)액은 아직 고용노동부 고시 전이에요.</p>
-      </div>
-    </details>
-  </section>
-
-  <!-- 3. 판독 결과 -->
+  <!-- 2. 판독 결과 -->
   <section class="card result" aria-labelledby="res-title">
-    <div class="sec-head">
-      <h2 id="res-title">3. 판독 결과</h2>
+    <div class="res-head">
+      <h2 id="res-title" class="res-heading">예상 1일 구직급여</h2>
       <span class="verdict" id="res-badge">입력 대기</span>
     </div>
-
-    <div class="res-top">
-      <div class="res-main" id="res-main">
-        <span class="res-tag">예상 1일 구직급여</span>
-        <div class="res-price" id="res-daily"><span class="num">—</span></div>
-        <div class="res-sub" id="res-basis">이직일과 만 나이를 넣으면 여기에 표시됩니다.</div>
-      </div>
-      <div class="res-side">
-        <div class="save-cell"><span class="save-k">소정급여일수</span><strong id="res-days">—</strong></div>
-        <div class="save-cell"><span class="save-k">총 예상액</span><strong id="res-total">—</strong></div>
-      </div>
+    <div class="res-main" id="res-main">
+      <div class="res-price" id="res-daily"><span class="num">—</span></div>
+      <div class="res-sub" id="res-basis">이직일과 만 나이를 넣으면 여기에 표시됩니다.</div>
     </div>
+    <div class="res-side">
+      <div class="save-cell"><span class="save-k">소정급여일수</span><strong id="res-days">—</strong></div>
+      <div class="save-cell"><span class="save-k">총 예상액</span><strong id="res-total">—</strong></div>
+    </div>
+
+    <p class="res-empty" id="res-empty">이직일, 만 나이, 고용보험 가입 기간, 평균임금을 넣으면 1일 구직급여와 소정급여일수, 총 예상액이 여기 표시됩니다.</p>
 
     <details class="more" id="breakdown-details">
       <summary>1일 구직급여 계산 과정 자세히 보기</summary>
@@ -632,7 +558,7 @@ details.more > .pills{ margin:10px 12px; }
     <div class="save-box" id="year-box" hidden>
       <div class="save-main" id="year-headline"></div>
       <details class="more" id="year-details">
-        <summary>2026년, 2027년 비교 숫자 자세히 보기</summary>
+        <summary>연도별 비교 숫자 자세히 보기</summary>
         <div class="more-body">
           <div class="save-nums">
             <div class="save-cell"><span class="save-k">2026년 이직이었다면</span><strong id="year-2026">—</strong></div>
@@ -648,8 +574,6 @@ details.more > .pills{ margin:10px 12px; }
       <div class="pills" id="res-pills" aria-label="판독 참고 사항"></div>
     </details>
 
-    <p class="notice-line" id="notice-line">실제 수급 자격과 금액은 고용센터 최종 심사 기준이며 2027년 최대(상한)액은 미고시 상태입니다.</p>
-
     <details class="more" id="share-details" hidden>
       <summary>한 줄 요약 복사 자세히 보기</summary>
       <div class="share-box" id="share-box" hidden>
@@ -658,71 +582,141 @@ details.more > .pills{ margin:10px 12px; }
         <button type="button" class="mini-btn" id="copy-btn">한 줄 요약 복사하기</button>
       </div>
     </details>
-
-    <p class="res-empty" id="res-empty">이직일, 만 나이, 고용보험 가입 기간, 평균임금을 넣으면 1일 구직급여와 소정급여일수, 총 예상액이 여기 표시됩니다.</p>
   </section>
 
-  <!-- 4. 신청 D-day -->
-  <section class="card" aria-labelledby="dday-title">
-    <div class="sec-head">
-      <h2 id="dday-title">4. 신청 D-day와 이직확인서</h2>
-      <span class="verdict" id="dday-badge">이직일 입력 대기</span>
-    </div>
-    <div class="dday-grid">
-      <div class="dday-cell dday-key">
-        <span class="save-k">신청 권장일 (이직일 다음 날)</span>
-        <strong id="dday-apply">—</strong>
-        <span class="dday-sub" id="dday-apply-sub">이직일을 넣으면 표시됩니다.</span>
-      </div>
-      <div class="dday-cell">
-        <span class="save-k">이직확인서 발급 기한 (다음 날 요청 기준)</span>
-        <strong id="dday-confirm">—</strong>
-        <span class="dday-sub" id="dday-confirm-sub">요청일부터 10일 안에 사업주가 발급해요.</span>
-      </div>
-      <div class="dday-cell dday-key">
-        <span class="save-k">수급기간 만료일 (이직일 + 12개월)</span>
-        <strong id="dday-expiry">—</strong>
-        <span class="dday-sub" id="dday-expiry-sub">이직일을 넣으면 표시됩니다.</span>
-      </div>
-      <div class="dday-cell">
-        <span class="save-k">대기기간</span>
-        <strong>7일</strong>
-        <span class="dday-sub">실업 신고일부터 7일은 급여가 나오지 않아요.</span>
-      </div>
-    </div>
-    <p class="warn-line" id="dday-warn" hidden></p>
-    <details class="more" id="dday-details">
-      <summary>수급기간과 이직확인서 기한 자세히 보기</summary>
+  <!-- 3. 비교표 (접힘) -->
+  <section class="fold" aria-labelledby="flip-title">
+    <details class="more" id="flip-details">
+      <summary>
+        <span class="sum-t" id="flip-title">하한 역전 비교표</span>
+        <span class="verdict" id="flip-badge">이직일 입력 대기</span>
+      </summary>
       <div class="more-body">
-        <p class="tiny">수급기간은 신청일이 아니라 이직일 다음 날부터 12개월이라, 신청이 늦으면 남은 기간이 줄어 소정급여일수를 다 못 받을 수 있어요. 이직확인서는 이직일 다음 날 바로 요청하는 게 안전하고, 요청을 받은 사업주는 그날부터 10일 안에 발급해야 해요(고용보험법 시행규칙 제82조의2). 피보험자격 상실신고는 퇴사한 달의 다음 달 15일까지예요.</p>
+        <div class="flip-grid">
+          <article class="flip-row" id="flip-2026">
+            <div class="flip-head">
+              <h3>2026년 이직</h3>
+              <span class="pill ok">확정, 최소(하한)가 더 낮음</span>
+            </div>
+            <div class="bar-line">
+              <span class="bar-k">최소(하한)</span>
+              <div class="bar-track"><div class="bar bar-floor" id="bar-2026-floor" style="width:25.6%"></div></div>
+              <strong class="bar-v">66,048원</strong>
+            </div>
+            <div class="bar-line">
+              <span class="bar-k">최대(상한)</span>
+              <div class="bar-track"><div class="bar bar-cap" id="bar-2026-cap" style="width:51.25%"></div></div>
+              <strong class="bar-v">68,100원</strong>
+            </div>
+          </article>
+
+          <article class="flip-row rev" id="flip-2027">
+            <div class="flip-head">
+              <h3>2027년 이직 (현행 시행령 유지)</h3>
+              <span class="pill warn">역전 380원</span>
+            </div>
+            <div class="bar-line">
+              <span class="bar-k">최소(하한)</span>
+              <div class="bar-track"><div class="bar bar-floor" id="bar-2027-floor" style="width:56%"></div></div>
+              <strong class="bar-v">68,480원</strong>
+            </div>
+            <div class="bar-line">
+              <span class="bar-k">최대(상한)</span>
+              <div class="bar-track"><div class="bar bar-cap" id="bar-2027-cap" style="width:51.25%"></div></div>
+              <strong class="bar-v">68,100원</strong>
+            </div>
+          </article>
+
+          <article class="flip-row draft" id="flip-2027-draft">
+            <div class="flip-head">
+              <h3>2027년 이직 (상한 103% 연동 개정안)</h3>
+              <span class="pill warn">미확정</span>
+            </div>
+            <div class="bar-line">
+              <span class="bar-k">최소(하한)</span>
+              <div class="bar-track"><div class="bar bar-floor" id="bar-draft-floor" style="width:56%"></div></div>
+              <strong class="bar-v">68,480원</strong>
+            </div>
+            <div class="bar-line">
+              <span class="bar-k">최대(상한)</span>
+              <div class="bar-track"><div class="bar bar-cap" id="bar-draft-cap" style="width:82.1%"></div></div>
+              <strong class="bar-v">약 70,568원</strong>
+            </div>
+          </article>
+        </div>
+        <p class="flip-sub">2026년 이직: 최저임금 10,320원 기준. 하루 최소(하한)가 하루 최대(상한)보다 2,052원 낮아, 1일 8시간 근로자는 평균임금에 따라 66,048원에서 68,100원 사이로 정해져요.</p>
+        <p class="flip-sub">2027년 이직 (현행 시행령 유지): 최저임금 10,700원 기준. 하루 최소(하한) 68,480원이 현행 하루 최대(상한) 68,100원을 380원 넘어서, 1일 8시간 근로자는 평균임금과 관계없이 하루 최소(하한) 68,480원이 적용돼요.</p>
+        <p class="flip-sub">2027년 이직 (상한 103% 연동 개정안): 2026년 9월 입법예고된 시행령 개정안(기초일액 상한 = 최저임금 × 8시간 × 1.374)을 적용하면 하루 최대(상한)는 약 70,568원이에요. 하루 최소(하한)의 103% 단순 계산은 70,534원이고, 둘 다 공포 전이라 미확정입니다.</p>
+        <p class="tiny">막대 눈금은 64,000원부터 72,000원 구간을 확대한 것입니다. 최대(상한)액과 최소(하한)액은 신청일이 아니라 이직일 기준으로 적용돼요. 역전은 1일 8시간 기준이고, 단시간 근로자는 하루 최소(하한)가 근로시간에 비례해 낮아져 역전되지 않아요. 2027년 최대(상한)액은 아직 고용노동부 고시 전이에요.</p>
       </div>
     </details>
   </section>
 
-  <!-- 5. 180일 체크리스트 -->
-  <section class="card" aria-labelledby="check-title">
-    <div class="sec-head">
-      <h2 id="check-title">5. 180일 체크리스트</h2>
-      <span class="verdict" id="check-count">0 / 6 확인</span>
-    </div>
-    <ul class="checklist" id="checklist">
-      <li><label class="check-item"><input type="checkbox" data-check="1"><span>이직 사유가 계약 만료, 권고사직, 경영상 해고 같은 비자발적 사유예요. (자발적 퇴사는 원칙 제외, 예외 사유는 따로 확인)</span></label></li>
-      <li><label class="check-item"><input type="checkbox" data-check="2"><span>이직 전 18개월 안에 피보험단위기간 180일을 채웠어요. (주 5일 근무 기준 약 7개월, 실무는 8개월로 잡기)</span></label></li>
-      <li><label class="check-item"><input type="checkbox" data-check="3"><span>마지막 회사를 그만둔 사유가 수급자격 제한 사유(중대한 귀책 등)에 해당하지 않아요.</span></label></li>
-      <li><label class="check-item"><input type="checkbox" data-check="4"><span>근로 의사와 능력이 있고, 재취업을 위한 노력을 적극적으로 할 수 있어요.</span></label></li>
-      <li><label class="check-item"><input type="checkbox" data-check="5"><span>회사에 이직확인서 발급을 요청했고, 고용24에서 제출 여부를 확인했어요.</span></label></li>
-      <li><label class="check-item"><input type="checkbox" data-check="6"><span>이직일 다음 날부터 실업 신고(구직 신청과 수급자격 인정 신청)를 바로 할 준비가 됐어요.</span></label></li>
-    </ul>
-    <div class="unit-calc">
-      <div class="unit-row">
-        <label for="weeks">주 5일 근무 기준 일한 주 수</label>
-        <span class="input-with-suffix">
-          <input id="weeks" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 26" aria-label="주 5일 근무 기준 일한 주 수">
-          <span class="suffix">주</span>
-        </span>
+  <!-- 4. 신청 D-day (접힘) -->
+  <section class="fold" aria-labelledby="dday-title">
+    <details class="more" id="dday-details">
+      <summary>
+        <span class="sum-t" id="dday-title">신청 D-day와 이직확인서 자세히 보기</span>
+        <span class="verdict" id="dday-badge">이직일 입력 대기</span>
+      </summary>
+      <div class="more-body">
+        <div class="dday-grid">
+          <div class="dday-cell dday-key">
+            <span class="save-k">신청 권장일</span>
+            <strong id="dday-apply">—</strong>
+            <span class="dday-sub" id="dday-apply-sub">이직일을 넣으면 표시됩니다.</span>
+          </div>
+          <div class="dday-cell">
+            <span class="save-k">이직확인서 발급 기한</span>
+            <strong id="dday-confirm">—</strong>
+            <span class="dday-sub" id="dday-confirm-sub">요청일부터 10일 안에 사업주가 발급해요.</span>
+          </div>
+          <div class="dday-cell dday-key">
+            <span class="save-k">수급기간 만료일</span>
+            <strong id="dday-expiry">—</strong>
+            <span class="dday-sub" id="dday-expiry-sub">이직일을 넣으면 표시됩니다.</span>
+          </div>
+          <div class="dday-cell">
+            <span class="save-k">대기기간</span>
+            <strong>7일</strong>
+            <span class="dday-sub">실업 신고일부터 7일은 급여가 나오지 않아요.</span>
+          </div>
+        </div>
+        <p class="tiny">수급기간은 신청일이 아니라 이직일 다음 날부터 12개월이라, 신청이 늦으면 남은 기간이 줄어 소정급여일수를 다 못 받을 수 있어요. 이직확인서는 이직일 다음 날 바로 요청하는 게 안전하고, 요청을 받은 사업주는 그날부터 10일 안에 발급해야 해요(고용보험법 시행규칙 제82조의2). 피보험자격 상실신고는 퇴사한 달의 다음 달 15일까지예요.</p>
       </div>
-      <p class="unit-out" id="unit-out">주 수를 넣으면 피보험단위기간을 어림해 드려요.</p>
-    </div>
+    </details>
+    <p class="warn-line" id="dday-warn" hidden></p>
+  </section>
+
+  <!-- 5. 180일 체크리스트 (접힘) -->
+  <section class="fold" aria-labelledby="check-title">
+    <h2 id="check-title" class="sr-only">180일 체크리스트</h2>
+    <details class="more" id="checklist-details">
+      <summary>
+        <span class="sum-t">180일 체크리스트 자세히 보기</span>
+        <span class="verdict" id="check-count">0 / 6 확인</span>
+      </summary>
+      <div class="more-body">
+        <ul class="checklist" id="checklist">
+          <li><label class="check-item"><input type="checkbox" data-check="1"><span>이직 사유가 계약 만료, 권고사직, 경영상 해고 같은 비자발적 사유예요. (자발적 퇴사는 원칙 제외, 예외 사유는 따로 확인)</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="2"><span>이직 전 18개월 안에 피보험단위기간 180일을 채웠어요. (주 5일 근무 기준 약 7개월, 실무는 8개월로 잡기)</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="3"><span>마지막 회사를 그만둔 사유가 수급자격 제한 사유(중대한 귀책 등)에 해당하지 않아요.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="4"><span>근로 의사와 능력이 있고, 재취업을 위한 노력을 적극적으로 할 수 있어요.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="5"><span>회사에 이직확인서 발급을 요청했고, 고용24에서 제출 여부를 확인했어요.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="6"><span>이직일 다음 날부터 실업 신고(구직 신청과 수급자격 인정 신청)를 바로 할 준비가 됐어요.</span></label></li>
+        </ul>
+        <div class="unit-calc">
+          <div class="unit-row">
+            <label for="weeks">주 5일 근무 기준 일한 주 수</label>
+            <span class="input-with-suffix">
+              <input id="weeks" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 26" aria-label="주 5일 근무 기준 일한 주 수">
+              <span class="suffix">주</span>
+            </span>
+          </div>
+          <p class="unit-out" id="unit-out">주 수를 넣으면 피보험단위기간을 어림해 드려요.</p>
+        </div>
+      </div>
+    </details>
     <details class="more" id="check-details">
       <summary>180일 계산 기준 자세히 보기</summary>
       <div class="more-body">
@@ -732,18 +726,11 @@ details.more > .pills{ margin:10px 12px; }
   </section>
 
   <!-- 6. CTA -->
-  <section class="card cta" aria-labelledby="cta-title">
-    <h2 id="cta-title">실업급여 180일, 왜 6개월로 안 끝날까요</h2>
-    <p>주 5일 근무자의 6개월은 156일이라 180일까지 24일이 모자라요. 피보험단위기간을 셈하는 방법과 이직확인서에서 내 숫자를 확인하는 법을 글에 정리해 뒀어요.</p>
-    <a class="btn btn-primary" id="cta-guide" href="https://fourfinger.tistory.com/133?utm_source=calc_d2" data-utm-source="calc_d2" target="_blank" rel="noopener">실업급여 180일 계산 글 보기</a>
-    <p class="cta-note" id="cta-note">기준일 2026-12-21. 실제 수급 자격과 금액은 고용센터 최종 심사 기준이며 2027년 최대(상한)액은 미고시 상태입니다. 이 계산기는 참고용 추정치이고 법적 효력이 없어요.</p>
-  </section>
-
-  <!-- 7. 스티비 구독 CTA -->
-  <section class="card cta stibee-cta" id="stibee-cta" aria-labelledby="stibee-cta-title">
-    <h2 id="stibee-cta-title">바뀌는 기준 알림 받기</h2>
-    <p>2027 실업급여와 생활금융 기준 변경 소식을 이메일로 보내 드려요. 버튼을 누르면 새 창에서 스티비 구독 폼이 열려요.</p>
+  <section class="card cta" id="stibee-cta" aria-labelledby="stibee-cta-title">
+    <h2 id="stibee-cta-title"><span id="cta-title">바뀌는 기준 알림 받기</span></h2>
+    <p class="cta-lead" id="cta-note">2027 실업급여와 생활금융 기준 변경 소식을 이메일로 보내 드려요. 버튼을 누르면 새 창에서 스티비 구독 폼이 열려요.</p>
     <a class="btn btn-primary" id="stibee-cta-btn" href="https://page.stibee.com/subscriptions/537659" target="_blank" rel="noopener noreferrer" data-utm-source="calc_d2">무료 체크리스트 받기</a>
+    <a class="btn btn-ghost" id="cta-guide" href="https://fourfinger.tistory.com/133?utm_source=calc_d2" data-utm-source="calc_d2" target="_blank" rel="noopener">실업급여 180일 계산 글 보기</a>
   </section>
 
 </main>
@@ -759,9 +746,7 @@ details.more > .pills{ margin:10px 12px; }
       <button type="button" class="result-bar-btn" id="rb-jump">상세 보기</button>
     </div>
   </div>
-  <footer class="disclosure" role="note">
-    기준일 2026-12-21. 실제 수급 자격과 금액은 고용센터 최종 심사 기준이며 2027년 최대(상한)액은 미고시 상태입니다.
-  </footer>
+  <footer class="disclosure" id="notice-line" role="note">기준일 2026-12-21. 실제 수급 자격과 금액은 고용센터 최종 심사 기준이며 2027년 최대(상한)액은 미고시 상태입니다.</footer>
 </div>
 
 <noscript>
@@ -1232,9 +1217,6 @@ details.more > .pills{ margin:10px 12px; }
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
-<!-- ============================================================
-     화면(UI) 스크립트
-     ============================================================ -->
 <script id="calc-ui">
 (function () {
   'use strict';
