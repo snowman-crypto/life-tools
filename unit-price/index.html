@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
-<title>1매/1회당 진짜 단가 판독기 | 뭉치로그</title>
+<title>1매/1회당 진짜 단가 판독기</title>
 <meta name="description" content="물티슈, 배변패드, 세탁세제, 두루마리 휴지, 원두커피 두 상품을 1매/1회/1m/1잔당 단가로 비교하고 월간, 연간 절약액을 계산합니다.">
 <style>
 /* ============================================================
@@ -751,19 +751,13 @@ details.more .tiny{ margin-top:8px; }
 
   </div><!-- /panel-event -->
 
-  <!-- 5. 하단 전환 버튼 자리 (스티비 연동 예정) -->
+  <!-- 5. 하단 전환 버튼 (무료 체크리스트 → 스티비 구독 폼) -->
   <section class="card cta" aria-labelledby="cta-title">
     <h2 id="cta-title">더 아끼고 싶다면</h2>
     <p>물티슈, 배변패드, 세제, 화장지, 겨울 가습기 5가지를 사기 전에 10초씩 거르는 기준표를 한 장으로 정리해 뒀어요.</p>
-    <!--
-      연결 시 교체 방법:
-      cta-checklist → href="https://<스티비 구독 페이지>?utm_source=calc_d1"
-      cta-compare   → href="https://<판독 기준표 페이지>?utm_source=calc_d1"
-      두 링크 모두 utm_source=calc_d1 을 붙여 다른 유입 경로(threads_bio / ig_autodm / tistory_ff)와 분리합니다.
-    -->
-    <a class="btn btn-primary" id="cta-checklist" href="#" data-utm-source="calc_d1" data-placeholder="true" aria-describedby="cta-note">무료 체크리스트 받기 <span class="soon">(스티비 연동 예정)</span></a>
-    <a class="btn btn-ghost" id="cta-compare" href="#" data-utm-source="calc_d1" data-placeholder="true" aria-describedby="cta-note">판독 기준표 비교하기</a>
-    <p class="cta-note" id="cta-note">두 버튼 모두 준비 중인 자리예요. 연결되면 각각 <code>?utm_source=calc_d1</code> 추적값이 붙은 주소로 바로 열립니다.</p>
+    <!-- 무료 체크리스트 버튼은 스티비 구독 폼(뭉치 판독 노트)으로 연결. 유입 구분용 data-utm-source="calc_d1" 유지 -->
+    <a class="btn btn-primary" id="cta-checklist" href="https://page.stibee.com/subscriptions/537659" target="_blank" rel="noopener noreferrer" data-utm-source="calc_d1" aria-describedby="cta-note">무료 체크리스트 받기</a>
+    <p class="cta-note" id="cta-note">버튼을 누르면 새 창에서 스티비 구독 폼이 열려요. 이메일 주소만 넣으면 돼요.</p>
   </section>
 
 </main>
@@ -2795,24 +2789,6 @@ details.more .tiny{ margin-top:8px; }
     selectCategory(state.cat);
   }
 
-  /* ---------- 토스트 (준비 중 버튼) ---------- */
-  var toastTimer = null;
-  function showToast(msg) {
-    var t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3800);
-  }
-  function bindPlaceholderCta(id, msg) {
-    var a = document.getElementById(id);
-    if (!a) return;
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      showToast(msg);
-    });
-  }
-
   /* ---------- 테마 토글 ---------- */
   var THEME_NAMES = { auto: '자동', light: '라이트', dark: '다크' };
   var themePref = 'auto';
@@ -2850,8 +2826,6 @@ details.more .tiny{ margin-top:8px; }
     try { localStorage.setItem('d1-theme', themePref); } catch (e) {}
     applyTheme();
   });
-  bindPlaceholderCta('cta-checklist', '무료 체크리스트 구독 페이지는 준비 중이에요. 열리면 이 버튼이 바로 연결됩니다.');
-  bindPlaceholderCta('cta-compare', '판독 기준표 비교 페이지는 준비 중이에요. 열리면 이 자리에서 바로 열려요.');
   applyTheme();
 
   /* ---------- D1 v3 상품명 붙여넣기 자동 입력 연결 ---------- */
