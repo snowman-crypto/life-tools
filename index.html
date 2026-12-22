@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <title>생활 계산 도구 | 뭉치로그</title>
-<meta name="description" content="1매당 진짜 단가를 판독하는 단가 판독기 D1 v2와 2027 실업급여 하한 역전을 판독하는 D2를 한곳에서 엽니다.">
+<meta name="description" content="1매당 진짜 단가를 판독하는 단가 판독기 D1 v2와 2027 실업급여 하한 역전을 판독하는 D2, 퇴사일 손익을 판독하는 D3를 한곳에서 엽니다.">
 <style>
 :root{
   color-scheme: light;
@@ -21,6 +21,7 @@
   --line:#dbe3ee;
   --accent:#1d4ed8;
   --accent-2:#0f766e;
+  --accent-3:#7c3aed;
   --shadow:0 8px 24px rgba(15,23,42,.07);
 }
 @media (prefers-color-scheme: dark){
@@ -36,6 +37,7 @@
     --line:#25324a;
     --accent:#7fb0ff;
     --accent-2:#5fd3c4;
+    --accent-3:#c4b5fd;
     --shadow:0 10px 28px rgba(0,0,0,.35);
   }
 }
@@ -108,6 +110,7 @@ a.tool:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
   background:color-mix(in srgb, var(--accent) 12%, transparent);
 }
 a.tool:nth-child(2) .tag{color:var(--accent-2); background:color-mix(in srgb, var(--accent-2) 14%, transparent)}
+a.tool:nth-child(3) .tag{color:var(--accent-3); background:color-mix(in srgb, var(--accent-3) 12%, transparent)}
 strong.title{
   display:block;
   font-size:19px;
@@ -131,6 +134,7 @@ strong.title{
   color:var(--accent);
 }
 a.tool:nth-child(2) .go{color:var(--accent-2)}
+a.tool:nth-child(3) .go{color:var(--accent-3)}
 footer{
   margin-top:22px;
   padding:0 4px;
@@ -161,6 +165,12 @@ footer{
       <span class="tag">D2</span>
       <strong class="title">2027 실업급여 하한 역전 판독기</strong>
       <span class="desc">이직일 기준 1일 구직급여, 소정급여일수, 총 예상액과 신청 D-day를 계산해요.</span>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="tool" href="./resignation-date/">
+      <span class="tag">D3</span>
+      <strong class="title">퇴사일 손익 판독기</strong>
+      <span class="desc">12월 31일 퇴사와 1월 퇴사를 퇴직금, 연차수당, 실업급여까지 세전과 세후로 비교해요.</span>
       <span class="go">열기 →</span>
     </a>
   </nav>
