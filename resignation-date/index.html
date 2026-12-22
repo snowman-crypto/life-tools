@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<title>퇴사일 손익 판독기 (12월 31일 vs 1월 퇴사)</title>
+<meta name="description" content="입사일, 두 후보 퇴사일(12월 31일 vs 1월), 월급을 넣으면 퇴직금, 퇴직소득세, 연차수당, 추가 근무 급여, 실업급여 하한까지 항목별로 세전과 세후 차이를 계산합니다.">
+<style>
+/* ============================================================
+   포핑거 D 3호 퇴사일 손익 판독기 (12/31 vs 1월)
+   단일 파일 / 외부 CDN 없음 / 모바일 우선 / 라이트, 다크 대응
+   ============================================================ */
+:root{
+  color-scheme: light;
+  --bg:#eef2f7;
+  --bg-grad: radial-gradient(1100px 480px at 50% -120px, #d8e2ef 0%, rgba(238,242,247,0) 70%);
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-2:#cbd5e1;
+  --a:#1d4ed8;
+  --a-bg:#eff6ff;
+  --a-line:#bfdbfe;
+  --b:#0f766e;
+  --b-bg:#f0fdfa;
+  --b-line:#99f6e4;
+  --good:#047857;
+  --good-bg:#ecfdf5;
+  --good-line:#a7f3d0;
+  --warn:#b45309;
+  --warn-bg:#fffbeb;
+  --warn-line:#fde68a;
+  --bad:#b91c1c;
+  --bad-bg:#fef2f2;
+  --bad-line:#fecaca;
+  --btn:#0f172a;
+  --btn-ink:#ffffff;
+  --tag-ink:#ffffff;
+  --toast-bg:#0f172a;
+  --toast-fg:#f8fafc;
+  --focus:#2563eb;
+  --focus-ring: rgba(37,99,235,.18);
+  --disclosure-bg: rgba(255,255,255,.94);
+  --bar-bg: rgba(255,255,255,.97);
+  --shadow: 0 1px 2px rgba(15,23,42,.05), 0 10px 26px -16px rgba(15,23,42,.22);
+  --radius: 18px;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0b1220;
+  --bg-grad: radial-gradient(1100px 480px at 50% -120px, #16243d 0%, rgba(11,18,32,0) 70%);
+  --surface:#111a2b;
+  --surface-2:#0e1626;
+  --ink:#e6edf7;
+  --ink-2:#cbd5e1;
+  --muted:#94a3b8;
+  --line:#1f2c44;
+  --line-2:#2d3d5c;
+  --a:#60a5fa;
+  --a-bg: rgba(59,130,246,.12);
+  --a-line: rgba(96,165,250,.38);
+  --b:#2dd4bf;
+  --b-bg: rgba(45,212,191,.10);
+  --b-line: rgba(45,212,191,.38);
+  --good:#34d399;
+  --good-bg: rgba(52,211,153,.10);
+  --good-line: rgba(52,211,153,.38);
+  --warn:#fbbf24;
+  --warn-bg: rgba(251,191,36,.10);
+  --warn-line: rgba(251,191,36,.38);
+  --bad:#f87171;
+  --bad-bg: rgba(248,113,113,.10);
+  --bad-line: rgba(248,113,113,.38);
+  --btn:#e2e8f0;
+  --btn-ink:#0b1220;
+  --tag-ink:#0b1220;
+  --toast-bg:#e2e8f0;
+  --toast-fg:#0b1220;
+  --focus:#93c5fd;
+  --focus-ring: rgba(147,197,253,.22);
+  --disclosure-bg: rgba(11,18,32,.94);
+  --bar-bg: rgba(11,18,32,.97);
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -16px rgba(0,0,0,.7);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{
+  margin:0;
+  font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:var(--bg-grad);
+  background-repeat:no-repeat;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+}
+button, input{ font:inherit; color:inherit; }
+button{ -webkit-tap-highlight-color: transparent; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; border-radius:10px; }
+.skip{ position:absolute; left:-9999px; top:0; background:var(--btn); color:var(--btn-ink); padding:10px 14px; z-index:200; border-radius:0 0 10px 0; }
+.skip:focus{ left:0; }
+.wrap{ width:100%; max-width:860px; margin:0 auto; padding:0 16px; }
+.pc{ display:none; }
+@media (min-width:720px){ .pc{ display:inline; } }
+
+/* ---------- hero ---------- */
+.hero{ padding:8px 0 2px; }
+.topline{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
+.brand{ display:inline-flex; align-items:center; gap:8px; font-size:.8rem; font-weight:700; color:var(--muted); letter-spacing:.01em; }
+.brand::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--good); flex:0 0 auto; }
+.theme-btn{
+  min-height:44px; min-width:44px; padding:0 14px; border-radius:999px;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink-2);
+  font-size:.8rem; font-weight:700; cursor:pointer; white-space:nowrap;
+}
+.eyebrow{ margin:6px 0 0; font-size:.74rem; font-weight:800; letter-spacing:.05em; color:var(--a); text-transform:uppercase; }
+.hero h1{ margin:4px 0 6px; font-size:clamp(1.2rem, 6vw, 2.25rem); line-height:1.2; letter-spacing:-.035em; font-weight:800; }
+.hero h1 .hl{ color:var(--a); }
+.lead{ margin:0; color:var(--muted); font-size:.9rem; line-height:1.5; }
+.hero-sub{ margin:7px 0 0; padding:7px 10px; border-radius:12px; border:1px solid var(--warn-line); background:var(--warn-bg); font-size:.82rem; color:var(--ink-2); line-height:1.45; }
+.hero-sub strong{ color:var(--warn); }
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px;
+  margin-top:10px;
+}
+.sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+.sec-head h2{ margin:0; font-size:1.05rem; font-weight:800; letter-spacing:-.01em; }
+.hint{ font-size:.8rem; color:var(--muted); font-weight:500; }
+
+/* ---------- chips ---------- */
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+  min-height:44px; padding:0 14px; border-radius:999px;
+  border:1px solid var(--line-2); background:var(--surface-2); color:var(--ink-2);
+  font-weight:700; font-size:.9rem; cursor:pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.chip:hover{ border-color:var(--ink-2); }
+.chip[aria-pressed="true"]{ background:var(--btn); color:var(--btn-ink); border-color:var(--btn); }
+.tools{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.tools .hint{ margin-right:auto; }
+.mini-btn{
+  min-height:44px; padding:0 12px; border-radius:10px;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink-2);
+  font-weight:600; font-size:.84rem; cursor:pointer;
+}
+.mini-btn:hover{ background:var(--surface-2); }
+
+/* ---------- fields ---------- */
+.fields{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.field.span2{ grid-column:1 / -1; }
+.flabel{ display:flex; align-items:center; gap:6px; font-size:.82rem; font-weight:700; color:var(--muted); }
+.opt{ font-weight:600; font-size:.68rem; padding:1px 6px; border-radius:6px; background:var(--surface-2); border:1px solid var(--line); color:var(--muted); }
+.input-with-suffix{
+  display:flex; align-items:center; min-width:0;
+  border:1px solid var(--line-2); border-radius:12px; background:var(--surface);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.input-with-suffix:focus-within{ border-color:var(--focus); box-shadow:0 0 0 3px var(--focus-ring); }
+.input-with-suffix input{
+  flex:1 1 auto; min-width:0; width:100%; height:48px;
+  border:0; outline:0; background:transparent; color:var(--ink);
+  font-size:1.05rem; font-weight:700; padding:0 4px 0 12px;
+  font-variant-numeric:tabular-nums;
+}
+.input-with-suffix input::placeholder{ color:var(--muted); opacity:.65; font-weight:500; font-size:.9rem; }
+.input-with-suffix .suffix{ flex:0 0 auto; padding:0 12px 0 4px; color:var(--muted); font-size:.84rem; font-weight:600; white-space:nowrap; }
+.date-input{
+  width:100%; min-width:0; height:48px; padding:0 12px;
+  border:1px solid var(--line-2); border-radius:12px; background:var(--surface); color:var(--ink);
+  font-size:1.02rem; font-weight:700; font-variant-numeric:tabular-nums;
+}
+.date-input:focus{ outline:0; border-color:var(--focus); box-shadow:0 0 0 3px var(--focus-ring); }
+.date-wrap{ position:relative; display:block; }
+.date-wrap .date-input{ color:transparent; caret-color:transparent; }
+.date-wrap .date-input::-webkit-datetime-edit{ color:transparent; }
+.date-wrap .date-display{
+  position:absolute; left:12px; right:44px; top:0; height:48px;
+  display:flex; align-items:center; pointer-events:none;
+  font-size:1.02rem; font-weight:700; font-variant-numeric:tabular-nums;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink);
+}
+.date-wrap .date-display.empty{ color:var(--muted); font-weight:600; font-size:.95rem; }
+.date-wrap .date-input::-webkit-calendar-picker-indicator{ opacity:1; cursor:pointer; }
+.mode{
+  grid-column:1 / -1; display:flex; gap:4px; padding:4px;
+  background:var(--surface-2); border:1px solid var(--line); border-radius:12px;
+}
+.mode button{
+  flex:1 1 0; min-width:0; min-height:44px; padding:0 6px; border:0; border-radius:9px;
+  background:transparent; color:var(--muted); font-weight:700; font-size:.82rem; cursor:pointer;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.mode button[aria-pressed="true"]{ background:var(--surface); color:var(--ink); box-shadow:var(--shadow); }
+
+/* ---------- verdict / pills ---------- */
+.pills{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; min-height:26px; }
+.pill{
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:.78rem; font-weight:700; padding:4px 9px; border-radius:999px;
+  border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); line-height:1.35;
+}
+.pill.warn{ background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn); }
+.pill.ok{ background:var(--good-bg); border-color:var(--good-line); color:var(--good); }
+.pill.bad{ background:var(--bad-bg); border-color:var(--bad-line); color:var(--bad); }
+.verdict{
+  display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px;
+  font-weight:800; font-size:.82rem; background:var(--surface-2); border:1px solid var(--line); color:var(--muted);
+  white-space:nowrap;
+}
+.verdict.win{ background:var(--good-bg); border-color:var(--good-line); color:var(--good); }
+.verdict.warn{ background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn); }
+
+/* ---------- result summary ---------- */
+.res-top{ display:grid; gap:8px; }
+@media (min-width:600px){ .res-top{ grid-template-columns:1.1fr .9fr; } }
+.res-main{ padding:12px; border-radius:14px; border:1px solid var(--a-line); background:var(--a-bg); min-width:0; }
+.res-main.win{ border-color:var(--good-line); background:var(--good-bg); }
+.res-main.warn{ border-color:var(--warn-line); background:var(--warn-bg); }
+.res-tag{ display:inline-block; font-size:.76rem; font-weight:800; color:var(--a); margin-bottom:2px; }
+.res-main.win .res-tag{ color:var(--good); }
+.res-main.warn .res-tag{ color:var(--warn); }
+.res-price{ display:flex; align-items:baseline; flex-wrap:wrap; gap:3px; font-weight:800; letter-spacing:-.02em; line-height:1.15; font-variant-numeric:tabular-nums; }
+.res-price .num{ font-size:clamp(1.7rem, 7.2vw, 2.5rem); }
+.res-sub{ margin-top:5px; font-size:.8rem; color:var(--ink-2); font-weight:600; line-height:1.45; }
+.res-side{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+@media (min-width:600px){ .res-side{ grid-template-columns:1fr; } }
+.save-cell{ display:flex; flex-direction:column; gap:2px; min-width:0; padding:9px 10px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); }
+.save-k{ font-size:.72rem; font-weight:700; color:var(--muted); line-height:1.3; }
+.save-cell strong{ font-size:clamp(.86rem, 3.4vw, 1.06rem); font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink); line-height:1.25; word-break:keep-all; }
+.notice-line{ margin:10px 0 0; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); font-size:.8rem; color:var(--ink-2); line-height:1.45; }
+.res-empty{ font-size:.9rem; color:var(--muted); line-height:1.5; margin:10px 0 0; }
+
+/* ---------- A / B table ---------- */
+.ab-wrap{ margin-top:12px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); overflow:hidden; }
+.ab-table{ width:100%; border-collapse:collapse; table-layout:fixed; font-size:.76rem; }
+.ab-table th, .ab-table td{ padding:7px 7px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; line-height:1.35; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.ab-table thead th{ font-size:.7rem; font-weight:800; color:var(--muted); background:var(--surface); }
+.ab-table th[scope="row"]{ text-align:left; font-weight:700; color:var(--ink-2); width:31%; }
+.ab-table td{ font-weight:800; color:var(--ink); }
+.ab-table td.col-a{ color:var(--ink-2); }
+.ab-table td.col-b{ color:var(--a); }
+.ab-table thead th .unit{ display:block; font-weight:600; font-size:.66rem; color:var(--muted); margin-top:1px; }
+.ab-table tr:last-child th, .ab-table tr:last-child td{ border-bottom:0; }
+.ab-note{ margin:0; padding:8px 10px; font-size:.72rem; color:var(--muted); line-height:1.45; border-top:1px solid var(--line); }
+
+/* ---------- 항목별 ± 비교 ---------- */
+.cmp-legend{ margin:-4px 0 10px; font-size:.76rem; color:var(--muted); line-height:1.45; }
+.cmp-list{ display:grid; gap:8px; }
+.cmp-row{ padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); min-width:0; }
+.cmp-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.cmp-head h3{ margin:0; font-size:.92rem; font-weight:800; letter-spacing:-.01em; }
+.cmp-delta{ font-size:.9rem; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink); }
+.cmp-delta.good{ color:var(--good); }
+.cmp-delta.bad{ color:var(--warn); }
+.cmp-delta.muted{ color:var(--muted); font-weight:700; }
+.cmp-bar-track{ position:relative; height:10px; margin-top:8px; border-radius:999px; background:var(--line); overflow:hidden; }
+.cmp-bar-track::before{ content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--line-2); z-index:1; }
+.cmp-bar-fill{ position:absolute; top:0; bottom:0; width:0; border-radius:999px; background:var(--good); transition:width .25s ease, left .25s ease; }
+.cmp-bar-fill.pos{ left:50%; }
+.cmp-bar-fill.neg{ right:50%; }
+.cmp-bar-fill.bad{ background:var(--warn); }
+.cmp-nums{ display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:7px; font-size:.78rem; color:var(--muted); font-weight:700; font-variant-numeric:tabular-nums; }
+.cmp-nums b{ color:var(--ink); font-weight:800; }
+.cmp-nums .n-b b{ color:var(--a); }
+.cmp-sub{ margin:6px 0 0; font-size:.79rem; color:var(--ink-2); line-height:1.5; }
+.cmp-sub .line{ display:block; }
+.cmp-ref{ display:grid; gap:6px; margin-top:8px; }
+@media (min-width:600px){ .cmp-ref{ grid-template-columns:1fr 1fr; } }
+.ref-cell{ padding:8px 10px; border-radius:12px; border:1px solid var(--line); background:var(--surface); font-size:.78rem; line-height:1.5; color:var(--ink-2); min-width:0; }
+.ref-cell strong{ display:block; font-size:.76rem; font-weight:800; color:var(--a); margin-bottom:2px; }
+.ref-note{ margin:6px 0 0; font-size:.75rem; color:var(--muted); line-height:1.5; }
+.total-box{ margin-top:10px; border:1px solid var(--a-line); border-radius:14px; padding:2px 12px; background:var(--a-bg); }
+.bd-row{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:.85rem; color:var(--ink-2); }
+.bd-row:last-child{ border-bottom:0; }
+.bd-row span{ min-width:0; }
+.bd-row strong{ font-variant-numeric:tabular-nums; font-weight:800; white-space:nowrap; color:var(--ink); }
+.bd-row.bd-main{ font-weight:800; color:var(--ink); }
+.bd-row.bd-main strong{ color:var(--a); }
+.bd-row.bd-main strong.good{ color:var(--good); }
+.bd-row.bd-main strong.bad{ color:var(--warn); }
+.total-note{ margin:6px 0 8px; font-size:.74rem; color:var(--muted); line-height:1.5; }
+
+/* ---------- 접힘 설명 (<details>) ---------- */
+details.more{
+  margin-top:10px; border:1px solid var(--line); border-radius:12px;
+  background:var(--surface-2); overflow:hidden;
+}
+details.more > summary{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  min-height:44px; padding:9px 12px; cursor:pointer; list-style:none;
+  font-size:.82rem; font-weight:800; color:var(--ink-2); line-height:1.4;
+}
+details.more > summary::-webkit-details-marker{ display:none; }
+details.more > summary::after{
+  content:"+"; flex:0 0 auto; width:22px; height:22px; border-radius:50%;
+  display:grid; place-items:center; background:var(--surface); border:1px solid var(--line-2);
+  font-size:.86rem; font-weight:800; color:var(--muted);
+}
+details.more[open] > summary::after{ content:"\2212"; }
+details.more[open] > summary{ border-bottom:1px solid var(--line); }
+details.more .more-body{ padding:10px 12px 12px; }
+details.more .more-body > :first-child{ margin-top:0; }
+details.more .more-body > :last-child{ margin-bottom:0; }
+.tiny{ margin:10px 0 0; font-size:.76rem; color:var(--muted); line-height:1.55; }
+.tiny strong{ color:var(--ink-2); }
+.tiny .line{ display:block; margin-top:4px; }
+.share-box{ margin:10px 12px 12px; padding:12px; border-radius:14px; border:1px solid var(--a-line); background:var(--a-bg); }
+.share-line{ margin:6px 0 10px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface); font-size:.84rem; font-weight:600; line-height:1.5; user-select:all; -webkit-user-select:all; }
+.share-box .mini-btn{ width:100%; min-height:44px; font-weight:800; background:var(--btn); color:var(--btn-ink); border-color:var(--btn); }
+
+/* ---------- checklist ---------- */
+.checklist{ list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.check-item{
+  display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:6px 9px;
+  border:1px solid var(--line); border-radius:12px; background:var(--surface);
+  cursor:pointer; font-size:.84rem; line-height:1.42; color:var(--ink-2);
+}
+.check-item input{ width:20px; height:20px; margin:2px 0 0; accent-color:var(--a); flex:0 0 auto; }
+.check-item.checked{ border-color:var(--good-line); background:var(--good-bg); color:var(--ink); }
+
+/* ---------- CTA ---------- */
+.cta h2{ margin:0 0 6px; font-size:1.05rem; font-weight:800; }
+.cta p{ margin:0 0 12px; font-size:.9rem; color:var(--muted); line-height:1.5; }
+.btn{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px 6px;
+  min-height:52px; padding:10px 16px; border-radius:14px;
+  font-weight:800; font-size:.98rem; text-decoration:none; text-align:center; cursor:pointer;
+  transition: transform .12s ease, opacity .15s ease;
+}
+.btn:active{ transform:translateY(1px); }
+.btn-primary{ background:var(--btn); color:var(--btn-ink); border:1px solid var(--btn); }
+.btn-outline{ background:var(--surface); color:var(--ink); border:1px solid var(--line-2); margin-top:8px; }
+.cta-note{ margin:10px 0 0; font-size:.74rem; color:var(--muted); line-height:1.5; }
+.stibee-cta{ border-color:var(--a-line); }
+
+/* ---------- 하단 고정 미니 결과바 ---------- */
+.bottom-dock{ position:fixed; left:0; right:0; bottom:0; z-index:50; pointer-events:none; }
+.bottom-dock > *{ pointer-events:auto; }
+.result-bar{
+  background:var(--bar-bg); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line-2);
+  box-shadow:0 -10px 24px -18px rgba(15,23,42,.55);
+  transition:transform .22s ease, opacity .22s ease;
+}
+.result-bar.is-quiet{ transform:translateY(110%); opacity:0; pointer-events:none; }
+.result-bar-in{ display:flex; align-items:center; gap:8px; padding-top:7px; padding-bottom:7px; }
+.result-bar-text{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.result-bar-k{ font-size:.68rem; font-weight:800; letter-spacing:.05em; color:var(--a); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.result-bar-v{ font-size:clamp(.78rem, 3.5vw, .92rem); font-weight:800; color:var(--ink); line-height:1.3; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.result-bar-btn{
+  flex:0 0 auto; min-height:44px; padding:0 13px; border-radius:999px;
+  border:1px solid var(--btn); background:var(--btn); color:var(--btn-ink);
+  font-size:.82rem; font-weight:800; cursor:pointer; white-space:nowrap;
+}
+
+/* ---------- toast / disclosure ---------- */
+.toast{
+  position:fixed; left:50%; bottom:calc(136px + env(safe-area-inset-bottom, 0px)); z-index:60;
+  transform:translate(-50%, 8px); max-width:calc(100vw - 28px); width:max-content;
+  padding:12px 16px; border-radius:12px; background:var(--toast-bg); color:var(--toast-fg);
+  font-size:.86rem; font-weight:700; line-height:1.45; text-align:center;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.45);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+.toast.show{ opacity:1; visibility:visible; transform:translate(-50%, 0); }
+.disclosure{
+  background:var(--disclosure-bg); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+  padding:8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  font-size:.72rem; line-height:1.4; color:var(--muted); text-align:center;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+}
+@media (max-width:380px){
+  .wrap{ padding:0 12px; }
+  .card{ padding:14px; }
+  .fields{ grid-template-columns:1fr; }
+  .field.span2{ grid-column:auto; }
+  .res-side{ grid-template-columns:1fr 1fr; }
+  .cmp-nums{ font-size:.74rem; }
+  .ab-table{ font-size:.72rem; }
+}
+</style>
+<!-- 초기 테마(깜빡임 방지): 저장된 선호 → 없으면 OS 설정 -->
+<script>
+(function(){
+  try{
+    var p = localStorage.getItem('d3-theme') || 'auto';
+    var dark = p === 'dark' || (p === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }catch(e){ document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline">
+      <span class="brand">포핑거 생활 계산기</span>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="화면 테마 바꾸기">테마 자동</button>
+    </div>
+    <p class="eyebrow">D-3 / 퇴사일 손익 판독기</p>
+    <h1>12월 31일 퇴사 vs 1월 퇴사,<br><span class="hl">세후로 얼마 차이날까요</span></h1>
+    <p class="lead">입사일, 두 후보 퇴사일, 월급만 넣으면 퇴직금, 퇴직소득세, 연차수당, 추가 근무 급여, 실업급여 하한까지<br class="pc"> 항목별로 나눠 후보 A와 후보 B를 세전과 세후로 비교해 드립니다.</p>
+    <p class="hero-sub">2027년 이직이면 실업급여 하한이 66,048원에서 <strong>68,480원</strong>으로 오르고, 회계연도 기준이면 <strong>1월 1일 재직</strong>만으로 새해 연차 15일 이상이 생겨요. 2027년 상한(68,100원)은 아직 미고시예요.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- 1. 조건 입력 -->
+  <section class="card" aria-labelledby="input-title">
+    <div class="sec-head">
+      <h2 id="input-title">1. 내 조건 넣기</h2>
+      <span class="hint">입력하는 즉시 계산됩니다</span>
+    </div>
+    <div class="fields">
+      <label class="field span2">
+        <span class="flabel">입사일</span>
+        <span class="date-wrap">
+          <input id="hire-date" class="date-input" type="date" min="2000-01-01" max="2028-12-31" aria-label="입사일">
+          <span class="date-display empty" id="hire-date-display" aria-hidden="true">날짜를 선택하세요</span>
+        </span>
+      </label>
+      <label class="field span2">
+        <span class="flabel">후보 A 퇴사일</span>
+        <span class="date-wrap">
+          <input id="quit-a" class="date-input" type="date" min="2025-01-01" max="2028-12-31" aria-label="후보 A 퇴사일">
+          <span class="date-display empty" id="quit-a-display" aria-hidden="true">날짜를 선택하세요</span>
+        </span>
+      </label>
+      <label class="field span2">
+        <span class="flabel">후보 B 퇴사일</span>
+        <span class="date-wrap">
+          <input id="quit-b" class="date-input" type="date" min="2025-01-01" max="2028-12-31" aria-label="후보 B 퇴사일">
+          <span class="date-display empty" id="quit-b-display" aria-hidden="true">날짜를 선택하세요</span>
+        </span>
+      </label>
+      <label class="field">
+        <span class="flabel">월 과세급여 (세전)</span>
+        <span class="input-with-suffix">
+          <input id="monthly-pay" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 3500000" aria-label="월 과세급여 (세전)">
+          <span class="suffix">원 / 월</span>
+        </span>
+      </label>
+      <label class="field">
+        <span class="flabel">연간 상여금 <span class="opt">선택</span></span>
+        <span class="input-with-suffix">
+          <input id="annual-bonus" type="text" inputmode="decimal" autocomplete="off" placeholder="없으면 비워두기" aria-label="연간 상여금">
+          <span class="suffix">원 / 년</span>
+        </span>
+      </label>
+      <div class="field span2">
+        <span class="flabel">연차 부여 기준</span>
+        <div class="mode" id="leave-basis" role="group" aria-label="연차 부여 기준">
+          <button type="button" data-basis="fiscal" aria-pressed="true">회계연도 1월 1일</button>
+          <button type="button" data-basis="anniversary" aria-pressed="false">입사일 기준</button>
+        </div>
+      </div>
+      <label class="field">
+        <span class="flabel">미사용 연차 일수 <span class="opt">선택</span></span>
+        <span class="input-with-suffix">
+          <input id="unused-leave" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 3" aria-label="미사용 연차 일수">
+          <span class="suffix">일</span>
+        </span>
+      </label>
+      <div class="field">
+        <span class="flabel">퇴사 사유</span>
+        <div class="mode" id="reason-mode" role="group" aria-label="퇴사 사유">
+          <button type="button" data-reason="involuntary" aria-pressed="true">비자발적</button>
+          <button type="button" data-reason="voluntary" aria-pressed="false">자발적</button>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <span class="hint">값이 비면 예시로 먼저 확인해 보세요.</span>
+      <button type="button" class="mini-btn" id="btn-example">예시 값 넣어보기</button>
+      <button type="button" class="mini-btn" id="btn-reset">초기화</button>
+    </div>
+    <details class="more" id="input-details">
+      <summary>입력 기준과 계산 가정 자세히 보기</summary>
+      <div class="more-body">
+        <p class="tiny">월 과세급여는 통상임금(기본급과 고정수당)으로 가정하고 1일 통상임금은 월급 ÷ 209시간 × 8시간으로 계산해요. 연간 상여금은 퇴사 전 3개월 평균임금에 3/12만 반영했어요. 두 후보 퇴사일은 마지막 근무일 기준이에요. 퇴사 사유를 비자발적으로 두면 실업급여 하한 차이를 합계에 넣고, 자발적이면 실업급여를 빼요.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2. 한눈에 비교 결론 -->
+  <section class="card result" aria-labelledby="res-title">
+    <div class="sec-head">
+      <h2 id="res-title">2. 한눈에 비교 결론</h2>
+      <span class="verdict" id="verdict-badge">입력 대기</span>
+    </div>
+
+    <div class="res-top" id="summary-body">
+      <div class="res-main" id="res-main">
+        <span class="res-tag" id="summary-tag">세후 기준, 후보 B − 후보 A 차이</span>
+        <div class="res-price" id="summary-main"><span class="num" id="summary-amount">—</span></div>
+        <div class="res-sub" id="summary-sub">입사일, 후보 A와 B 퇴사일, 월 과세급여를 넣으면 바로 비교해 드려요.</div>
+      </div>
+      <div class="res-side">
+        <div class="save-cell"><span class="save-k">추가 근무</span><strong id="sum-extra-days">—</strong></div>
+        <div class="save-cell"><span class="save-k">세전 차이</span><strong id="sum-gross-diff">—</strong></div>
+        <div class="save-cell"><span class="save-k">세후 차이</span><strong id="sum-net-diff">—</strong></div>
+      </div>
+    </div>
+
+    <p class="res-empty" id="res-empty">입사일, 후보 A와 B 퇴사일, 월 과세급여를 넣으면 두 날짜의 세후 차이가 여기 표시됩니다.</p>
+
+    <div id="summary-body2">
+      <div class="ab-wrap" id="ab-wrap">
+        <table class="ab-table" aria-label="후보 A와 후보 B 정산 비교표">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" id="ab-th-a">후보 A</th><th scope="col" id="ab-th-b">후보 B</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">재직일수</th><td class="col-a" id="ab-days-a">—</td><td class="col-b" id="ab-days-b">—</td></tr>
+            <tr><th scope="row">근속연수 (퇴직소득세)</th><td class="col-a" id="ab-years-a">—</td><td class="col-b" id="ab-years-b">—</td></tr>
+            <tr><th scope="row">퇴직금 (세전)</th><td class="col-a" id="ab-sev-a">—</td><td class="col-b" id="ab-sev-b">—</td></tr>
+            <tr><th scope="row">퇴직소득세 (지방세 포함)</th><td class="col-a" id="ab-sevtax-a">—</td><td class="col-b" id="ab-sevtax-b">—</td></tr>
+            <tr><th scope="row">추가 근무 급여 (세전)</th><td class="col-a" id="ab-extra-a">—</td><td class="col-b" id="ab-extra-b">—</td></tr>
+            <tr><th scope="row">연차수당 (세전)</th><td class="col-a" id="ab-leave-a">—</td><td class="col-b" id="ab-leave-b">—</td></tr>
+            <tr><th scope="row">세후 합계 (실업급여 제외)</th><td class="col-a" id="ab-net-a">—</td><td class="col-b" id="ab-net-b">—</td></tr>
+            <tr><th scope="row">실업급여 1일 추정</th><td class="col-a" id="ab-ub-a">—</td><td class="col-b" id="ab-ub-b">—</td></tr>
+          </tbody>
+        </table>
+        <p class="ab-note">세후 합계는 퇴직금과 연차수당, 추가 근무 급여에서 퇴직소득세와 4대보험, 근로소득세를 뺀 어림값이에요. 실업급여는 비과세라 세전과 세후가 같아요.</p>
+      </div>
+
+      <div class="pills" id="res-pills" aria-label="판독 참고 사항"></div>
+
+      <p class="notice-line" id="notice-line">기준일 2026-12-22. 회사 취업규칙, 임금 구성, 고용센터 심사에 따라 실제 금액이 달라질 수 있으며 2027년 실업급여 상한(68,100원)은 미고시 상태예요. 이 계산기는 참고용 추정치예요.</p>
+
+      <details class="more" id="share-details">
+        <summary>한 줄 요약 복사하기</summary>
+        <div class="share-box" id="share-box">
+          <span class="save-k">한 줄 요약</span>
+          <p class="share-line" id="share-text"></p>
+          <button type="button" class="mini-btn" id="copy-btn">한 줄 요약 복사하기</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 3. 항목별 ± 비교 -->
+  <section class="card" aria-labelledby="cmp-title">
+    <div class="sec-head">
+      <h2 id="cmp-title">3. 항목별 ± 비교</h2>
+      <span class="verdict" id="cmp-badge">B − A</span>
+    </div>
+    <p class="cmp-legend">막대는 두 후보의 차이(후보 B − 후보 A)를 금액 크기로 그린 것이에요. 초록색은 후보 B가 유리한 방향, 주황색은 후보 B에게 불리한 방향이에요.</p>
+
+    <div class="cmp-list">
+      <div class="cmp-row" id="row-tenure">
+        <div class="cmp-head">
+          <h3>① 재직일수와 근속연수</h3>
+          <span class="cmp-delta muted" id="delta-tenure">—</span>
+        </div>
+        <p class="cmp-sub" id="sub-tenure">조건을 넣으면 표시됩니다.</p>
+      </div>
+
+      <div class="cmp-row" id="row-severance">
+        <div class="cmp-head">
+          <h3>② 퇴직금</h3>
+          <span class="cmp-delta muted" id="delta-severance">—</span>
+        </div>
+        <div class="cmp-bar-track"><div class="cmp-bar-fill" id="bar-severance"></div></div>
+        <div class="cmp-nums">
+          <span class="n-a">A <b id="a-severance">—</b></span>
+          <span class="n-b">B <b id="b-severance">—</b></span>
+        </div>
+        <p class="cmp-sub" id="sub-severance">조건을 넣으면 표시됩니다.</p>
+      </div>
+
+      <div class="cmp-row" id="row-sev-tax">
+        <div class="cmp-head">
+          <h3>③ 퇴직소득세</h3>
+          <span class="cmp-delta muted" id="delta-sev-tax">—</span>
+        </div>
+        <div class="cmp-bar-track"><div class="cmp-bar-fill" id="bar-sev-tax"></div></div>
+        <div class="cmp-nums">
+          <span class="n-a">A <b id="a-sev-tax">—</b></span>
+          <span class="n-b">B <b id="b-sev-tax">—</b></span>
+        </div>
+        <p class="cmp-sub" id="sub-sev-tax">조건을 넣으면 표시됩니다.</p>
+      </div>
+
+      <div class="cmp-row" id="row-extra">
+        <div class="cmp-head">
+          <h3>④ 추가 근무 급여</h3>
+          <span class="cmp-delta muted" id="delta-extra">—</span>
+        </div>
+        <div class="cmp-bar-track"><div class="cmp-bar-fill" id="bar-extra"></div></div>
+        <div class="cmp-nums">
+          <span class="n-a">A <b id="a-extra">—</b></span>
+          <span class="n-b">B <b id="b-extra">—</b></span>
+        </div>
+        <p class="cmp-sub" id="sub-extra">조건을 넣으면 표시됩니다.</p>
+      </div>
+
+      <div class="cmp-row" id="row-leave">
+        <div class="cmp-head">
+          <h3>⑤ 연차수당 변화</h3>
+          <span class="cmp-delta muted" id="delta-leave">—</span>
+        </div>
+        <div class="cmp-bar-track"><div class="cmp-bar-fill" id="bar-leave"></div></div>
+        <div class="cmp-nums">
+          <span class="n-a">A <b id="a-leave">—</b></span>
+          <span class="n-b">B <b id="b-leave">—</b></span>
+        </div>
+        <p class="cmp-sub" id="sub-leave">조건을 넣으면 표시됩니다.</p>
+      </div>
+
+      <div class="cmp-row" id="row-unemp">
+        <div class="cmp-head">
+          <h3>⑥ 실업급여 하한 차이</h3>
+          <span class="cmp-delta muted" id="delta-unemp">—</span>
+        </div>
+        <div class="cmp-bar-track"><div class="cmp-bar-fill" id="bar-unemp"></div></div>
+        <div class="cmp-nums">
+          <span class="n-a">A <b id="a-unemp">—</b></span>
+          <span class="n-b">B <b id="b-unemp">—</b></span>
+        </div>
+        <p class="cmp-sub" id="sub-unemp">조건을 넣으면 표시됩니다.</p>
+      </div>
+
+      <div class="cmp-row" id="row-jan">
+        <div class="cmp-head">
+          <h3>⑦ 1월 건강보험과 연말정산 (참고)</h3>
+          <span class="cmp-delta muted" id="delta-jan">합계 제외</span>
+        </div>
+        <div class="cmp-ref">
+          <div class="ref-cell" id="ref-a"><strong>후보 A</strong>조건을 넣으면 표시됩니다.</div>
+          <div class="ref-cell" id="ref-b"><strong>후보 B</strong>조건을 넣으면 표시됩니다.</div>
+        </div>
+        <p class="ref-note" id="sub-jan">건강보험료는 매월 1일 기준 자격으로 부과돼요. 새 직장에 1일 입사하면 그 달부터 직장 보험료, 2일 이후 입사하면 그 달은 지역 보험료로 부과돼요.</p>
+      </div>
+    </div>
+
+    <div class="total-box">
+      <div class="bd-row"><span>세전 합계 차이 (B − A)</span><strong id="total-gross">—</strong></div>
+      <div class="bd-row bd-main"><span>세후 합계 차이 (B − A)</span><strong id="total-net">—</strong></div>
+      <p class="total-note">실업급여 차이는 비과세라 세전과 세후가 같아요. 1월 건강보험과 연말정산은 금액이 사람마다 달라 합계에 넣지 않았어요.</p>
+    </div>
+
+    <details class="more" id="calc-details">
+      <summary>항목별 계산 과정 자세히 보기</summary>
+      <div class="more-body">
+        <div class="tiny" id="calc-steps">조건을 넣으면 계산 과정이 여기에 표시됩니다.</div>
+      </div>
+    </details>
+
+    <details class="more" id="assume-details">
+      <summary>가정과 주의 사항 자세히 보기</summary>
+      <div class="more-body">
+        <p class="tiny"><strong>기준일 2026-12-22.</strong> 실제 금액은 회사 취업규칙, 임금 구성(비과세 수당, 고정수당), 상여 지급 시기, 고용센터 판단에 따라 달라질 수 있어요. 이 계산기는 법적 효력이 없는 참고용 추정치예요.</p>
+        <p class="tiny"><strong>퇴직금</strong> 1일 평균임금은 (월 과세급여 × 3 + 연간 상여금 × 3/12) ÷ 퇴사일 직전 3개월 달력 일수로 어림했어요. 평균임금이 통상임금(월급 ÷ 209시간 × 8시간)보다 낮으면 통상임금을 적용해요(근로기준법 제2조, 근로기준법 시행령 제2조). 재직 1년 미만은 퇴직금이 없어요.</p>
+        <p class="tiny"><strong>퇴직소득세</strong> 국세청 방식(근속연수공제, 환산급여, 환산급여공제, 기본세율, 근속연수 나누기)으로 계산하고 지방소득세 10%를 더했어요. 근속연수는 1년 미만 기간이 있으면 1년으로 올림해 계산해요(소득세법 제48조).</p>
+        <p class="tiny"><strong>연차수당</strong> 회계연도 1월 1일 기준이면 1월 1일 재직으로 그해 연차(근로기준법 제60조, 3년 이상 2년마다 1일 가산, 최대 25일)가 새로 발생한다고 가정했어요. 입사일 기준이면 입사기념일 다음 날에 발생해요. 1일 연차수당은 통상임금(월급 ÷ 209시간 × 8시간) 기준이고, 입력한 미사용 연차는 두 후보 모두 정산된다고 봤어요. 회사가 퇴사 시 입사일 기준으로 재정산하거나 연초 연차를 회수하는 취업규칙이면 달라질 수 있어요.</p>
+        <p class="tiny"><strong>추가 근무 급여</strong> 두 후보 퇴사일 사이의 달력 일수를 그 달 일수로 나눈 단순 일할 추정치예요. 세후 계산에는 4대보험(국민연금 5%, 건강보험 3.595%, 장기요양 건보료의 13.9%, 고용보험 0.9%)과 연봉 기준 추정 한계세율을 적용했어요. 장기요양 13.9%는 의결됐고 시행령 개정 전, 고용보험 1.0% 인상안은 반영하지 않았어요.</p>
+        <p class="tiny"><strong>실업급여</strong> 이직일(마지막 근무일) 기준 최저임금으로 정해요. 2026년 이직 하한은 1일 66,048원(최저임금 10,320원), 2027년 이직 하한은 1일 68,480원(최저임금 10,700원)이고 2027년 상한은 미고시예요. 현행 시행령(상한 68,100원)을 유지하면 2027년에는 하한이 상한보다 커서 하한이 적용돼요. 비자발적 퇴사이고 피보험 단위기간 180일(재직일수의 약 6/7로 어림) 이상일 때만 계산에 넣었어요. 소정급여일수는 50세 미만 표 기준이고, 50세 이상은 30일에서 60일 더 받아요.</p>
+        <p class="tiny"><strong>건강보험과 연말정산</strong> 1월 건강보험료는 소득, 재산, 세대 기준인 지역가입자 보험료와 피부양자 가능성에 따라 달라 합계에 넣지 않았어요. 12월 퇴사는 12월 급여 지급 시 연말정산이 끝나 간소화 자료를 쓰지 못하고, 놓친 공제는 이듬해 5월 종합소득세 신고로 되살려요. 1월 퇴사는 다음 해 2월분 급여 지급 시 정산해 간소화 자료를 반영할 수 있어요. 건강보험료는 매월 1일 기준 자격으로 부과돼서, 새 직장에 1일 입사하면 그 달부터 직장 보험료, 2일 이후 입사하면 그 달은 지역 보험료로 부과돼요.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. 신청 정산 체크리스트 -->
+  <section class="card" aria-labelledby="check-title">
+    <div class="sec-head">
+      <h2 id="check-title">4. 신청 정산 체크리스트</h2>
+      <span class="verdict" id="check-count">0 / 8 확인</span>
+    </div>
+    <details class="more" id="checklist-details">
+      <summary>퇴사 전에 챙길 것 8가지 펼쳐 보기</summary>
+      <div class="more-body">
+        <ul class="checklist" id="checklist">
+          <li><label class="check-item"><input type="checkbox" data-check="1"><span>마지막 급여를 받기 전에 소득, 세액 공제신고서와 증빙(의료비, 월세, 연금계좌, 기부금)을 회사에 냈어요.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="2"><span>남은 연차는 퇴사 전에 다 쓰거나 연차수당으로 정산되는지 인사팀에 확인했어요.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="3"><span>퇴직금은 퇴사일부터 14일 안에 받아요. 늦어지면 지연이자를 청구할 수 있어요.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="4"><span>퇴사 다음 날 이직확인서 발급을 회사에 요청하고, 고용24에서 피보험자격 상실 여부를 확인했어요.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="5"><span>이직일 다음 날부터 12개월 안에 고용24에서 실업급여를 신청했어요 (대기 7일).</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="6"><span>퇴직금을 IRP로 받으면 60일 안에 입금했어요 (300만원 초과 퇴직금은 IRP 의무).</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="7"><span>건강보험: 1월 1일부터 지역가입자로 부과되지 않게 피부양자 등재나 지역보험료를 확인했어요. 새 직장은 1일 입사면 그 달부터 직장 보험료예요.</span></label></li>
+          <li><label class="check-item"><input type="checkbox" data-check="8"><span>12월 퇴사라면 2027년 5월 종합소득세 신고에서 빠진 공제(의료비, 월세, 연금계좌)를 챙겼어요.</span></label></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 5. CTA -->
+  <section class="card cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">퇴사 앞두고 더 확인할 것</h2>
+    <p>실업급여 180일 요건과 이직확인서, 퇴직금 IRP 의무이전 기한까지 글에 정리해 뒀어요.</p>
+    <a class="btn btn-primary" id="cta-guide-133" href="https://fourfinger.tistory.com/133?utm_source=calc_d3" data-utm-source="calc_d3" target="_blank" rel="noopener">실업급여 180일 계산 글 보기</a>
+    <a class="btn btn-outline" id="cta-guide-136" href="https://fourfinger.tistory.com/136?utm_source=calc_d3" data-utm-source="calc_d3" target="_blank" rel="noopener">퇴직금 IRP 의무이전 글 보기</a>
+    <p class="cta-note" id="cta-note">기준일 2026-12-22. 회사 취업규칙, 임금 구성, 고용센터 판단에 따라 실제 금액이 달라질 수 있어요. 이 계산기는 참고용 추정치이고 법적 효력이 없어요.</p>
+  </section>
+
+  <!-- 6. 스티비 구독 CTA -->
+  <section class="card cta stibee-cta" id="stibee-cta" aria-labelledby="stibee-cta-title">
+    <h2 id="stibee-cta-title">퇴사 전 체크리스트와 기준 변경 알림</h2>
+    <p>실업급여, 퇴직금, 건강보험 기준 변경 소식을 이메일로 보내 드려요. 버튼을 누르면 새 창에서 스티비 구독 폼이 열려요.</p>
+    <a class="btn btn-primary" id="stibee-cta-btn" href="https://page.stibee.com/subscriptions/537659" target="_blank" rel="noopener noreferrer" data-utm-source="calc_d3">무료 체크리스트 받기</a>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="bottom-dock" id="bottom-dock">
+  <div class="result-bar" id="result-bar" role="region" aria-label="실시간 결과 요약">
+    <div class="wrap result-bar-in">
+      <div class="result-bar-text">
+        <span class="result-bar-k" id="rb-kicker">퇴사일 손익 (세후 기준)</span>
+        <strong class="result-bar-v" id="rb-main">계산 결과를 준비하고 있어요</strong>
+      </div>
+      <button type="button" class="result-bar-btn" id="rb-jump">상세 보기</button>
+    </div>
+  </div>
+  <footer class="disclosure" role="note">
+    기준일 2026-12-22. 회사 취업규칙과 고용센터 판단에 따라 실제 금액이 달라질 수 있어요. 참고용 추정치이며 법적 효력이 없어요.
+  </footer>
+</div>
+
+<noscript>
+  <div class="wrap"><p class="res-empty">이 계산기는 자바스크립트가 켜져 있어야 계산됩니다.</p></div>
+</noscript>
+
+<!-- ============================================================
+     계산 핵심 로직 (DOM과 분리, 단위 테스트 대상)
+     ============================================================ -->
+<script id="calc-core">
+(function (root) {
+  'use strict';
+
+  function num(v) {
+    if (typeof v === 'number') return Number.isFinite(v) && v > 0 ? v : 0;
+    var s = String(v == null ? '' : v).replace(/,/g, '').trim();
+    if (!s) return 0;
+    var n = Number(s);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  function roundTo(v, digits) {
+    var f = Math.pow(10, digits);
+    return Math.round((v + 1e-12) * f) / f;
+  }
+  function comma(n) {
+    var v = Math.round(Math.abs(n));
+    var s = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '-' : '') + s;
+  }
+  function formatInt(v) { return comma(Math.round(v)); }
+  function formatWon(v) { return comma(Math.round(v)) + '원'; }
+  function formatSignedWon(v) {
+    var n = Math.round(v);
+    return (n > 0 ? '+' : '') + comma(n) + '원';
+  }
+  function formatManwon(v) {
+    var n = Math.round(v);
+    if (n === 0) return '0원';
+    var sign = n > 0 ? '+' : '-';
+    var a = Math.abs(n);
+    if (a >= 100000000) {
+      var eok = Math.floor(a / 100000000);
+      var man = Math.round((a % 100000000) / 10000);
+      if (man >= 10000) { eok += 1; man = 0; }
+      return sign + eok + '억' + (man > 0 ? ' ' + comma(man) + '만' : '') + ' 원';
+    }
+    if (a >= 100000) return sign + comma(Math.round(a / 10000)) + '만 원';
+    return sign + comma(a) + '원';
+  }
+  function formatQty(v) {
+    if (!Number.isFinite(v)) return '-';
+    var r = roundTo(v, 2);
+    if (Math.abs(r - Math.round(r)) < 1e-9) return comma(Math.round(r));
+    var s = comma(Math.floor(Math.abs(r))) + '.' + String(Math.round((Math.abs(r) % 1) * 100));
+    return (r < 0 ? '-' : '') + s.replace(/0+$/, '').replace(/\.$/, '');
+  }
+
+  /* ---------- 날짜 유틸 (UTC 날짜 전용) ---------- */
+  function parseYMD(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? '' : s).trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function formatYMD(dt) {
+    if (!dt) return '';
+    return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+  }
+  function formatDateKo(dt) {
+    if (!dt) return '';
+    return dt.getUTCFullYear() + '년 ' + (dt.getUTCMonth() + 1) + '월 ' + dt.getUTCDate() + '일';
+  }
+  function addDays(dt, n) { return new Date(dt.getTime() + n * 86400000); }
+  function addMonths(dt, n) {
+    var y = dt.getUTCFullYear();
+    var m = dt.getUTCMonth() + n;
+    var d = dt.getUTCDate();
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(d, last)));
+  }
+  function addYears(dt, n) { return addMonths(dt, n * 12); }
+  function daysInMonth(y, m0) { return new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate(); }
+  function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+  function ruleYearOf(dt) {
+    var y = dt.getUTCFullYear();
+    return y <= 2026 ? 2026 : 2027;
+  }
+
+  /* ---------- 제도 기준 (2026-12-22 확인) ---------- */
+  var RULES = {
+    2026: {
+      year: 2026,
+      minWage: 10320,
+      floor8: 66048,
+      cap: 68100,
+      draftCap: null,
+      npEmployee: 0.0475,
+      npTotal: 0.095,
+      hiEmployee: 0.03595,
+      ltcRate: 0.1314,
+      eiEmployee: 0.009,
+      pensionCap: 6590000,
+      pensionFloor: 410000
+    },
+    2027: {
+      year: 2027,
+      minWage: 10700,
+      floor8: 68480,
+      cap: 68100,
+      draftCap: 70568,
+      npEmployee: 0.05,
+      npTotal: 0.10,
+      hiEmployee: 0.03595,
+      ltcRate: 0.1390,
+      eiEmployee: 0.009,
+      pensionCap: 6590000,
+      pensionFloor: 410000
+    }
+  };
+
+  /* ---------- 근속연수 ---------- */
+  function completedYearsOn(hireDt, onDt) {
+    var full = onDt.getUTCFullYear() - hireDt.getUTCFullYear();
+    if (onDt.getUTCMonth() < hireDt.getUTCMonth() ||
+        (onDt.getUTCMonth() === hireDt.getUTCMonth() && onDt.getUTCDate() < hireDt.getUTCDate())) full -= 1;
+    return Math.max(0, full);
+  }
+  function calcTenure(hireDt, quitDt) {
+    var days = diffDays(hireDt, quitDt) + 1;
+    var full = Math.max(0, completedYearsOn(hireDt, quitDt));
+    var anniv = addMonths(hireDt, full * 12);
+    var remDays = Math.max(0, diffDays(anniv, quitDt));
+    var taxYears = remDays > 0 ? full + 1 : full;
+    if (taxYears < 1) taxYears = 1;
+    return { days: days, fullYears: full, remDays: remDays, taxYears: taxYears, rounded: remDays > 0 };
+  }
+
+  /* ---------- 연차 ---------- */
+  function leaveDaysForYear(completedYears) {
+    if (completedYears < 1) return 0;
+    return Math.min(25, 15 + Math.floor((completedYears - 1) / 2));
+  }
+  function calcLeaveGrant(hireDt, quitA, quitB, basis) {
+    var res = { basis: basis, newDays: 0, events: [], firstYearPro: false };
+    if (basis === 'fiscal') {
+      for (var y = quitA.getUTCFullYear(); y <= quitB.getUTCFullYear(); y++) {
+        var jan1 = new Date(Date.UTC(y, 0, 1));
+        if (jan1.getTime() > quitA.getTime() && jan1.getTime() <= quitB.getTime()) {
+          var daysBefore = diffDays(hireDt, jan1);
+          if (daysBefore < 365) {
+            var d = roundTo(15 * Math.max(0, daysBefore) / 365, 1);
+            res.events.push({ date: formatYMD(jan1), type: 'fiscal-pro', days: d, years: 0 });
+            res.firstYearPro = true;
+            res.newDays += d;
+          } else {
+            var cy = completedYearsOn(hireDt, jan1);
+            var dd = leaveDaysForYear(cy);
+            res.events.push({ date: formatYMD(jan1), type: 'fiscal', days: dd, years: cy });
+            res.newDays += dd;
+          }
+        }
+      }
+    } else {
+      for (var m = 1; m <= 11; m++) {
+        var mg = addMonths(hireDt, m);
+        if (mg.getTime() > quitA.getTime() && mg.getTime() <= quitB.getTime()) {
+          res.events.push({ date: formatYMD(mg), type: 'monthly', days: 1, years: 0 });
+          res.newDays += 1;
+        }
+      }
+      for (var n = 1; n <= 60; n++) {
+        var anniv = addMonths(hireDt, n * 12);
+        var g = addDays(anniv, 1);
+        if (g.getTime() > quitB.getTime()) break;
+        if (g.getTime() > quitA.getTime()) {
+          var daysN = leaveDaysForYear(n);
+          res.events.push({ date: formatYMD(g), type: 'annual', days: daysN, years: n });
+          res.newDays += daysN;
+        }
+      }
+    }
+    res.newDays = roundTo(res.newDays, 2);
+    return res;
+  }
+
+  /* ---------- 퇴직소득세 ---------- */
+  function bracketOf(base) {
+    if (base <= 14000000) return { rate: 0.06, prog: 0 };
+    if (base <= 50000000) return { rate: 0.15, prog: 1260000 };
+    if (base <= 88000000) return { rate: 0.24, prog: 5760000 };
+    if (base <= 150000000) return { rate: 0.35, prog: 15440000 };
+    if (base <= 300000000) return { rate: 0.38, prog: 19940000 };
+    if (base <= 500000000) return { rate: 0.40, prog: 25940000 };
+    if (base <= 1000000000) return { rate: 0.42, prog: 35940000 };
+    return { rate: 0.45, prog: 65940000 };
+  }
+  function calcSeveranceTax(gross, taxYears) {
+    var n = Math.max(1, Math.round(taxYears || 1));
+    if (!(gross > 0)) {
+      return { deductionYears: 0, converted: 0, deductionConverted: 0, base: 0, incomeTax: 0, localTax: 0, total: 0 };
+    }
+    var d1;
+    if (n <= 5) d1 = 1000000 * n;
+    else if (n <= 10) d1 = 5000000 + 2000000 * (n - 5);
+    else if (n <= 20) d1 = 15000000 + 2500000 * (n - 10);
+    else d1 = 40000000 + 3000000 * (n - 20);
+    if (d1 > gross) d1 = gross;
+    var converted = (gross - d1) / n * 12;
+    var d2;
+    if (converted <= 8000000) d2 = converted;
+    else if (converted <= 70000000) d2 = 8000000 + (converted - 8000000) * 0.6;
+    else if (converted <= 100000000) d2 = 45200000 + (converted - 70000000) * 0.55;
+    else if (converted <= 300000000) d2 = 61700000 + (converted - 100000000) * 0.45;
+    else d2 = 151700000 + (converted - 300000000) * 0.35;
+    var base = Math.max(0, converted - d2);
+    var b = bracketOf(base);
+    var convTax = Math.max(0, base * b.rate - b.prog);
+    var incomeTax = Math.floor(convTax * n / 12 + 1e-6);
+    var localTax = Math.floor(incomeTax * 0.1 + 1e-6);
+    return {
+      deductionYears: Math.round(d1),
+      converted: Math.round(converted),
+      deductionConverted: Math.round(d2),
+      base: Math.round(base),
+      incomeTax: incomeTax,
+      localTax: localTax,
+      total: incomeTax + localTax
+    };
+  }
+
+  /* ---------- 퇴직금 ---------- */
+  function calcSeverance(monthlyPay, annualBonus, hireDt, quitDt) {
+    var ten = calcTenure(hireDt, quitDt);
+    var eligible = ten.days >= 365;
+    var start3 = addMonths(quitDt, -3);
+    var threeMonthDays = diffDays(start3, quitDt);
+    if (!(threeMonthDays > 0)) threeMonthDays = 90;
+    var avgDailyRaw = ((monthlyPay + annualBonus / 12) * 3) / threeMonthDays;
+    var ordinaryDaily = Math.round(monthlyPay / 209 * 8);
+    var usedOrdinary = ordinaryDaily > avgDailyRaw + 1e-6;
+    var applyDaily = Math.round(usedOrdinary ? ordinaryDaily : avgDailyRaw);
+    var gross = eligible ? Math.floor(applyDaily * 30 * ten.days / 365) : 0;
+    var tax = gross > 0
+      ? calcSeveranceTax(gross, ten.taxYears)
+      : { deductionYears: 0, converted: 0, deductionConverted: 0, base: 0, incomeTax: 0, localTax: 0, total: 0 };
+    return {
+      eligible: eligible,
+      tenure: ten,
+      days: ten.days,
+      taxYears: ten.taxYears,
+      threeMonthDays: threeMonthDays,
+      avgDailyRaw: Math.round(avgDailyRaw),
+      ordinaryDaily: Math.round(ordinaryDaily),
+      applyDaily: applyDaily,
+      usedOrdinary: usedOrdinary,
+      gross: gross,
+      tax: tax,
+      net: gross - tax.total
+    };
+  }
+
+  /* ---------- 추가 근무 급여 (일할) ---------- */
+  function calcAdditionalSalary(quitA, quitB, monthlyPay) {
+    var extraDays = diffDays(quitA, quitB);
+    var out = { days: extraDays > 0 ? extraDays : 0, amount: 0, segments: [] };
+    if (!(extraDays > 0) || !(monthlyPay > 0)) return out;
+    var start = addDays(quitA, 1);
+    var end = quitB;
+    var cur = start;
+    var total = 0;
+    var guard = 0;
+    while (cur.getTime() <= end.getTime() && guard < 400) {
+      guard += 1;
+      var y = cur.getUTCFullYear();
+      var m = cur.getUTCMonth();
+      var dim = daysInMonth(y, m);
+      var monthEnd = new Date(Date.UTC(y, m, dim));
+      var segEnd = monthEnd.getTime() < end.getTime() ? monthEnd : end;
+      var d = diffDays(cur, segEnd) + 1;
+      var amt = monthlyPay * d / dim;
+      out.segments.push({ from: formatYMD(cur), to: formatYMD(segEnd), days: d, monthDays: dim, amount: Math.round(amt) });
+      total += amt;
+      cur = addDays(segEnd, 1);
+    }
+    out.amount = Math.round(total);
+    return out;
+  }
+
+  /* ---------- 4대보험과 근로소득세 (추가 소득 한계분) ---------- */
+  function marginalInsurance(extraPay, monthlyPay, year) {
+    var r = RULES[year] || RULES[2027];
+    if (!(extraPay > 0)) return { np: 0, hi: 0, ltc: 0, ei: 0, total: 0 };
+    var before = Math.min(Math.max(monthlyPay, r.pensionFloor), r.pensionCap);
+    var after = Math.min(Math.max(monthlyPay + extraPay, r.pensionFloor), r.pensionCap);
+    var np = Math.max(0, after - before) * r.npEmployee;
+    var hi = extraPay * r.hiEmployee;
+    var ltc = hi * r.ltcRate;
+    var ei = extraPay * r.eiEmployee;
+    return { np: Math.round(np), hi: Math.round(hi), ltc: Math.round(ltc), ei: Math.round(ei), total: Math.round(np + hi + ltc + ei) };
+  }
+  function marginalIncomeTaxRate(annualGross, year) {
+    var r = RULES[year] || RULES[2027];
+    var g = Math.max(0, annualGross);
+    var d;
+    if (g <= 5000000) d = g * 0.7;
+    else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.4;
+    else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+    else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+    else d = Math.min(20000000, 14750000 + (g - 100000000) * 0.02);
+    var monthlyBase = Math.min(Math.max(annualGross / 12, r.pensionFloor), r.pensionCap);
+    var pension = monthlyBase * 12 * r.npEmployee;
+    var taxBase = Math.max(0, g - d - 1500000 - pension);
+    var b = bracketOf(taxBase);
+    var tax = Math.max(0, taxBase * b.rate - b.prog);
+    var cap = g <= 33000000 ? 740000 : (g <= 70000000 ? 660000 : (g <= 120000000 ? 500000 : 350000));
+    var credit = Math.min(tax * 0.55, cap);
+    var creditCapped = credit >= cap - 1;
+    var effective = b.rate * 1.1 * (creditCapped ? 1 : 0.45);
+    return { bracketRate: b.rate, taxBase: Math.round(taxBase), annualTax: Math.round(tax), creditCapped: creditCapped, effective: effective };
+  }
+  function netLaborIncome(amount, monthlyPay, year, annualGross, rateObj) {
+    if (!(amount > 0)) return { gross: 0, insurance: { np: 0, hi: 0, ltc: 0, ei: 0, total: 0 }, incomeTax: 0, net: 0 };
+    var ins = marginalInsurance(amount, monthlyPay, year);
+    var rate = rateObj || marginalIncomeTaxRate(annualGross, year);
+    var incomeTax = Math.round(amount * rate.effective);
+    return { gross: amount, insurance: ins, incomeTax: incomeTax, net: amount - ins.total - incomeTax };
+  }
+
+  /* ---------- 실업급여 하한 ---------- */
+  function calcUnemployment(hireDt, quitDt, monthlyPay, annualBonus, reason) {
+    var yr = quitDt.getUTCFullYear();
+    var r = RULES[yr <= 2026 ? 2026 : 2027];
+    var ten = calcTenure(hireDt, quitDt);
+    var insDays = Math.floor(ten.days * 6 / 7);
+    var payableDays;
+    if (ten.days < 365) payableDays = 120;
+    else if (ten.days < 1095) payableDays = 150;
+    else if (ten.days < 1825) payableDays = 180;
+    else if (ten.days < 3650) payableDays = 210;
+    else payableDays = 240;
+    var start3 = addMonths(quitDt, -3);
+    var days3 = diffDays(start3, quitDt);
+    if (!(days3 > 0)) days3 = 90;
+    var avgDailyRaw = ((monthlyPay + annualBonus / 12) * 3) / days3;
+    var ordinaryDaily = Math.round(monthlyPay / 209 * 8);
+    var minDaily = r.minWage * 8;
+    var baseDaily = Math.max(avgDailyRaw, ordinaryDaily, minDaily);
+    var sixty = baseDaily * 0.6;
+    var daily = Math.max(r.floor8, Math.min(r.cap, sixty));
+    var rule = 'sixty';
+    if (r.floor8 >= r.cap) rule = 'floor';
+    else if (sixty <= r.floor8) rule = 'floor';
+    else if (sixty >= r.cap) rule = 'cap';
+    var draftDaily = r.draftCap ? Math.max(r.floor8, Math.min(r.draftCap, sixty)) : null;
+    var eligible = (reason === 'involuntary') && insDays >= 180;
+    return {
+      year: r.year,
+      minWage: r.minWage,
+      floor8: r.floor8,
+      cap: r.cap,
+      draftCap: r.draftCap || null,
+      payableDays: payableDays,
+      insDays: insDays,
+      eligible: eligible,
+      baseDaily: Math.round(baseDaily),
+      sixty: Math.round(sixty),
+      daily: Math.round(daily),
+      draftDaily: draftDaily == null ? null : Math.round(draftDaily),
+      rule: rule
+    };
+  }
+
+  /* ---------- 1월 건강보험 상태 ---------- */
+  function calcHealth(quitDt, monthlyPay) {
+    var r = RULES[ruleYearOf(quitDt)] || RULES[2027];
+    var hi = monthlyPay * r.hiEmployee;
+    var ltc = hi * r.ltcRate;
+    var m = quitDt.getUTCMonth();
+    var status = m === 0 ? 'workplace' : (m === 11 ? 'region-jan1' : 'region-nextmonth');
+    return { status: status, hi: Math.round(hi), ltc: Math.round(ltc), monthly: Math.round(hi + ltc), year: r.year };
+  }
+
+  /* ---------- 연말정산 정산 시점 ---------- */
+  function settlementNote(quitDt) {
+    var y = quitDt.getUTCFullYear();
+    var m = quitDt.getUTCMonth();
+    if (m === 11) {
+      return {
+        type: 'dec',
+        headline: y + '년 1~12월 정산을 ' + y + '년 12월 급여 지급 시에 끝내요',
+        detail: '간소화 자료(' + (y + 1) + '년 1월 중순 개통)보다 정산이 먼저 끝나서, 놓친 공제는 ' + (y + 1) + '년 5월 종합소득세 신고로 되살려요. 마지막 급여 전에 공제신고서와 영수증을 챙겨야 해요.'
+      };
+    }
+    if (m === 0) {
+      return {
+        type: 'jan',
+        headline: (y - 1) + '년 귀속 연말정산은 ' + y + '년 2월분 급여 지급 시(2월 급여가 없으면 2월 말일)에 정산해요',
+        detail: y + '년 1월분은 1월 급여 지급 시 따로 정산하고, ' + (y - 1) + '년 귀속은 간소화 자료(' + y + '년 1월 중순 개통)를 반영할 수 있어요.'
+      };
+    }
+    return {
+      type: 'mid',
+      headline: y + '년 ' + (m + 1) + '월 퇴사: ' + y + '년 1월부터 퇴사일까지 소득을 퇴사한 달 급여 지급 시에 정산해요',
+      detail: '퇴사한 달 급여를 받기 전에 공제신고서와 증빙을 회사에 내야 해요.'
+    };
+  }
+
+  /* ---------- 전체 계산 ---------- */
+  function calcAll(input) {
+    input = input || {};
+    var out = { ok: false, reason: '', errors: [], warnings: [] };
+    var hire = parseYMD(input.hireDate);
+    var qa = parseYMD(input.quitA);
+    var qb = parseYMD(input.quitB);
+    var monthlyPay = num(input.monthlyPay);
+    var annualBonus = num(input.annualBonus);
+    var unusedLeave = num(input.unusedLeave);
+    if (unusedLeave > 60) unusedLeave = 60;
+    var leaveBasis = input.leaveBasis === 'anniversary' ? 'anniversary' : 'fiscal';
+    var reason = input.reason === 'voluntary' ? 'voluntary' : 'involuntary';
+
+    if (!hire || !qa || !qb || !(monthlyPay > 0)) { out.reason = 'incomplete'; return out; }
+    if (diffDays(hire, qa) < 1) {
+      out.reason = 'bad-date';
+      out.errors.push('입사일은 후보 A 퇴사일보다 앞선 날이어야 해요.');
+      return out;
+    }
+    if (diffDays(qa, qb) < 1) {
+      out.reason = 'bad-date';
+      out.errors.push('후보 B 퇴사일은 후보 A 퇴사일보다 늦어야 해요.');
+      return out;
+    }
+
+    var annualGross = monthlyPay * 12 + annualBonus;
+    var ordinaryDaily = Math.round(monthlyPay / 209 * 8);
+    var yearA = qa.getUTCFullYear();
+    var yearB = qb.getUTCFullYear();
+    var rateA = marginalIncomeTaxRate(annualGross, ruleYearOf(qa));
+    var rateB = marginalIncomeTaxRate(annualGross, ruleYearOf(qb));
+
+    var sevA = calcSeverance(monthlyPay, annualBonus, hire, qa);
+    var sevB = calcSeverance(monthlyPay, annualBonus, hire, qb);
+    var grant = calcLeaveGrant(hire, qa, qb, leaveBasis);
+
+    var leaveDaysA = unusedLeave;
+    var leaveDaysB = roundTo(unusedLeave + grant.newDays, 1);
+    var leavePayA = Math.round(leaveDaysA * ordinaryDaily);
+    var leavePayB = Math.round(leaveDaysB * ordinaryDaily);
+    var leaveNetA = netLaborIncome(leavePayA, monthlyPay, ruleYearOf(qa), annualGross, rateA);
+    var leaveNetB = netLaborIncome(leavePayB, monthlyPay, ruleYearOf(qb), annualGross, rateB);
+
+    var extra = calcAdditionalSalary(qa, qb, monthlyPay);
+    var extraNet = netLaborIncome(extra.amount, monthlyPay, ruleYearOf(qb), annualGross, rateB);
+
+    var ubA = calcUnemployment(hire, qa, monthlyPay, annualBonus, reason);
+    var ubB = calcUnemployment(hire, qb, monthlyPay, annualBonus, reason);
+    var ubDiff = 0;
+    if (ubA.eligible && ubB.eligible) ubDiff = (ubB.daily - ubA.daily) * ubB.payableDays;
+
+    var healthA = calcHealth(qa, monthlyPay);
+    var healthB = calcHealth(qb, monthlyPay);
+
+    out.ok = true;
+    out.inputs = {
+      hireDate: formatYMD(hire), quitA: formatYMD(qa), quitB: formatYMD(qb),
+      monthlyPay: monthlyPay, annualBonus: annualBonus, unusedLeave: unusedLeave,
+      leaveBasis: leaveBasis, reason: reason, annualGross: annualGross
+    };
+    out.leaveGrant = grant;
+    out.ordinaryDaily = ordinaryDaily;
+    out.taxRateA = rateA;
+    out.taxRateB = rateB;
+    out.a = {
+      quit: formatYMD(qa), year: yearA, tenure: sevA.tenure, severance: sevA,
+      leave: { days: leaveDaysA, pay: leavePayA, net: leaveNetA },
+      unemployment: ubA, health: healthA, settlement: settlementNote(qa),
+      netTotal: Math.round(sevA.net + leaveNetA.net)
+    };
+    out.b = {
+      quit: formatYMD(qb), year: yearB, tenure: sevB.tenure, severance: sevB,
+      extra: { days: extra.days, amount: extra.amount, segments: extra.segments, net: extraNet },
+      leave: { days: leaveDaysB, pay: leavePayB, net: leaveNetB },
+      unemployment: ubB, health: healthB, settlement: settlementNote(qb),
+      netTotal: Math.round(sevB.net + leaveNetB.net + extraNet.net)
+    };
+    out.diff = {
+      extraDays: extra.days,
+      taxYearsChanged: sevB.taxYears !== sevA.taxYears,
+      gross: {
+        extra: extra.amount,
+        severance: sevB.gross - sevA.gross,
+        severanceTax: sevB.tax.total - sevA.tax.total,
+        leave: leavePayB - leavePayA,
+        unemp: ubDiff
+      },
+      net: {
+        extra: extraNet.net,
+        severance: sevB.net - sevA.net,
+        leave: leaveNetB.net - leaveNetA.net,
+        unemp: ubDiff
+      }
+    };
+    out.diff.gross.total = out.diff.gross.extra + out.diff.gross.severance + out.diff.gross.leave + out.diff.gross.unemp;
+    out.diff.net.total = out.diff.net.extra + out.diff.net.severance + out.diff.net.leave + out.diff.net.unemp;
+    out.diff.totalConsistent = (out.diff.net.total === (out.b.netTotal - out.a.netTotal + ubDiff));
+    if (yearB > 2027 || yearA < 2026) {
+      out.warnings.push({ code: 'year-range', text: '기준 연도(2026~2027) 밖의 날짜가 있어 가까운 연도 기준으로 계산했어요.' });
+    }
+    return out;
+  }
+
+  var EXAMPLES = {
+    main: {
+      hireDate: '2020-01-02',
+      quitA: '2026-12-31',
+      quitB: '2027-01-15',
+      monthlyPay: '3500000',
+      annualBonus: '3500000',
+      leaveBasis: 'fiscal',
+      unusedLeave: '3',
+      reason: 'involuntary'
+    }
+  };
+
+  root.ResignationCore = {
+    RULES: RULES,
+    EXAMPLES: EXAMPLES,
+    num: num,
+    comma: comma,
+    formatInt: formatInt,
+    formatWon: formatWon,
+    formatSignedWon: formatSignedWon,
+    formatManwon: formatManwon,
+    formatQty: formatQty,
+    parseYMD: parseYMD,
+    formatYMD: formatYMD,
+    formatDateKo: formatDateKo,
+    addDays: addDays,
+    addMonths: addMonths,
+    addYears: addYears,
+    daysInMonth: daysInMonth,
+    diffDays: diffDays,
+    ruleYearOf: ruleYearOf,
+    completedYearsOn: completedYearsOn,
+    calcTenure: calcTenure,
+    leaveDaysForYear: leaveDaysForYear,
+    calcLeaveGrant: calcLeaveGrant,
+    bracketOf: bracketOf,
+    calcSeveranceTax: calcSeveranceTax,
+    calcSeverance: calcSeverance,
+    calcAdditionalSalary: calcAdditionalSalary,
+    marginalInsurance: marginalInsurance,
+    marginalIncomeTaxRate: marginalIncomeTaxRate,
+    netLaborIncome: netLaborIncome,
+    calcUnemployment: calcUnemployment,
+    calcHealth: calcHealth,
+    settlementNote: settlementNote,
+    calcAll: calcAll
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+
+<!-- ============================================================
+     화면 연결 (DOM)
+     ============================================================ -->
+<script id="ui-script">
+(function () {
+  'use strict';
+  var Core = window.ResignationCore;
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var state = {
+    hireDate: '', quitA: '', quitB: '', monthlyPay: '', annualBonus: '',
+    leaveBasis: 'fiscal', unusedLeave: '', reason: 'involuntary'
+  };
+
+  /* ---------- 날짜 표시 ---------- */
+  function syncDateDisplay(id) {
+    var input = $('#' + id);
+    var disp = $('#' + id + '-display');
+    if (!input || !disp) return;
+    var dt = Core.parseYMD(input.value);
+    if (dt) {
+      disp.textContent = Core.formatDateKo(dt) + ' (' + WD[dt.getUTCDay()] + ')';
+      disp.classList.remove('empty');
+    } else {
+      disp.textContent = '날짜를 선택하세요';
+      disp.classList.add('empty');
+    }
+  }
+
+  /* ---------- 근속 텍스트 ---------- */
+  function tenText(ten) {
+    if (ten.remDays > 0) return ten.fullYears + '년 ' + ten.remDays + '일';
+    return ten.fullYears + '년';
+  }
+
+  /* ---------- 요약 카드 ---------- */
+  function renderSummary(res) {
+    var badge = $('#verdict-badge');
+    var main = $('#res-main');
+    var body = $('#summary-body');
+    var body2 = $('#summary-body2');
+    var empty = $('#res-empty');
+    if (!res.ok) {
+      badge.textContent = res.reason === 'bad-date' ? '날짜 확인' : '입력 대기';
+      badge.className = 'verdict';
+      main.className = 'res-main';
+      $('#summary-amount').textContent = '—';
+      $('#summary-sub').textContent = res.errors.length ? res.errors[0] : '입사일, 후보 A와 B 퇴사일, 월 과세급여를 넣으면 바로 비교해 드려요.';
+      $('#sum-extra-days').textContent = '—';
+      $('#sum-gross-diff').textContent = '—';
+      $('#sum-net-diff').textContent = '—';
+      body.hidden = false;
+      body2.hidden = true;
+      empty.hidden = false;
+      return;
+    }
+    body2.hidden = false;
+    empty.hidden = true;
+
+    var ra = res.a, rb = res.b;
+    var net = res.diff.net.total, gross = res.diff.gross.total, days = res.diff.extraDays;
+    var winner = net > 0 ? 'B' : (net < 0 ? 'A' : 'none');
+    badge.textContent = winner === 'B' ? '후보 B 유리' : (winner === 'A' ? '후보 A 유리' : '차이 없음');
+    badge.className = 'verdict' + (winner === 'B' ? ' win' : (winner === 'A' ? ' warn' : ''));
+    main.className = 'res-main' + (winner === 'B' ? ' win' : (winner === 'A' ? ' warn' : ''));
+    $('#summary-tag').textContent = '세후 기준, 후보 B − 후보 A 차이';
+    $('#summary-amount').textContent = Core.formatManwon(net);
+
+    var sub;
+    if (winner === 'B') {
+      sub = '후보 B가 ' + Core.formatSignedWon(net) + ' 유리해요. 추가 근무 ' + days + '일, 세전 기준 ' + Core.formatSignedWon(gross) + '.';
+    } else if (winner === 'A') {
+      sub = '후보 A가 ' + Core.formatSignedWon(-net) + ' 유리해요. 후보 B는 세후 ' + Core.formatSignedWon(net) + '. 추가 근무 ' + days + '일, 세전 기준 ' + Core.formatSignedWon(gross) + '.';
+    } else {
+      sub = '두 후보의 세후 차이가 없어요. 추가 근무 ' + days + '일, 세전 기준 ' + Core.formatSignedWon(gross) + '.';
+    }
+    $('#summary-sub').textContent = sub;
+    $('#sum-extra-days').textContent = days + '일';
+    $('#sum-gross-diff').textContent = Core.formatSignedWon(gross);
+    $('#sum-net-diff').textContent = Core.formatSignedWon(net);
+
+    $('#ab-th-a').innerHTML = '후보 A<span class="unit">' + ra.quit + '</span>';
+    $('#ab-th-b').innerHTML = '후보 B<span class="unit">' + rb.quit + '</span>';
+    $('#ab-days-a').textContent = Core.formatInt(ra.tenure.days) + '일';
+    $('#ab-days-b').textContent = Core.formatInt(rb.tenure.days) + '일';
+    $('#ab-years-a').textContent = ra.tenure.taxYears + '년' + (ra.tenure.rounded ? ' (올림)' : '');
+    $('#ab-years-b').textContent = rb.tenure.taxYears + '년' + (rb.tenure.rounded ? ' (올림)' : '');
+    $('#ab-sev-a').textContent = ra.severance.eligible ? Core.formatWon(ra.severance.gross) : '0원 (1년 미만)';
+    $('#ab-sev-b').textContent = rb.severance.eligible ? Core.formatWon(rb.severance.gross) : '0원 (1년 미만)';
+    $('#ab-sevtax-a').textContent = Core.formatWon(ra.severance.tax.total);
+    $('#ab-sevtax-b').textContent = Core.formatWon(rb.severance.tax.total);
+    $('#ab-extra-a').textContent = '—';
+    $('#ab-extra-b').textContent = Core.formatWon(rb.extra.amount);
+    $('#ab-leave-a').textContent = Core.formatWon(ra.leave.pay) + ' (' + Core.formatQty(ra.leave.days) + '일)';
+    $('#ab-leave-b').textContent = Core.formatWon(rb.leave.pay) + ' (' + Core.formatQty(rb.leave.days) + '일)';
+    $('#ab-net-a').textContent = Core.formatWon(ra.netTotal);
+    $('#ab-net-b').textContent = Core.formatWon(rb.netTotal);
+    if (res.inputs.reason === 'voluntary') {
+      $('#ab-ub-a').textContent = '미해당';
+      $('#ab-ub-b').textContent = '미해당';
+    } else {
+      $('#ab-ub-a').textContent = ra.unemployment.eligible ? Core.formatWon(ra.unemployment.daily) : '요건 미달';
+      $('#ab-ub-b').textContent = rb.unemployment.eligible ? Core.formatWon(rb.unemployment.daily) : '요건 미달';
+    }
+
+    var tg = $('#total-gross'), tn = $('#total-net');
+    tg.textContent = Core.formatSignedWon(gross);
+    tn.textContent = Core.formatSignedWon(net);
+    tg.className = (gross > 0 ? 'good' : (gross < 0 ? 'bad' : ''));
+    tn.className = (net > 0 ? 'good' : (net < 0 ? 'bad' : ''));
+  }
+
+  /* ---------- 항목별 ± 비교 ---------- */
+  function setDelta(id, text, kind) {
+    var el = $('#' + id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'cmp-delta' + (kind ? ' ' + kind : '');
+  }
+  function setBar(id, val, maxAbs, goodWhenPositive) {
+    var fill = $('#' + id);
+    if (!fill) return;
+    if (!(Math.abs(val) > 0) || !(maxAbs > 0)) {
+      fill.className = 'cmp-bar-fill';
+      fill.style.width = '0%';
+      return;
+    }
+    var pct = Math.min(50, Math.max(2, Math.abs(val) / maxAbs * 50));
+    var good = (val > 0) === goodWhenPositive;
+    fill.className = 'cmp-bar-fill' + (val > 0 ? ' pos' : ' neg') + (good ? '' : ' bad');
+    fill.style.width = pct + '%';
+  }
+  function resetCompare() {
+    ['delta-tenure', 'delta-severance', 'delta-sev-tax', 'delta-extra', 'delta-leave', 'delta-unemp'].forEach(function (id) {
+      setDelta(id, '—', 'muted');
+    });
+    ['bar-severance', 'bar-sev-tax', 'bar-extra', 'bar-leave', 'bar-unemp'].forEach(function (id) {
+      var f = $('#' + id);
+      if (f) { f.className = 'cmp-bar-fill'; f.style.width = '0%'; }
+    });
+    ['sub-tenure', 'sub-severance', 'sub-sev-tax', 'sub-extra', 'sub-leave', 'sub-unemp'].forEach(function (id) {
+      $('#' + id).textContent = '조건을 넣으면 표시됩니다.';
+    });
+    ['a-severance', 'b-severance', 'a-sev-tax', 'b-sev-tax', 'a-extra', 'b-extra', 'a-leave', 'b-leave', 'a-unemp', 'b-unemp'].forEach(function (id) {
+      $('#' + id).textContent = '—';
+    });
+    var refA = $('#ref-a'), refB = $('#ref-b');
+    refA.innerHTML = '<strong>후보 A</strong>조건을 넣으면 표시됩니다.';
+    refB.innerHTML = '<strong>후보 B</strong>조건을 넣으면 표시됩니다.';
+  }
+
+  function renderCompare(res) {
+    if (!res.ok) { resetCompare(); return; }
+    var ra = res.a, rb = res.b, d = res.diff, inp = res.inputs;
+
+    /* ① 재직일수와 근속연수 */
+    var days = d.extraDays;
+    var tenKind = rb.tenure.taxYears > ra.tenure.taxYears ? 'good' : 'muted';
+    var tenDelta = 'B +' + days + '일, 근속 ' + ra.tenure.taxYears + '년 → ' + rb.tenure.taxYears + '년';
+    if (rb.tenure.taxYears > ra.tenure.taxYears) tenDelta += ' (+' + (rb.tenure.taxYears - ra.tenure.taxYears) + '년)';
+    setDelta('delta-tenure', tenDelta, tenKind);
+    $('#sub-tenure').textContent = 'A ' + ra.quit + ': 재직 ' + Core.formatInt(ra.tenure.days) + '일 (' + tenText(ra.tenure) + '), 퇴직소득세 근속연수 ' + ra.tenure.taxYears + '년' + (ra.tenure.rounded ? '(올림)' : '') +
+      ' / B ' + rb.quit + ': 재직 ' + Core.formatInt(rb.tenure.days) + '일 (' + tenText(rb.tenure) + '), 근속연수 ' + rb.tenure.taxYears + '년' + (rb.tenure.rounded ? '(올림)' : '') +
+      '. 1년 미만 기간이 있으면 1년으로 올려 계산해요(소득세법 제48조).';
+
+    /* bar 눈금 */
+    var vals = [
+      Math.abs(d.gross.severance),
+      Math.abs(d.gross.severanceTax),
+      Math.abs(d.gross.extra),
+      Math.abs(d.gross.leave),
+      Math.abs(d.gross.unemp)
+    ];
+    var maxAbs = Math.max.apply(null, vals.concat([1]));
+
+    /* ② 퇴직금 */
+    var sv = d.gross.severance;
+    setDelta('delta-severance', Core.formatSignedWon(sv), sv > 0 ? 'good' : (sv < 0 ? 'bad' : 'muted'));
+    setBar('bar-severance', sv, maxAbs, true);
+    $('#a-severance').textContent = ra.severance.eligible ? Core.formatWon(ra.severance.gross) : '0원';
+    $('#b-severance').textContent = rb.severance.eligible ? Core.formatWon(rb.severance.gross) : '0원';
+    var subSev = [];
+    [['A', ra.severance], ['B', rb.severance]].forEach(function (pair) {
+      var sev = pair[1];
+      if (!sev.eligible) {
+        subSev.push(pair[0] + ': 재직 ' + Core.formatInt(sev.days) + '일(1년 미만)이라 퇴직금 0원');
+      } else {
+        subSev.push(pair[0] + ': 1일 평균 ' + Core.formatInt(sev.avgDailyRaw) + '원' +
+          (sev.usedOrdinary ? ' → 통상임금 ' + Core.formatInt(sev.ordinaryDaily) + '원 하한 적용' : ' (통상임금 ' + Core.formatInt(sev.ordinaryDaily) + '원보다 큼)') +
+          ', ' + Core.formatInt(sev.applyDaily) + '원 × 30일 × ' + Core.formatInt(sev.days) + ' ÷ 365');
+      }
+    });
+    subSev.push('세후 기준 ' + Core.formatSignedWon(d.net.severance) + ' (퇴직소득세 차이 반영)');
+    $('#sub-severance').innerHTML = subSev.map(function (t) { return '<span class="line">' + t + '</span>'; }).join('');
+
+    /* ③ 퇴직소득세 */
+    var st = d.gross.severanceTax;
+    setDelta('delta-sev-tax', '세금 ' + Core.formatSignedWon(st), st > 0 ? 'bad' : (st < 0 ? 'good' : 'muted'));
+    setBar('bar-sev-tax', st, maxAbs, false);
+    $('#a-sev-tax').textContent = Core.formatWon(ra.severance.tax.total);
+    $('#b-sev-tax').textContent = Core.formatWon(rb.severance.tax.total);
+    var subTax = [];
+    [['A', ra.severance], ['B', rb.severance]].forEach(function (pair) {
+      var sv2 = pair[1];
+      if (!(sv2.gross > 0)) { subTax.push(pair[0] + ': 퇴직금이 없어 퇴직소득세 0원'); return; }
+      subTax.push(pair[0] + ': 근속 ' + sv2.taxYears + '년, 퇴직금 ' + Core.formatWon(sv2.gross) + ' → 소득세 ' + Core.formatWon(sv2.tax.incomeTax) + ' + 지방세 ' + Core.formatWon(sv2.tax.localTax));
+    });
+    if (d.taxYearsChanged) {
+      subTax.push('B는 근속연수가 ' + ra.tenure.taxYears + '년에서 ' + rb.tenure.taxYears + '년으로 올라가(1년 미만 올림) 공제와 나누는 연수가 함께 달라져요');
+    }
+    $('#sub-sev-tax').innerHTML = subTax.map(function (t) { return '<span class="line">' + t + '</span>'; }).join('');
+
+    /* ④ 추가 근무 급여 */
+    var ex = d.gross.extra;
+    setDelta('delta-extra', Core.formatSignedWon(ex), ex > 0 ? 'good' : 'muted');
+    setBar('bar-extra', ex, maxAbs, true);
+    $('#a-extra').textContent = '—';
+    $('#b-extra').textContent = Core.formatWon(rb.extra.amount);
+    var segs = rb.extra.segments.map(function (s) {
+      return s.from + ' ~ ' + s.to + ' (' + s.days + '/' + s.monthDays + '일)';
+    }).join(', ');
+    $('#sub-extra').innerHTML = '<span class="line">' + segs + ', ' + Core.formatInt(rb.extra.days) + '일 (달력일 기준 단순 일할: ' + Core.formatInt(inp.monthlyPay) + '원 × 일수 ÷ 그 달 일수)</span>' +
+      '<span class="line">세후 기준 ' + Core.formatSignedWon(d.net.extra) + ' (4대보험, 근로소득세 추정 반영)</span>';
+
+    /* ⑤ 연차수당 변화 */
+    var lv = d.gross.leave;
+    setDelta('delta-leave', res.leaveGrant.newDays > 0 ? Core.formatSignedWon(lv) : '변화 없음', res.leaveGrant.newDays > 0 ? 'good' : 'muted');
+    setBar('bar-leave', lv, maxAbs, true);
+    $('#a-leave').textContent = Core.formatWon(ra.leave.pay) + ' (' + Core.formatQty(ra.leave.days) + '일)';
+    $('#b-leave').textContent = Core.formatWon(rb.leave.pay) + ' (' + Core.formatQty(rb.leave.days) + '일)';
+    var subLeave = [];
+    if (res.leaveGrant.newDays > 0) {
+      var ev = res.leaveGrant.events[0];
+      if (res.leaveGrant.basis === 'fiscal') {
+        if (ev.type === 'fiscal-pro') {
+          subLeave.push('회계연도 1월 1일 기준: ' + ev.date + '에 재직 중이라 입사 첫해 비례 연차 ' + Core.formatQty(ev.days) + '일이 새로 발생해요');
+        } else {
+          subLeave.push('회계연도 1월 1일 기준: ' + ev.date + '에 재직 중이라 그해 연차 ' + ev.days + '일이 새로 발생해요 (근속 ' + ev.years + '년: 15일 + 가산 ' + (ev.days - 15) + '일)');
+        }
+      } else if (ev.type === 'annual') {
+        subLeave.push('입사일 기준: 입사기념일 다음 날인 ' + ev.date + '에 연차 ' + ev.days + '일이 새로 발생해요 (' + ev.years + '년 근속)');
+      } else {
+        subLeave.push('입사일 기준: ' + ev.date + '에 1년 미만 월차 1일이 새로 발생해요');
+      }
+      subLeave.push('A ' + Core.formatQty(ra.leave.days) + '일(' + Core.formatWon(ra.leave.pay) + ') → B ' + Core.formatQty(rb.leave.days) + '일(' + Core.formatWon(rb.leave.pay) + '), 1일 통상임금 ' + Core.formatInt(res.ordinaryDaily) + '원 기준');
+      subLeave.push('세후 기준 ' + Core.formatSignedWon(d.net.leave));
+    } else {
+      subLeave.push(res.leaveGrant.basis === 'fiscal'
+        ? '회계연도 1월 1일 기준: 두 날짜 사이에 1월 1일이 없어 새로 발생하는 연차가 없어요'
+        : '입사일 기준: 두 날짜 사이에 입사기념일(다음 날)이 없어 새로 발생하는 연차가 없어요');
+      subLeave.push('A ' + Core.formatQty(ra.leave.days) + '일 → B ' + Core.formatQty(rb.leave.days) + '일, 연차수당 변화 없음 (세율 연도 차이만 반영: ' + Core.formatSignedWon(d.net.leave) + ')');
+    }
+    $('#sub-leave').innerHTML = subLeave.map(function (t) { return '<span class="line">' + t + '</span>'; }).join('');
+
+    /* ⑥ 실업급여 하한 */
+    var ua = ra.unemployment, ub = rb.unemployment;
+    var subUnemp = [];
+    if (inp.reason === 'voluntary') {
+      setDelta('delta-unemp', '미해당', 'muted');
+      setBar('bar-unemp', 0, maxAbs, true);
+      $('#a-unemp').textContent = '미해당';
+      $('#b-unemp').textContent = '미해당';
+      subUnemp.push('자발적 퇴사는 원칙적으로 실업급여 대상이 아니에요. 권고사직, 계약 만료, 임금체불 같은 예외 사유가 있으면 퇴사 사유를 비자발적으로 바꿔 보세요.');
+    } else if (!ua.eligible || !ub.eligible) {
+      setDelta('delta-unemp', '요건 미달', 'muted');
+      setBar('bar-unemp', 0, maxAbs, true);
+      $('#a-unemp').textContent = '요건 미달';
+      $('#b-unemp').textContent = '요건 미달';
+      subUnemp.push('이직 전 18개월 안에 피보험 단위기간 180일을 못 채우면 받을 수 없어요. 주 5일 기준 재직일수의 약 6/7로 어림하면 A ' + ua.insDays + '일, B ' + ub.insDays + '일이에요.');
+    } else {
+      setDelta('delta-unemp', Core.formatSignedWon(d.gross.unemp), d.gross.unemp > 0 ? 'good' : 'muted');
+      setBar('bar-unemp', d.gross.unemp, maxAbs, true);
+      $('#a-unemp').textContent = Core.formatWon(ua.daily) + ' / 일';
+      $('#b-unemp').textContent = Core.formatWon(ub.daily) + ' / 일';
+      subUnemp.push('이직일(마지막 근무일) 기준: A는 ' + ua.year + '년 이직으로 1일 ' + Core.formatWon(ua.daily) + ', B는 ' + ub.year + '년 이직으로 1일 ' + Core.formatWon(ub.daily) + '.');
+      subUnemp.push('차이 ' + Core.formatWon(ub.daily - ua.daily) + ' × 소정급여일수 ' + ub.payableDays + '일(50세 미만 기준, 피보험기간 어림) = ' + Core.formatWon(d.gross.unemp) + ' (비과세)');
+      if (ub.year === 2027) {
+        subUnemp.push('2027년 상한 68,100원은 미고시예요. 상한 103% 연동 개정안(70,568원)이 확정되면 B는 1일 ' + Core.formatWon(ub.draftDaily) + '이 돼요.');
+      }
+    }
+    $('#sub-unemp').innerHTML = subUnemp.map(function (t) { return '<span class="line">' + t + '</span>'; }).join('');
+
+    /* ⑦ 1월 건보와 연말정산 */
+    function healthText(side) {
+      if (side.health.status === 'workplace') {
+        return '1월까지 직장가입자 유지: 1월 본인부담 건강보험 ' + Core.formatWon(side.health.hi) + ' + 장기요양 ' + Core.formatWon(side.health.ltc) + ' = ' + Core.formatWon(side.health.monthly) + ' (회사가 절반 부담). 2월 1일부터 지역가입자 또는 피부양자.';
+      }
+      if (side.health.status === 'region-jan1') {
+        return '1월 1일부터 지역가입자 또는 피부양자: 소득, 재산, 세대 기준으로 부과되고, 피부양자로 등재되면 0원.';
+      }
+      return '퇴사한 달의 다음 달 1일부터 지역가입자 또는 피부양자로 전환돼요.';
+    }
+    var refA = $('#ref-a'), refB = $('#ref-b');
+    refA.innerHTML = '<strong>후보 A (' + ra.quit + ')</strong>' + healthText(ra) + ' ' + ra.settlement.headline + '. ' + ra.settlement.detail;
+    refB.innerHTML = '<strong>후보 B (' + rb.quit + ')</strong>' + healthText(rb) + ' ' + rb.settlement.headline + '. ' + rb.settlement.detail;
+  }
+
+  /* ---------- 계산 과정 ---------- */
+  function renderDetails(res) {
+    var el = $('#calc-steps');
+    if (!res.ok) {
+      el.innerHTML = '<span class="line">조건을 넣으면 A와 B의 계산 과정이 여기에 표시됩니다.</span>';
+      return;
+    }
+    var ra = res.a, rb = res.b, d = res.diff, inp = res.inputs;
+    var lines = [];
+    function push(html) { lines.push('<span class="line">' + html + '</span>'); }
+    var rate = res.taxRateB;
+    push('<strong>A (' + ra.quit + ')와 B (' + rb.quit + ') 공통</strong>');
+    push('연간 총급여 추정 ' + Core.formatWon(inp.annualGross) + ' → 근로소득공제와 국민연금을 빼고 추정한 한계세율 ' + (rate.bracketRate * 100).toFixed(0) + '% ' + (rate.creditCapped ? '' : '× 근로소득세액공제 반영 ') + '+ 지방세 10% = ' + (rate.effective * 100).toFixed(2) + '%');
+    push('1일 통상임금 = 월급 ' + Core.formatInt(inp.monthlyPay) + '원 ÷ 209시간 × 8시간 = ' + Core.formatInt(res.ordinaryDaily) + '원');
+    push('<strong>A ' + ra.quit + '</strong>');
+    push('재직 ' + Core.formatInt(ra.tenure.days) + '일 (' + tenText(ra.tenure) + ') → 퇴직소득세 근속연수 ' + ra.tenure.taxYears + '년' + (ra.tenure.rounded ? ' (1년 미만 기간 올림)' : ''));
+    if (ra.severance.eligible) {
+      push('퇴직금: (월급 × 3 + 상여 × 3/12) ÷ ' + ra.severance.threeMonthDays + '일 = 1일 평균 ' + Core.formatInt(ra.severance.avgDailyRaw) + '원 → 적용 ' + Core.formatInt(ra.severance.applyDaily) + '원 × 30일 × ' + Core.formatInt(ra.severance.days) + ' ÷ 365 = ' + Core.formatWon(ra.severance.gross));
+      push('퇴직소득세: 근속연수공제 ' + Core.formatWon(ra.severance.tax.deductionYears) + ' → 환산급여 ' + Core.formatWon(ra.severance.tax.converted) + ' → 환산급여공제 ' + Core.formatWon(ra.severance.tax.deductionConverted) + ' → 과세표준 ' + Core.formatWon(ra.severance.tax.base) + ' → 소득세 ' + Core.formatWon(ra.severance.tax.incomeTax) + ' + 지방세 ' + Core.formatWon(ra.severance.tax.localTax));
+    } else {
+      push('재직 ' + Core.formatInt(ra.severance.days) + '일로 1년 미만 → 퇴직금 0원');
+    }
+    push('연차수당: 미사용 ' + Core.formatQty(ra.leave.days) + '일 × ' + Core.formatInt(res.ordinaryDaily) + '원 = ' + Core.formatWon(ra.leave.pay) + ' → 4대보험 ' + Core.formatWon(ra.leave.net.insurance.total) + ', 근로소득세 ' + Core.formatWon(ra.leave.net.incomeTax) + ' → 세후 ' + Core.formatWon(ra.leave.net.net));
+    push('<strong>B ' + rb.quit + '</strong>');
+    push('재직 ' + Core.formatInt(rb.tenure.days) + '일 (' + tenText(rb.tenure) + ') → 퇴직소득세 근속연수 ' + rb.tenure.taxYears + '년' + (rb.tenure.rounded ? ' (1년 미만 기간 올림)' : ''));
+    if (rb.severance.eligible) {
+      push('퇴직금: (월급 × 3 + 상여 × 3/12) ÷ ' + rb.severance.threeMonthDays + '일 = 1일 평균 ' + Core.formatInt(rb.severance.avgDailyRaw) + '원 → 적용 ' + Core.formatInt(rb.severance.applyDaily) + '원 × 30일 × ' + Core.formatInt(rb.severance.days) + ' ÷ 365 = ' + Core.formatWon(rb.severance.gross));
+      push('퇴직소득세: 근속연수공제 ' + Core.formatWon(rb.severance.tax.deductionYears) + ' → 환산급여 ' + Core.formatWon(rb.severance.tax.converted) + ' → 환산급여공제 ' + Core.formatWon(rb.severance.tax.deductionConverted) + ' → 과세표준 ' + Core.formatWon(rb.severance.tax.base) + ' → 소득세 ' + Core.formatWon(rb.severance.tax.incomeTax) + ' + 지방세 ' + Core.formatWon(rb.severance.tax.localTax));
+    } else {
+      push('재직 ' + Core.formatInt(rb.severance.days) + '일로 1년 미만 → 퇴직금 0원');
+    }
+    push('추가 근무 급여: ' + Core.formatInt(rb.extra.days) + '일 일할 ' + Core.formatWon(rb.extra.amount) + ' → 4대보험 ' + Core.formatWon(rb.extra.net.insurance.total) + ' (국민연금 ' + Core.formatWon(rb.extra.net.insurance.np) + ', 건강보험 ' + Core.formatWon(rb.extra.net.insurance.hi) + ', 장기요양 ' + Core.formatWon(rb.extra.net.insurance.ltc) + ', 고용보험 ' + Core.formatWon(rb.extra.net.insurance.ei) + '), 근로소득세 ' + Core.formatWon(rb.extra.net.incomeTax) + ' → 세후 ' + Core.formatWon(rb.extra.net.net));
+    push('연차수당: 미사용 ' + Core.formatQty(rb.leave.days) + '일 (입력 ' + Core.formatQty(inp.unusedLeave) + '일 + 새 발생 ' + Core.formatQty(res.leaveGrant.newDays) + '일) × ' + Core.formatInt(res.ordinaryDaily) + '원 = ' + Core.formatWon(rb.leave.pay) + ' → 세후 ' + Core.formatWon(rb.leave.net.net));
+    push('<strong>실업급여 (비자발적, 8시간 기준)</strong>');
+    push('A: 이직일 ' + ra.quit + ' (' + ra.unemployment.year + '년) → 기초일액 ' + Core.formatInt(ra.unemployment.baseDaily) + '원 × 60% = ' + Core.formatInt(ra.unemployment.sixty) + '원 → 하한 ' + Core.formatWon(ra.unemployment.floor8) + ', 상한 ' + Core.formatWon(ra.unemployment.cap) + ' → 1일 ' + Core.formatWon(ra.unemployment.daily));
+    push('B: 이직일 ' + rb.quit + ' (' + rb.unemployment.year + '년) → 기초일액 ' + Core.formatInt(rb.unemployment.baseDaily) + '원 × 60% = ' + Core.formatInt(rb.unemployment.sixty) + '원 → 하한 ' + Core.formatWon(rb.unemployment.floor8) + ', 상한 ' + Core.formatWon(rb.unemployment.cap) + ' (현행 시행령) → 1일 ' + Core.formatWon(rb.unemployment.daily));
+    if (ra.unemployment.eligible && rb.unemployment.eligible) {
+      push('실업급여 차이: (' + Core.formatInt(rb.unemployment.daily) + ' − ' + Core.formatInt(ra.unemployment.daily) + ') × ' + rb.unemployment.payableDays + '일 = ' + Core.formatWon(d.gross.unemp));
+    } else {
+      push('실업급여 차이는 합계에 넣지 않았어요 (자발적 퇴사이거나 피보험 단위기간 180일 미달).');
+    }
+    push('<strong>합계 차이 (B − A)</strong>');
+    push('세전: 추가 급여 ' + Core.formatSignedWon(d.gross.extra) + ' + 퇴직금 ' + Core.formatSignedWon(d.gross.severance) + ' + 연차수당 ' + Core.formatSignedWon(d.gross.leave) + ' + 실업급여 ' + Core.formatSignedWon(d.gross.unemp) + ' = ' + Core.formatSignedWon(d.gross.total));
+    push('세후: 추가 급여 ' + Core.formatSignedWon(d.net.extra) + ' + 퇴직금 ' + Core.formatSignedWon(d.net.severance) + ' + 연차수당 ' + Core.formatSignedWon(d.net.leave) + ' + 실업급여 ' + Core.formatSignedWon(d.net.unemp) + ' = ' + Core.formatSignedWon(d.net.total));
+    el.innerHTML = lines.join('');
+  }
+
+  /* ---------- 참고 pill ---------- */
+  function renderPills(res) {
+    var box = $('#res-pills');
+    if (!res.ok) { box.innerHTML = ''; return; }
+    var pills = [];
+    function add(text, level) { pills.push({ text: text, level: level || '' }); }
+    add('기준일 2026-12-22', '');
+    if (res.a.severance.usedOrdinary || res.b.severance.usedOrdinary) add('통상임금 하한 적용 (평균임금 < 통상임금)', 'ok');
+    if (res.diff.taxYearsChanged) add('근속연수 올림 ' + res.a.tenure.taxYears + '년 → ' + res.b.tenure.taxYears + '년', 'ok');
+    if (res.leaveGrant.newDays > 0) add((res.leaveGrant.basis === 'fiscal' ? '1월 1일 재직으로 ' : '입사기념일 경과로 ') + '연차 ' + Core.formatQty(res.leaveGrant.newDays) + '일 신규 발생 가정', 'ok');
+    if (!res.a.severance.eligible || !res.b.severance.eligible) add('1년 미만 재직: 퇴직금 0원', 'warn');
+    if (res.inputs.reason === 'voluntary') add('자발적 퇴사: 실업급여 미반영', 'warn');
+    if (res.b.unemployment.year === 2027) add('2027 상한 68,100원은 미고시', 'warn');
+    res.warnings.forEach(function (w) { add(w.text, 'warn'); });
+    box.innerHTML = pills.map(function (p) {
+      return '<span class="pill' + (p.level ? ' ' + p.level : '') + '">' + p.text + '</span>';
+    }).join('');
+  }
+
+  /* ---------- 한 줄 요약 ---------- */
+  function renderShare(res) {
+    var el = $('#share-text');
+    if (!res.ok) { el.textContent = ''; return; }
+    var net = res.diff.net.total, gross = res.diff.gross.total, days = res.diff.extraDays;
+    var head;
+    if (net > 0) head = '세후 기준 후보 B가 ' + Core.formatWon(net) + ' 유리';
+    else if (net < 0) head = '세후 기준 후보 A가 ' + Core.formatWon(-net) + ' 유리';
+    else head = '세후 기준 두 후보 차이 없음';
+    el.textContent = '후보 A ' + res.a.quit + ' 퇴사 vs 후보 B ' + res.b.quit + ' 퇴사: ' + head +
+      ' (추가 근무 ' + days + '일, 세전 차이 ' + Core.formatSignedWon(gross) + '). 기준일 2026-12-22, 회사 취업규칙과 고용센터 판단에 따라 달라질 수 있어요.';
+  }
+
+  /* ---------- 하단 고정 결과바 ---------- */
+  function renderBar(res) {
+    var main = $('#rb-main');
+    var kicker = $('#rb-kicker');
+    if (!res.ok) {
+      kicker.textContent = '퇴사일 손익 (세후 기준)';
+      main.textContent = res.errors.length ? res.errors[0] : '조건을 넣으면 바로 계산돼요';
+      return;
+    }
+    var net = res.diff.net.total, days = res.diff.extraDays;
+    kicker.textContent = '퇴사일 손익 (세후 기준)';
+    if (net > 0) main.textContent = '후보 B가 ' + Core.formatManwon(net) + ' 유리 (추가 근무 ' + days + '일)';
+    else if (net < 0) main.textContent = '후보 A가 ' + Core.formatManwon(-net) + ' 유리 (후보 B −' + Core.formatManwon(-net).replace('+', '') + ')';
+    else main.textContent = '두 후보의 세후 차이가 없어요';
+  }
+
+  /* ---------- 전체 갱신 ---------- */
+  function updateAll() {
+    var res = Core.calcAll(state);
+    renderSummary(res);
+    renderCompare(res);
+    renderDetails(res);
+    renderPills(res);
+    renderShare(res);
+    renderBar(res);
+  }
+
+  /* ---------- 컨트롤 동기화 ---------- */
+  function syncControls() {
+    $('#hire-date').value = state.hireDate;
+    $('#quit-a').value = state.quitA;
+    $('#quit-b').value = state.quitB;
+    $('#monthly-pay').value = state.monthlyPay;
+    $('#annual-bonus').value = state.annualBonus;
+    $('#unused-leave').value = state.unusedLeave;
+    $$('#leave-basis button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.basis === state.leaveBasis ? 'true' : 'false');
+    });
+    $$('#reason-mode button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.reason === state.reason ? 'true' : 'false');
+    });
+    syncDateDisplay('hire-date');
+    syncDateDisplay('quit-a');
+    syncDateDisplay('quit-b');
+  }
+
+  function applyPreset(key) {
+    var ex = Core.EXAMPLES[key] || Core.EXAMPLES.main;
+    state = {
+      hireDate: ex.hireDate, quitA: ex.quitA, quitB: ex.quitB,
+      monthlyPay: ex.monthlyPay, annualBonus: ex.annualBonus,
+      leaveBasis: ex.leaveBasis, unusedLeave: ex.unusedLeave, reason: ex.reason
+    };
+    syncControls();
+    updateAll();
+  }
+  function resetAll() {
+    state = {
+      hireDate: '', quitA: '2026-12-31', quitB: '2027-01-15',
+      monthlyPay: '', annualBonus: '', leaveBasis: 'fiscal', unusedLeave: '', reason: 'involuntary'
+    };
+    syncControls();
+    updateAll();
+  }
+
+  /* ---------- 체크리스트 ---------- */
+  function updateChecklist() {
+    var boxes = $$('#checklist input[type="checkbox"]');
+    var n = 0;
+    boxes.forEach(function (cb) {
+      if (cb.checked) n += 1;
+      var item = cb.closest('.check-item');
+      if (item) item.classList.toggle('checked', cb.checked);
+    });
+    $('#check-count').textContent = n + ' / ' + boxes.length + ' 확인';
+  }
+
+  /* ---------- 복사 / 토스트 ---------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3800);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function onCopy() {
+    var text = $('#share-text').textContent;
+    if (!text) return;
+    copyToClipboard(text).then(function (ok) {
+      if (ok) showToast('한 줄 요약을 복사했어요.');
+      else showToast('복사가 안 되면 아래 한 줄 요약을 길게 눌러 선택해 복사하세요.');
+    });
+  }
+
+  /* ---------- 테마 토글 ---------- */
+  var THEME_NAMES = { auto: '자동', light: '라이트', dark: '다크' };
+  var themePref = 'auto';
+  try { themePref = localStorage.getItem('d3-theme') || 'auto'; } catch (e) {}
+  if (!THEME_NAMES[themePref]) themePref = 'auto';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function applyTheme() {
+    var resolved = themePref === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : themePref;
+    document.documentElement.setAttribute('data-theme', resolved);
+    var btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.textContent = '테마 ' + THEME_NAMES[themePref];
+      btn.setAttribute('aria-label', '화면 테마: ' + THEME_NAMES[themePref] + ' (누르면 자동, 라이트, 다크 순서로 바뀜)');
+      btn.dataset.pref = themePref;
+    }
+  }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (themePref === 'auto') applyTheme(); });
+    else if (mq.addListener) mq.addListener(function () { if (themePref === 'auto') applyTheme(); });
+  }
+
+  /* ---------- 하단 고정 결과바 동작 ---------- */
+  function initStickyBar() {
+    var bar = document.getElementById('result-bar');
+    var jump = document.getElementById('rb-jump');
+    var title = document.getElementById('res-title');
+    var section = title ? title.closest('section') : null;
+    if (!bar) return;
+    if (jump && title) {
+      jump.addEventListener('click', function () {
+        var top = title.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 12;
+        try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+        catch (e) { window.scrollTo(0, Math.max(0, top)); }
+      });
+    }
+    if (section && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          bar.classList.toggle('is-quiet', !!en.isIntersecting);
+        });
+      }, { rootMargin: '0px 0px -140px 0px', threshold: 0.08 });
+      io.observe(section);
+    }
+  }
+
+  /* ---------- 이벤트 연결 ---------- */
+  initStickyBar();
+
+  $('#hire-date').addEventListener('input', function (e) { state.hireDate = e.target.value; syncDateDisplay('hire-date'); updateAll(); });
+  $('#hire-date').addEventListener('change', function (e) { state.hireDate = e.target.value; syncDateDisplay('hire-date'); updateAll(); });
+  $('#quit-a').addEventListener('input', function (e) { state.quitA = e.target.value; syncDateDisplay('quit-a'); updateAll(); });
+  $('#quit-a').addEventListener('change', function (e) { state.quitA = e.target.value; syncDateDisplay('quit-a'); updateAll(); });
+  $('#quit-b').addEventListener('input', function (e) { state.quitB = e.target.value; syncDateDisplay('quit-b'); updateAll(); });
+  $('#quit-b').addEventListener('change', function (e) { state.quitB = e.target.value; syncDateDisplay('quit-b'); updateAll(); });
+  $('#monthly-pay').addEventListener('input', function (e) { state.monthlyPay = e.target.value; updateAll(); });
+  $('#annual-bonus').addEventListener('input', function (e) { state.annualBonus = e.target.value; updateAll(); });
+  $('#unused-leave').addEventListener('input', function (e) { state.unusedLeave = e.target.value; updateAll(); });
+  $$('#leave-basis button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.leaveBasis = b.dataset.basis;
+      syncControls();
+      updateAll();
+    });
+  });
+  $$('#reason-mode button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.reason = b.dataset.reason;
+      syncControls();
+      updateAll();
+    });
+  });
+  $('#btn-example').addEventListener('click', function () { applyPreset('main'); });
+  $('#btn-reset').addEventListener('click', resetAll);
+  $('#copy-btn').addEventListener('click', onCopy);
+  $$('#checklist input[type="checkbox"]').forEach(function (cb) {
+    cb.addEventListener('change', updateChecklist);
+  });
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    themePref = themePref === 'auto' ? 'light' : (themePref === 'light' ? 'dark' : 'auto');
+    try { localStorage.setItem('d3-theme', themePref); } catch (e) {}
+    applyTheme();
+  });
+
+  applyTheme();
+  applyPreset('main');
+  updateChecklist();
+})();
+</script>
+</body>
+</html>
