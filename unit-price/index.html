@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
-<title>1매/1회당 진짜 단가 판독기</title>
-<meta name="description" content="물티슈, 배변패드, 세탁세제, 두루마리 휴지, 원두커피 두 상품을 1매/1회/1m/1잔당 단가로 비교하고 월간, 연간 절약액을 계산합니다.">
+<title>생필품 단가 계산기</title>
+<meta name="description" content="물티슈, 배변패드, 세탁세제, 두루마리 휴지, 원두커피, 생수, 키친타월, 즉석밥, 라면, 영양제까지 두 상품을 1매/1회/1m/1잔/1L/1정당 단가로 비교하고 월간, 연간 절약액을 계산합니다.">
 <style>
 /* ============================================================
-   뭉치로그 / D 1호 1매/1회당 진짜 단가 판독기
+   뭉치로그 / 생활 계산기 생필품 단가 계산기
    단일 파일 / 외부 CDN 없음 / 모바일 우선 / 라이트, 다크 대응
    ============================================================ */
 :root{
@@ -153,6 +153,12 @@ button{ -webkit-tap-highlight-color: transparent; }
 }
 .chip:hover{ border-color:var(--ink-2); }
 .chip[aria-pressed="true"]{ background:var(--btn); color:var(--btn-ink); border-color:var(--btn); }
+.chip-custom{ border-style:dashed; }
+.chips-more{ margin-top:8px; }
+.chips-more summary{ display:flex; align-items:center; min-height:40px; padding:4px 2px; font-size:.82rem; font-weight:700; color:var(--a); cursor:pointer; }
+.chips-more[open] summary{ margin-bottom:8px; }
+.chips-hint{ margin:8px 0 0; font-size:.78rem; color:var(--muted); line-height:1.45; }
+.chips-hint strong{ color:var(--ink-2); }
 .tools{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .tools .hint{ margin-right:auto; }
 .mini-btn{
@@ -274,7 +280,7 @@ button{ -webkit-tap-highlight-color: transparent; }
 .guide-col li::marker{ color:var(--muted); }
 .tiny{ margin:12px 0 0; font-size:.74rem; color:var(--muted); line-height:1.5; }
 
-/* ---------- 모드 탭 (D1 v2) ---------- */
+/* ---------- 모드 탭 ---------- */
 .hero-sub{ margin:6px 0 0; font-size:.82rem; color:var(--ink-2); line-height:1.45; }
 .hero-sub strong{ color:var(--a); }
 .tabs{
@@ -288,7 +294,7 @@ button{ -webkit-tap-highlight-color: transparent; }
 }
 .tabs button[aria-selected="true"]{ background:var(--surface); color:var(--ink); box-shadow:var(--shadow); }
 
-/* ---------- 행사, 묶음, 배송비 모드 (D1 v2) ---------- */
+/* ---------- 행사, 묶음, 배송비 모드 ---------- */
 .ev-shared{ margin-top:12px; }
 .ev-promos{ display:flex; flex-wrap:wrap; gap:6px; }
 .ev-promos .chip{ min-height:44px; padding:0 12px; font-size:.84rem; }
@@ -496,9 +502,9 @@ details.more .tiny{ margin-top:8px; }
       <span class="brand">뭉치로그 생활 계산기</span>
       <button type="button" id="theme-toggle" class="theme-btn" aria-label="화면 테마 바꾸기">테마 자동</button>
     </div>
-    <p class="eyebrow">D-1 / 1매/1회당 진짜 단가 판독기</p>
-    <h1>가격표 말고,<br><span class="hl">1매/1회당 단가</span>로 보세요</h1>
-    <p class="lead">두 상품의 가격, 수량, 스펙을 넣으면 1매 / 1g / 1m / 1회당 단가와<br class="pc"> 한 달, 1년 절약액을 바로 계산해 드립니다.</p>
+    <p class="eyebrow">생필품 단가 계산기</p>
+    <h1>가격표 말고,<br><span class="hl">단위당 진짜 단가</span>로 보세요</h1>
+    <p class="lead">두 상품의 가격, 수량, 스펙을 넣으면 1매 / 1L / 1정 / 1회당 단가와<br class="pc"> 한 달, 1년 절약액을 바로 계산해 드립니다.</p>
     <p class="hero-sub">1+1, 2+1, 증량 행사는 <strong>행사, 묶음, 배송비</strong> 탭에서 계산해요.</p>
   </div>
 </header>
@@ -547,6 +553,11 @@ details.more .tiny{ margin-top:8px; }
       <span class="hint" id="cat-formula">공식: 가격 ÷ (팩 수 × 팩당 매수)</span>
     </div>
     <div class="chips" id="chips" role="group" aria-label="품목 프리셋"></div>
+    <details class="chips-more" id="chips-more">
+      <summary>품목 더 보기: 생수, 키친타월, 즉석밥, 영양제</summary>
+      <div class="chips" id="chips-extra" role="group" aria-label="추가 품목 프리셋"></div>
+    </details>
+    <p class="chips-hint" id="chips-hint">그 외 모든 품목은 <strong>직접 입력</strong> 칩에서 개, 정, L 등 자유 단위로 계산해요.</p>
     <div class="tools">
       <span class="hint">값이 없으면 예시로 먼저 확인해 보세요.</span>
       <button type="button" class="mini-btn" id="btn-example">예시 값 넣어보기</button>
@@ -566,7 +577,7 @@ details.more .tiny{ margin-top:8px; }
   <!-- 3. 판독 결과 -->
   <section class="card result" aria-labelledby="res-title">
     <div class="sec-head">
-      <h2 id="res-title">2. 판독 결과</h2>
+      <h2 id="res-title">2. 계산 결과</h2>
       <span class="verdict" id="res-badge">비교 대기</span>
     </div>
 
@@ -627,7 +638,7 @@ details.more .tiny{ margin-top:8px; }
   </div><!-- /panel-unit -->
 
   <!-- ============================================================
-       행사, 묶음, 배송비 모드 (D1 v2)
+       행사, 묶음, 배송비 모드
        ============================================================ -->
   <div id="panel-event" role="tabpanel" aria-labelledby="tab-event" hidden>
 
@@ -638,6 +649,11 @@ details.more .tiny{ margin-top:8px; }
         <span class="hint" id="ev-unit-hint">단위: 매</span>
       </div>
       <div class="chips" id="ev-chips" role="group" aria-label="행사 계산 품목"></div>
+      <details class="chips-more" id="ev-chips-more">
+        <summary>품목 더 보기: 생수, 키친타월, 즉석밥, 영양제</summary>
+        <div class="chips" id="ev-chips-extra" role="group" aria-label="추가 행사 계산 품목"></div>
+      </details>
+      <p class="chips-hint">그 외 모든 품목은 <strong>직접 입력</strong> 칩에서 개, 정, L 등 자유 단위로 계산해요.</p>
       <div class="fields ev-shared">
         <label class="field">
           <span class="flabel">한 달에 쓰는 양</span>
@@ -673,7 +689,7 @@ details.more .tiny{ margin-top:8px; }
     <!-- E3. 행사 판독 결과 -->
     <section class="card result" aria-labelledby="ev-res-title">
       <div class="sec-head">
-        <h2 id="ev-res-title">2. 행사 판독 결과</h2>
+        <h2 id="ev-res-title">2. 행사 계산 결과</h2>
         <span class="verdict" id="ev-res-badge">비교 대기</span>
       </div>
 
@@ -779,7 +795,7 @@ details.more .tiny{ margin-top:8px; }
 </div>
 
 <noscript>
-  <div class="wrap"><p class="res-empty">이 단가 판독기는 자바스크립트가 켜져 있어야 계산됩니다.</p></div>
+  <div class="wrap"><p class="res-empty">이 단가 계산기는 자바스크립트가 켜져 있어야 계산됩니다.</p></div>
 </noscript>
 
 <!-- ============================================================
@@ -999,6 +1015,117 @@ details.more .tiny{ margin-top:8px; }
         ]
       }
     },
+    water: {
+      key: 'water', chip: '생수(L/병)', name: '생수', unit: 'L',
+      formula: '가격 ÷ (팩 수 × 팩당 병 수 × 병당 용량 ml) × 1000',
+      fields: [
+        { key: 'price', label: '가격', suffix: '원', placeholder: '예: 8900', span: 2 },
+        { key: 'packs', label: '팩 수', suffix: '팩', def: '1' },
+        { key: 'qty', label: '팩당 병 수', suffix: '병', placeholder: '예: 12' },
+        { key: 'volume', label: '병당 용량', suffix: 'ml', placeholder: '예: 2000 (2L)', span: 2 }
+      ],
+      monthly: { def: 30, suffix: 'L', label: '한 달에 쓰는 양' },
+      warnAbove: 700,
+      warnText: '주의선: 1L 700원 초과 — 생수 브랜드와 원산지, 배송비 포함 여부 확인',
+      guide: {
+        reject: [
+          '병당 용량(ml/L)이 안 적힌 상품',
+          '1L 700원을 넘는데 배송비 포함 여부가 불분명한 상품',
+          '"대용량" 문구만 있고 총 용량이 없는 구성',
+          '영음 수와 병 수를 헷갈리게 적은 옵션'
+        ],
+        okay: [
+          '병당 용량(ml/L)을 숫자로 표기',
+          '영음 수와 팩당 병 수를 함께 적은 구성',
+          '1L 300~600원대(2L×12병 대용량 기준)',
+          '배송비 포함 총액을 알 수 있는 상품'
+        ]
+      }
+    },
+    kitchentowel: {
+      key: 'kitchentowel', chip: '키친타월(매/롤)', name: '키친타월', unit: '매',
+      formula: '가격 ÷ (팩 수 × 팩당 롤 수 × 롤당 매수)',
+      fields: [
+        { key: 'price', label: '가격', suffix: '원', placeholder: '예: 13900', span: 2 },
+        { key: 'packs', label: '팩 수', suffix: '팩', def: '1' },
+        { key: 'qty', label: '팩당 롤 수', suffix: '롤', placeholder: '예: 12' },
+        { key: 'sheets', label: '롤당 매수', suffix: '매', placeholder: '예: 150', span: 2 }
+      ],
+      monthly: { def: 150, suffix: '매', label: '한 달에 쓰는 양' },
+      warnAbove: 15,
+      warnText: '주의선: 1매 15원 초과 — 롤당 매수와 한 장 크기, 평량 확인',
+      guide: {
+        reject: [
+          '롤당 매수가 안 적힌 상품',
+          '1매 15원을 넘는데 한 장 크기와 평량이 없는 상품',
+          '"대용량" 문구만 있고 총 매수가 없는 구성',
+          '팩 수와 롤 수를 헷갈리게 적은 옵션'
+        ],
+        okay: [
+          '롤당 매수를 숫자로 표기(100~150매 안팎)',
+          '팩 수와 팩당 롤 수를 함께 적은 구성',
+          '1매 6~12원대(150매×12롤 기준)',
+          '한 장 크기와 평량을 명시한 상품'
+        ]
+      }
+    },
+    instantfood: {
+      key: 'instantfood', chip: '즉석밥/라면(개)', name: '즉석밥/라면', unit: '개',
+      formula: '가격 ÷ (묶음 수 × 묶음당 개수)',
+      fields: [
+        { key: 'price', label: '가격', suffix: '원', placeholder: '예: 21900', span: 2 },
+        { key: 'packs', label: '묶음 수', suffix: '묶음', def: '1' },
+        { key: 'qty', label: '묶음당 개수', suffix: '개', placeholder: '예: 24' },
+        { key: 'spec', label: '1개 중량(g)', suffix: 'g', placeholder: '예: 210', optional: true, span: 2 }
+      ],
+      monthly: { def: 20, suffix: '개', label: '한 달에 쓰는 양' },
+      warnAbove: 1500,
+      warnText: '주의선: 1개 1,500원 초과 — 묶음당 개수와 1개 중량(g) 확인',
+      guide: {
+        reject: [
+          '묶음당 개수(입수)가 안 적힌 상품',
+          '1개 1,500원을 넘는데 1개 중량(g)이 없는 상품',
+          '"대용량" 문구만 있고 총 개수가 없는 구성',
+          '낱개 가격과 묶음 가격이 섞여 있는 상품'
+        ],
+        okay: [
+          '묶음당 개수(입수)를 숫자로 표기',
+          '1개 중량(g)을 함께 적은 상품(즉석밥 200g 안팎)',
+          '즉석밥 1개 700~1,000원대(24개 묶음 기준)',
+          '라면 1개 600~900원대(5개입×4묶음 기준)'
+        ]
+      }
+    },
+    supplement: {
+      key: 'supplement', chip: '영양제/캡슐(정)', name: '영양제/캡슐', unit: '정',
+      formula: '가격 ÷ (통 수 × 통당 정 수)',
+      fields: [
+        { key: 'price', label: '가격', suffix: '원', placeholder: '예: 19900', span: 2 },
+        { key: 'unitType', type: 'mode', label: '세는 단위', def: '정', options: [
+          { value: '정', label: '정으로 세기' },
+          { value: '캡슐', label: '캡슐로 세기' }
+        ] },
+        { key: 'packs', label: '통 수', suffix: '통', def: '1' },
+        { key: 'qty', label: '통당 정 수', suffix: '정/캡슐', placeholder: '예: 180' }
+      ],
+      monthly: { def: 30, suffix: '정', label: '한 달에 쓰는 양' },
+      warnAbove: 300,
+      warnText: '주의선: 1정 300원 초과 — 1정당 함량(mg)과 1일 섭취량 확인',
+      guide: {
+        reject: [
+          '통당 정 수(캡슐 수)가 안 적힌 상품',
+          '1정 300원을 넘는데 1정당 함량(mg)이 없는 상품',
+          '"고함량" 문구만 있고 1일 섭취량이 없는 상품',
+          '1정당 가격과 통 가격이 섞여 있는 상품'
+        ],
+        okay: [
+          '통당 정 수(캡슐 수)를 숫자로 표기',
+          '1정당 주요 성분 함량(mg)을 함께 표기',
+          '1정 30~150원대(180정×2통 기준)',
+          '1일 섭취량과 총 섭취일수를 알 수 있는 구성'
+        ]
+      }
+    },
     custom: {
       key: 'custom', chip: '직접 입력', name: '직접 입력', unit: '개',
       formula: '가격 ÷ (팩 수 × 팩당 수량)',
@@ -1059,6 +1186,8 @@ details.more .tiny{ margin-top:8px; }
     var dose = num(s.dose);
     var length = num(s.length);
     var specVal = num(s.spec);
+    var volumeMl = num(s.volume);
+    var sheetsVal = num(s.sheets);
     var specRaw = String(s.spec == null ? '' : s.spec).trim();
 
     var unit = cat.unit;
@@ -1113,6 +1242,34 @@ details.more .tiny{ margin-top:8px; }
       else if (dose < 8) pills.push({ level: 'warn', text: '1잔 ' + formatQty(dose) + 'g, 연한 추출 기준' });
       else if (dose > 20) pills.push({ level: 'neutral', text: '1잔 ' + formatQty(dose) + 'g, 진한 추출(2잔 분량) 기준' });
       else pills.push({ level: 'ok', text: '1잔 ' + formatQty(dose) + 'g 기준' });
+    } else if (catKey === 'water') {
+      totalAmount = packs * qty * volumeMl;
+      totalUnits = totalAmount / 1000;
+      if (volumeMl <= 0) pills.push({ level: 'warn', text: '병당 용량(ml) 미입력' });
+      else if (volumeMl >= 1000) pills.push({ level: 'ok', text: '병당 ' + formatQty(volumeMl / 1000) + 'L' });
+      else pills.push({ level: 'ok', text: '병당 ' + formatQty(volumeMl) + 'ml' });
+      if (totalAmount > 0 && price > 0) pills.push({ level: 'neutral', text: '100ml당 ' + formatWon(price / (totalAmount / 100)) });
+    } else if (catKey === 'kitchentowel') {
+      rolls = packs * qty;
+      totalUnits = rolls * sheetsVal;
+      if (price > 0 && rolls > 0) perRoll = price / rolls;
+      if (sheetsVal <= 0) pills.push({ level: 'warn', text: '롤당 매수 미입력' });
+      else if (sheetsVal < 100) pills.push({ level: 'warn', text: '롤당 ' + formatQty(sheetsVal) + '매, 100매 미만(얇은 편)' });
+      else pills.push({ level: 'ok', text: '롤당 ' + formatQty(sheetsVal) + '매' });
+      if (rolls > 0 && sheetsVal > 0) pills.push({ level: 'neutral', text: formatQty(rolls) + '롤 구성' });
+    } else if (catKey === 'instantfood') {
+      totalUnits = packs * qty;
+      if (specVal > 0) {
+        totalAmount = totalUnits * specVal;
+        pills.push({ level: 'ok', text: '1개 ' + formatQty(specVal) + 'g' });
+        if (price > 0 && totalAmount > 0) pills.push({ level: 'neutral', text: '100g당 ' + formatWon(price / (totalAmount / 100)) });
+      } else {
+        pills.push({ level: 'neutral', text: '1개 중량(g) 미입력(선택)' });
+      }
+    } else if (catKey === 'supplement') {
+      totalUnits = packs * qty;
+      unit = (s.unitType === '캡슐') ? '캡슐' : '정';
+      pills.push({ level: 'neutral', text: unit + ' 기준' });
     } else {
       totalUnits = packs * qty;
       var customUnit = String(s.unitName == null ? '' : s.unitName).trim();
@@ -1137,6 +1294,14 @@ details.more .tiny{ margin-top:8px; }
         pills.push({ level: 'warn', text: formatUnitPrice(unitPrice, unit) + ', 주의선(25원) 초과' });
       } else if (catKey === 'coffee' && perGram != null && perGram > cat.warnAbove) {
         pills.push({ level: 'warn', text: formatUnitPrice(perGram, 'g') + ', 주의선(100원) 초과' });
+      } else if (catKey === 'water' && unitPrice > cat.warnAbove) {
+        pills.push({ level: 'warn', text: formatUnitPrice(unitPrice, unit) + ', 주의선(700원) 초과' });
+      } else if (catKey === 'kitchentowel' && unitPrice > cat.warnAbove) {
+        pills.push({ level: 'warn', text: formatUnitPrice(unitPrice, unit) + ', 주의선(15원) 초과' });
+      } else if (catKey === 'instantfood' && unitPrice > cat.warnAbove) {
+        pills.push({ level: 'warn', text: formatUnitPrice(unitPrice, unit) + ', 주의선(1,500원) 초과' });
+      } else if (catKey === 'supplement' && unitPrice > cat.warnAbove) {
+        pills.push({ level: 'warn', text: formatUnitPrice(unitPrice, unit) + ', 주의선(300원) 초과' });
       }
     }
 
@@ -1229,6 +1394,26 @@ details.more .tiny{ margin-top:8px; }
       A: { price: '12000', packs: '1', qty: '200', dose: '10' },
       B: { price: '9900', packs: '1', qty: '200', dose: '10' }
     },
+    water: {
+      monthly: '30',
+      A: { price: '8900', packs: '1', qty: '12', volume: '2000' },
+      B: { price: '11900', packs: '1', qty: '40', volume: '500' }
+    },
+    kitchentowel: {
+      monthly: '150',
+      A: { price: '13900', packs: '1', qty: '12', sheets: '150' },
+      B: { price: '15900', packs: '1', qty: '12', sheets: '120' }
+    },
+    instantfood: {
+      monthly: '20',
+      A: { price: '21900', packs: '1', qty: '24', spec: '210' },
+      B: { price: '25900', packs: '1', qty: '30', spec: '200' }
+    },
+    supplement: {
+      monthly: '30',
+      A: { price: '19900', packs: '2', qty: '180', unitType: '정' },
+      B: { price: '21900', packs: '2', qty: '150', unitType: '정' }
+    },
     custom: {
       monthly: '10',
       A: { price: '9900', packs: '1', qty: '120', unitName: '정' },
@@ -1237,7 +1422,7 @@ details.more .tiny{ margin-top:8px; }
   };
 
   /* ============================================================
-     D1 v2 행사, 묶음, 배송비 모드 핵심 로직
+     행사, 묶음, 배송비 모드 핵심 로직
      ============================================================ */
   var EVENT_PROMOS = {
     none: { key: 'none', label: '일반 가격', buy: 1, free: 0, kind: 'bundle' },
@@ -1248,7 +1433,7 @@ details.more .tiny{ margin-top:8px; }
     gift: { key: 'gift', label: '증정 포함', buy: 2, free: 1, kind: 'gift' }
   };
 
-  var EV_UNIT_QTY_DEFAULT = { wipes: '100', pads: '100', detergent: '30', toilet: '30', coffee: '20', custom: '1' };
+  var EV_UNIT_QTY_DEFAULT = { wipes: '100', pads: '100', detergent: '30', toilet: '30', coffee: '20', water: '2', kitchentowel: '150', instantfood: '1', supplement: '180', custom: '1' };
 
   function posInt(v, def) {
     var n = num(v);
@@ -1574,6 +1759,26 @@ details.more .tiny{ margin-top:8px; }
       A: { price: '12000', unitQty: '20', promo: 'none' },
       B: { price: '12000', unitQty: '20', promo: 'extra', bonusMode: 'percent', bonusValue: '20' }
     },
+    water: {
+      monthly: '30', shelf: '12',
+      A: { price: '1500', unitQty: '2', promo: 'none' },
+      B: { price: '1500', unitQty: '2', promo: '1+1' }
+    },
+    kitchentowel: {
+      monthly: '300', shelf: '12',
+      A: { price: '1350', unitQty: '150', promo: 'none' },
+      B: { price: '1350', unitQty: '150', promo: '2+1' }
+    },
+    instantfood: {
+      monthly: '20', shelf: '12',
+      A: { price: '21900', unitQty: '24', promo: 'none' },
+      B: { price: '21900', unitQty: '24', promo: '2+1' }
+    },
+    supplement: {
+      monthly: '60', shelf: '12',
+      A: { price: '19900', unitQty: '180', promo: 'none' },
+      B: { price: '19900', unitQty: '180', promo: '2+1' }
+    },
     custom: {
       monthly: '10', shelf: '12',
       A: { price: '3000', unitQty: '1', promo: 'none' },
@@ -1584,7 +1789,7 @@ details.more .tiny{ margin-top:8px; }
   /* ============================================================
      D1 v3 상품명, 옵션 텍스트 붙여넣기 자동 추출
      ============================================================ */
-  var PASTE_AMOUNT_UNITS = 'kg|ml|gsm|회분|매|장|개입|개|입|포|봉|병|캔|롤|정|팩|겹|회|m|g|L|l';
+  var PASTE_AMOUNT_UNITS = 'kg|ml|gsm|회분|캡슐|개입|박스|묶음|매|장|개|입|포|봉|병|캔|롤|정|통|팩|겹|회|m|g|L|l';
 
   function pasteKindOf(u) {
     var l = String(u).toLowerCase();
@@ -1594,7 +1799,7 @@ details.more .tiny{ margin-top:8px; }
     if (l === '매' || l === '장') return 'sheet';
     if (l === '롤') return 'roll';
     if (l === '팩') return 'pack';
-    if (l === '병' || l === '캔' || l === '포' || l === '봉' || l === '입' || l === '개' || l === '개입' || l === '정' || l === '박스') return 'count';
+    if (l === '병' || l === '캔' || l === '포' || l === '봉' || l === '입' || l === '개' || l === '개입' || l === '정' || l === '통' || l === '캡슐' || l === '묶음' || l === '박스') return 'count';
     if (l === '겹') return 'ply';
     if (l === 'gsm') return 'gsm';
     if (l === '회' || l === '회분') return 'use';
@@ -1733,6 +1938,7 @@ details.more .tiny{ margin-top:8px; }
       if (doseStart >= 0 && tst >= doseStart && ten <= doseEnd) continue;
       var tu = m[2];
       if (tu === '개' && s.charAt(ten) === '월') continue;
+      if (tu === '정' && /[가-힣]/.test(s.charAt(ten))) continue;
       var tul = tu.toLowerCase();
       if ((tul === 'm' || tul === 'g' || tul === 'l') && /[a-zA-Z]/.test(s.charAt(ten))) continue;
       var tn = parseFloat(m[1].replace(/,/g, ''));
@@ -1919,15 +2125,20 @@ details.more .tiny{ margin-top:8px; }
     /* 5) 품목 추정: 상품명 키워드 우선, 없으면 단위 특징으로 */
     var g = null;
     if (/물티슈|물휴지|아기\s*물티슈/.test(s)) g = 'wipes';
-    else if (/키친타월|키친타올|키친\s*타월|키친\s*타올|행주|생수|음료|주스|탄산수|미네랄/.test(s)) g = 'custom';
+    else if (/키친타월|키친타올|키친\s*타월|키친\s*타올/.test(s)) g = 'kitchentowel';
+    else if (/생수|미네랄\s*워터|미네랄워터/.test(s)) g = 'water';
+    else if (/즉석밥|햇반|오뚜기밥|컵라면|봉지라면|라면/.test(s)) g = 'instantfood';
+    else if (/영양제|비타민|오메가|유산균|캡슐/.test(s) || (q.perUnit === '정' && /\d+\s*정/.test(s))) g = 'supplement';
     else if (/배변\s*패드|배변패드|기저귀|애견\s*패드/.test(s)) g = 'pads';
     else if (/세탁\s*세제|세탁세제|세제|섬유\s*유연제|유연제/.test(s)) g = 'detergent';
     else if (/두루마리|화장지|롤\s*휴지|휴지|롤티슈/.test(s)) g = 'toilet';
     else if (/원두|커피|콜드브루|에스프레소/.test(s)) g = (q.family === 'volume' && /병|캔/.test(q.countUnit || '')) ? 'custom' : 'coffee';
+    else if (/행주|음료|주스|탄산수/.test(s)) g = 'custom';
     if (!g) {
       if (q.family === 'length' && q.rolls != null) g = 'toilet';
       else if (q.uses != null) g = 'detergent';
       else if (out.gsm != null) g = 'wipes';
+      else if (q.perUnit === '정' || q.perUnit === '캡슐') g = 'supplement';
       else if (q.family === 'volume' && /병|캔/.test(q.countUnit || '')) g = 'custom';
     }
     out.categoryGuess = g;
@@ -2156,6 +2367,152 @@ details.more .tiny{ margin-top:8px; }
           res.summary = '가격 ' + formatWon(price);
         }
       }
+      /* ---- 생수 ---- */
+      else if (catKey === 'water') {
+        if (fam === 'volume' && q.per != null && q.per > 0) {
+          var wCnt = q.count || 1;
+          var wMl = q.per;
+          var vw = { price: price != null ? String(price) : '', packs: '1', qty: pasteNumStr(wCnt), volume: pasteNumStr(wMl) };
+          res.values = vw;
+          res.ok = true;
+          res.code = price != null ? 'ok' : 'partial';
+          if (price == null) res.missing.unshift('가격');
+          res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + (q.perRaw || (formatQty(wMl) + 'ml')) + ' × ' + formatQty(wCnt) + (q.countUnit || '병') + '(총 ' + formatQty(wMl * wCnt / 1000) + 'L)';
+          if (q.count == null) res.notes.push('병 수는 1병으로 넣었어요.');
+          if (q.countUnit && q.countUnit !== '병' && q.countUnit !== '캔') res.notes.push(q.countUnit + ' 수를 병 수로 넣었어요.');
+          if (mixed.length) res.warnings.push('단위가 달라요: ' + mixed.join(', ') + ' 표기가 섞여 있어 병당 용량 기준으로 넣었어요. 확인해 주세요.');
+        } else if (fam) {
+          res.code = 'unit_mismatch';
+          res.warnings.push('단위가 달라요: 생수는 병당 용량(ml/L) 기준인데 붙여넣은 글에 용량이 없어요. 품목을 바꾸거나 용량이 있는 상품명을 붙여넣어 주세요. 지금 칸은 그대로 두었어요.');
+        } else {
+          res.values = { price: String(price), packs: '1', qty: '', volume: '' };
+          res.ok = true;
+          res.code = 'partial';
+          res.missing.push('병 수');
+          res.missing.push('병당 용량(ml)');
+          res.summary = '가격 ' + formatWon(price);
+        }
+      }
+      /* ---- 키친타월 ---- */
+      else if (catKey === 'kitchentowel') {
+        if (fam === 'sheet' && q.per != null) {
+          var ktPer = q.per;
+          var ktCnt = q.count || 1;
+          var ktUnit = q.countUnit || '롤';
+          var ktPacks = 1, ktRolls = ktCnt;
+          if (ktUnit === '팩') { ktPacks = ktCnt; ktRolls = 1; }
+          var vk = { price: price != null ? String(price) : '', packs: pasteNumStr(ktPacks), qty: pasteNumStr(ktRolls), sheets: pasteNumStr(ktPer) };
+          res.values = vk;
+          res.ok = true;
+          res.code = price != null ? 'ok' : 'partial';
+          if (price == null) res.missing.unshift('가격');
+          res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + formatQty(ktPer) + '매 × ' + formatQty(ktCnt) + ktUnit + (P.ply != null ? ' × ' + formatQty(P.ply) + '겹' : '') + '(총 ' + formatQty(ktPer * ktPacks * ktRolls) + '매)';
+          if (q.count == null) res.notes.push('롤 수는 1롤로 넣었어요.');
+          if (mixed.length) res.warnings.push('단위가 달라요: ' + mixed.join(', ') + ' 표기가 섞여 있어 매 기준으로 넣었어요. 확인해 주세요.');
+        } else if (fam === 'roll') {
+          var vk2 = { price: price != null ? String(price) : '', packs: '1', qty: pasteNumStr(q.rolls), sheets: '' };
+          res.values = vk2;
+          res.ok = true;
+          res.code = 'partial';
+          if (price == null) res.missing.unshift('가격');
+          res.missing.push('롤당 매수');
+          res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + formatQty(q.rolls) + '롤';
+        } else if (fam) {
+          res.code = 'unit_mismatch';
+          res.warnings.push('단위가 달라요: 키친타월은 매수와 롤 수 기준인데 붙여넣은 글의 단위를 맞출 수 없어요. 지금 칸은 그대로 두었어요.');
+        } else {
+          res.values = { price: String(price), packs: '1', qty: '', sheets: '' };
+          res.ok = true;
+          res.code = 'partial';
+          res.missing.push('롤 수');
+          res.missing.push('롤당 매수');
+          res.summary = '가격 ' + formatWon(price);
+        }
+      }
+      /* ---- 즉석밥, 라면 ---- */
+      else if (catKey === 'instantfood') {
+        if (fam === 'weight' || fam === 'volume') {
+          var iU = q.perUnit === 'ml' ? 'ml' : 'g';
+          if (q.count != null) {
+            var vi = { price: price != null ? String(price) : '', packs: '1', qty: pasteNumStr(q.count), spec: pasteNumStr(q.per) };
+            res.values = vi;
+            res.ok = true;
+            res.code = price != null ? 'ok' : 'partial';
+            if (price == null) res.missing.unshift('가격');
+            res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + (q.perRaw || (formatQty(q.per) + iU)) + ' × ' + formatQty(q.count) + (q.countUnit || '개') + '(1개 ' + formatQty(q.per) + iU + ', 총 ' + formatQty(q.count) + '개)';
+            if (mixed.length) res.warnings.push('단위가 달라요: ' + mixed.join(', ') + ' 표기가 섞여 있어 1개 중량 기준으로 넣었어요. 확인해 주세요.');
+          } else {
+            var vi2 = { price: price != null ? String(price) : '', packs: '1', qty: '', spec: pasteNumStr(q.per) };
+            res.values = vi2;
+            res.ok = true;
+            res.code = 'partial';
+            if (price == null) res.missing.unshift('가격');
+            res.missing.push('개수');
+            res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + '1개 ' + formatQty(q.per) + iU;
+          }
+        } else if (fam === 'count' && q.per != null) {
+          var iPer = q.per;
+          var iCnt = q.count != null ? q.count : 1;
+          var iSingle = (iCnt === 1 && q.countUnit === q.perUnit);
+          var vi3 = { price: price != null ? String(price) : '', packs: pasteNumStr(iCnt), qty: pasteNumStr(iPer), spec: '' };
+          res.values = vi3;
+          res.ok = true;
+          res.code = price != null ? 'ok' : 'partial';
+          if (price == null) res.missing.unshift('가격');
+          res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + (iSingle
+            ? formatQty(iPer) + (q.perUnit || '개') + '(총 ' + formatQty(iPer) + '개)'
+            : formatQty(iPer) + (q.perUnit || '개') + ' × ' + formatQty(iCnt) + (q.countUnit || '묶음') + '(총 ' + formatQty(iPer * iCnt) + '개)');
+        } else if (fam === 'count') {
+          var vi4 = { price: price != null ? String(price) : '', packs: pasteNumStr(q.count), qty: '', spec: '' };
+          res.values = vi4;
+          res.ok = true;
+          res.code = 'partial';
+          if (price == null) res.missing.unshift('가격');
+          res.missing.push('묶음당 개수');
+          res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + '묶음 수 ' + formatQty(q.count) + (q.countUnit || '묶음');
+        } else if (fam) {
+          res.code = 'unit_mismatch';
+          res.warnings.push('단위가 달라요: 즉석밥/라면은 개수 기준인데 붙여넣은 글의 단위를 맞출 수 없어요. 지금 칸은 그대로 두었어요.');
+        } else {
+          res.values = { price: String(price), packs: '1', qty: '', spec: '' };
+          res.ok = true;
+          res.code = 'partial';
+          res.missing.push('개수');
+          res.summary = '가격 ' + formatWon(price);
+        }
+      }
+      /* ---- 영양제, 캡슐 ---- */
+      else if (catKey === 'supplement') {
+        if (fam === 'count' && q.per != null) {
+          var sPer = q.per;
+          var sCnt = q.count != null ? q.count : 1;
+          var sType = (q.perUnit === '캡슐') ? '캡슐' : '정';
+          var vs = { price: price != null ? String(price) : '', packs: pasteNumStr(sCnt), qty: pasteNumStr(sPer), unitType: sType };
+          res.values = vs;
+          res.ok = true;
+          res.code = price != null ? 'ok' : 'partial';
+          if (price == null) res.missing.unshift('가격');
+          res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + formatQty(sPer) + (q.perUnit || sType) + (sCnt > 1 ? ' × ' + formatQty(sCnt) + (q.countUnit || '통') : '') + '(총 ' + formatQty(sPer * sCnt) + sType + ')';
+          if (q.perUnit && q.perUnit !== '정' && q.perUnit !== '캡슐') res.notes.push(q.perUnit + ' 표기를 정 수로 넣었어요. 단위를 확인해 주세요.');
+        } else if (fam === 'count') {
+          var vs2 = { price: price != null ? String(price) : '', packs: pasteNumStr(q.count), qty: '', unitType: '정' };
+          res.values = vs2;
+          res.ok = true;
+          res.code = 'partial';
+          if (price == null) res.missing.unshift('가격');
+          res.missing.push('통당 정 수');
+          res.summary = (price != null ? '가격 ' + formatWon(price) + ', ' : '') + '통 수 ' + formatQty(q.count) + (q.countUnit || '통');
+        } else if (fam) {
+          res.code = 'unit_mismatch';
+          res.warnings.push('단위가 달라요: 영양제/캡슐은 정, 캡슐 수 기준인데 붙여넣은 글의 단위를 맞출 수 없어요. 지금 칸은 그대로 두었어요.');
+        } else {
+          res.values = { price: String(price), packs: '1', qty: '', unitType: '정' };
+          res.ok = true;
+          res.code = 'partial';
+          res.missing.push('통당 정 수');
+          res.summary = '가격 ' + formatWon(price);
+        }
+      }
       /* ---- 직접 입력 ---- */
       else {
         if (fam === 'sheet') {
@@ -2310,6 +2667,61 @@ details.more .tiny{ margin-top:8px; }
         res.warnings.push('단위가 달라요: 원두/커피는 g(용량) 기준인데 붙여넣은 글의 단위를 맞출 수 없어요. 지금 칸은 그대로 두었어요.');
         return res;
       }
+    } else if (catKey === 'water') {
+      if (fam === 'volume' && q.per != null) {
+        var eWcnt = q.count || 1;
+        var eWml = q.total || q.per * eWcnt;
+        totalUnits = roundTo(eWml / 1000, 2);
+        qDesc = (q.perRaw || (formatQty(q.per) + 'ml')) + ' × ' + formatQty(eWcnt) + (q.countUnit || '병') + '(총 ' + formatQty(totalUnits) + 'L)';
+        if (q.count == null) qNotes.push('병 수는 1병으로 넣었어요.');
+      } else if (fam) {
+        res.code = 'unit_mismatch';
+        res.warnings.push('단위가 달라요: 생수는 병당 용량(ml/L) 기준인데 붙여넣은 글에 용량이 없어요. 지금 칸은 그대로 두었어요.');
+        return res;
+      }
+    } else if (catKey === 'kitchentowel') {
+      if (fam === 'sheet' && q.per != null) {
+        var eKcnt = q.count || 1;
+        totalUnits = q.per * eKcnt;
+        qDesc = formatQty(q.per) + '매 × ' + formatQty(eKcnt) + (q.countUnit || '롤') + (P.ply != null ? ' × ' + formatQty(P.ply) + '겹' : '') + '(총 ' + formatQty(totalUnits) + '매)';
+      } else if (fam === 'roll') {
+        qNotes.push('롤당 매수가 없어 1개당 수량을 넣지 못했어요. 직접 넣어 주세요.');
+      } else if (fam) {
+        res.code = 'unit_mismatch';
+        res.warnings.push('단위가 달라요: 키친타월은 매수와 롤 수 기준인데 붙여넣은 글의 단위를 맞출 수 없어요. 지금 칸은 그대로 두었어요.');
+        return res;
+      }
+    } else if (catKey === 'instantfood') {
+      if (fam === 'weight' || fam === 'volume') {
+        if (q.count != null) {
+          totalUnits = q.count;
+          qDesc = (q.perRaw || (formatQty(q.per) + (q.perUnit === 'ml' ? 'ml' : 'g'))) + ' × ' + formatQty(q.count) + (q.countUnit || '개') + '(총 ' + formatQty(totalUnits) + '개)';
+        } else {
+          qNotes.push('개수를 찾지 못했어요. 1개당 수량을 직접 넣어 주세요.');
+        }
+      } else if (fam === 'count') {
+        if (q.per != null) {
+          totalUnits = q.per * (q.count || 1);
+          qDesc = formatQty(q.per) + (q.perUnit || '개') + ((q.count || 1) > 1 ? ' × ' + formatQty(q.count) + (q.countUnit || '묶음') : '') + '(총 ' + formatQty(totalUnits) + '개)';
+        } else {
+          qNotes.push('개수를 찾지 못했어요. 1개당 수량을 직접 넣어 주세요.');
+        }
+      } else if (fam) {
+        res.code = 'unit_mismatch';
+        res.warnings.push('단위가 달라요: 즉석밥/라면은 개수 기준인데 붙여넣은 글의 단위를 맞출 수 없어요. 지금 칸은 그대로 두었어요.');
+        return res;
+      }
+    } else if (catKey === 'supplement') {
+      if (fam === 'count' && q.per != null) {
+        totalUnits = q.per * (q.count || 1);
+        qDesc = formatQty(q.per) + (q.perUnit || '정') + ((q.count || 1) > 1 ? ' × ' + formatQty(q.count) + (q.countUnit || '통') : '') + '(총 ' + formatQty(totalUnits) + (q.perUnit === '캡슐' ? '캡슐' : '정') + ')';
+      } else if (fam === 'count') {
+        qNotes.push('통당 정 수가 없어 1개당 수량을 넣지 못했어요. 직접 넣어 주세요.');
+      } else if (fam) {
+        res.code = 'unit_mismatch';
+        res.warnings.push('단위가 달라요: 영양제/캡슐은 정, 캡슐 수 기준인데 붙여넣은 글의 단위를 맞출 수 없어요. 지금 칸은 그대로 두었어요.');
+        return res;
+      }
     } else {
       if (fam === 'sheet') {
         totalUnits = q.per * (q.count || 1);
@@ -2438,28 +2850,49 @@ details.more .tiny{ margin-top:8px; }
   }
 
   /* ---------- 품목 칩 ---------- */
+  var CHIP_PRIMARY = ['wipes', 'pads', 'detergent', 'toilet', 'coffee', 'custom'];
+  var CHIP_EXTRA = ['water', 'kitchentowel', 'instantfood', 'supplement'];
+
+  function makeChip(key) {
+    var c = CATS[key];
+    var b = el('button', 'chip' + (key === 'custom' ? ' chip-custom' : ''), c.chip);
+    b.type = 'button';
+    b.id = 'cat-' + key;
+    b.dataset.cat = key;
+    b.setAttribute('aria-pressed', key === state.cat ? 'true' : 'false');
+    b.addEventListener('click', function () { selectCategory(key); });
+    return b;
+  }
+
+  function ensureChipVisible(key) {
+    var more = $('#chips-more');
+    if (more && CHIP_EXTRA.indexOf(key) >= 0) more.open = true;
+  }
+
   function renderChips() {
     var wrap = $('#chips');
     wrap.textContent = '';
-    Object.keys(CATS).forEach(function (key) {
-      var c = CATS[key];
-      var b = el('button', 'chip', c.chip);
-      b.type = 'button';
-      b.id = 'cat-' + key;
-      b.dataset.cat = key;
-      b.setAttribute('aria-pressed', key === state.cat ? 'true' : 'false');
-      b.addEventListener('click', function () { selectCategory(key); });
-      wrap.appendChild(b);
+    CHIP_PRIMARY.forEach(function (key) {
+      if (CATS[key]) wrap.appendChild(makeChip(key));
     });
+    var extra = $('#chips-extra');
+    if (extra) {
+      extra.textContent = '';
+      CHIP_EXTRA.forEach(function (key) {
+        if (CATS[key]) extra.appendChild(makeChip(key));
+      });
+    }
+    ensureChipVisible(state.cat);
   }
 
   function selectCategory(key) {
     if (!CATS[key]) return;
     state.cat = key;
+    ensureChipVisible(key);
     state.monthly = String(CATS[key].monthly.def);
     state.A = Core.makeBlank(key);
     state.B = Core.makeBlank(key);
-    $$('#chips .chip').forEach(function (b) {
+    $$('#chips .chip, #chips-extra .chip').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.cat === key ? 'true' : 'false');
     });
     var monthlyInput = $('#monthly-usage');
@@ -2593,6 +3026,8 @@ details.more .tiny{ margin-top:8px; }
       else parts.push('총 ' + Core.formatQty(p.totalAmount) + 'g(ml)', Core.formatQty(p.totalUnits) + '회');
     } else if (catKey === 'toilet') {
       parts.push('총 ' + Core.formatQty(p.totalUnits) + 'm', Core.formatQty(p.rolls) + '롤');
+    } else if (catKey === 'kitchentowel') {
+      parts.push('총 ' + Core.formatQty(p.totalUnits) + '매', Core.formatQty(p.rolls) + '롤');
     } else if (catKey === 'coffee') {
       parts.push('총 ' + Core.formatQty(p.totalAmount) + 'g', Core.formatQty(p.totalUnits) + '잔');
     } else {
@@ -2630,9 +3065,11 @@ details.more .tiny{ margin-top:8px; }
         ? (p.mode === 'count' ? '총 ' + Core.formatQty(p.totalUnits) + '회' : '총 ' + Core.formatQty(p.totalUnits) + '회')
         : (catKey === 'toilet'
           ? '총 ' + Core.formatQty(p.totalUnits) + 'm'
-          : (catKey === 'coffee'
-            ? '총 ' + Core.formatQty(p.totalUnits) + '잔'
-            : '총 ' + Core.formatQty(p.totalUnits) + p.unit)))) : '';
+          : (catKey === 'kitchentowel'
+            ? '총 ' + Core.formatQty(p.totalUnits) + '매'
+            : (catKey === 'coffee'
+              ? '총 ' + Core.formatQty(p.totalUnits) + '잔'
+              : '총 ' + Core.formatQty(p.totalUnits) + p.unit))))) : '';
     renderPills(side, p.pills);
   }
 
@@ -2754,6 +3191,11 @@ details.more .tiny{ margin-top:8px; }
 
   function updateAll() {
     var catKey = state.cat;
+    if (catKey === 'supplement') {
+      var supU = (state.A && state.A.unitType === '캡슐' && state.B && state.B.unitType === '캡슐') ? '캡슐' : '정';
+      var ms = $('#monthly-suffix');
+      if (ms) ms.textContent = supU;
+    }
     var res = Core.compareProducts(catKey, state.A, state.B, state.monthly);
     renderReadout('A', catKey, res.A, res.digits);
     renderReadout('B', catKey, res.B, res.digits);
@@ -2850,7 +3292,7 @@ details.more .tiny{ margin-top:8px; }
 </script>
 
 <!-- ============================================================
-     행사, 묶음, 배송비 모드 화면(UI) 스크립트 (D1 v2)
+     행사, 묶음, 배송비 모드 화면(UI) 스크립트
      ============================================================ -->
 <script id="calc-event-ui">
 (function () {
@@ -2906,24 +3348,45 @@ details.more .tiny{ margin-top:8px; }
   });
 
   /* ---------- 품목 칩 ---------- */
+  var EV_CHIP_PRIMARY = ['wipes', 'pads', 'detergent', 'toilet', 'coffee', 'custom'];
+  var EV_CHIP_EXTRA = ['water', 'kitchentowel', 'instantfood', 'supplement'];
+
+  function makeEvChip(key) {
+    var c = CATS[key];
+    var b = el('button', 'chip' + (key === 'custom' ? ' chip-custom' : ''), c.chip);
+    b.type = 'button';
+    b.id = 'ev-cat-' + key;
+    b.dataset.cat = key;
+    b.setAttribute('aria-pressed', key === ev.cat ? 'true' : 'false');
+    b.addEventListener('click', function () { evSelectCategory(key); });
+    return b;
+  }
+
+  function ensureEvChipVisible(key) {
+    var more = $('#ev-chips-more');
+    if (more && EV_CHIP_EXTRA.indexOf(key) >= 0) more.open = true;
+  }
+
   function renderEvChips() {
     var wrap = $('#ev-chips');
     wrap.textContent = '';
-    Object.keys(CATS).forEach(function (key) {
-      var c = CATS[key];
-      var b = el('button', 'chip', c.chip);
-      b.type = 'button';
-      b.id = 'ev-cat-' + key;
-      b.dataset.cat = key;
-      b.setAttribute('aria-pressed', key === ev.cat ? 'true' : 'false');
-      b.addEventListener('click', function () { evSelectCategory(key); });
-      wrap.appendChild(b);
+    EV_CHIP_PRIMARY.forEach(function (key) {
+      if (CATS[key]) wrap.appendChild(makeEvChip(key));
     });
+    var extra = $('#ev-chips-extra');
+    if (extra) {
+      extra.textContent = '';
+      EV_CHIP_EXTRA.forEach(function (key) {
+        if (CATS[key]) extra.appendChild(makeEvChip(key));
+      });
+    }
+    ensureEvChipVisible(ev.cat);
   }
 
   function evSelectCategory(key) {
     if (!CATS[key]) return;
     ev.cat = key;
+    ensureEvChipVisible(key);
     var cat = CATS[key];
     ev.monthly = String(cat.monthly.def);
     ev.shelf = '12';
@@ -2934,7 +3397,7 @@ details.more .tiny{ margin-top:8px; }
     $('#ev-monthly').setAttribute('aria-label', cat.monthly.label + ' (' + cat.unit + ')');
     $('#ev-shelf').value = ev.shelf;
     $('#ev-unit-hint').textContent = '단위: ' + cat.unit;
-    $$('#ev-chips .chip').forEach(function (b) {
+    $$('#ev-chips .chip, #ev-chips-extra .chip').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.cat === key ? 'true' : 'false');
     });
     renderEvCard('A');
@@ -3375,13 +3838,20 @@ details.more .tiny{ margin-top:8px; }
       '물티슈 70매 x 20팩 18,900원',
       '두루마리 휴지 30m 30롤 3겹 13,900원',
       '세탁세제 2.7kg 9,900원',
-      '생수 2L 12병 6,900원'
+      '생수 2L x 12병 8,900원',
+      '키친타월 150매 x 12롤 13,900원',
+      '즉석밥 210g x 24개 21,900원',
+      '라면 5개입 x 4묶음 14,800원',
+      '비타민C 180정 x 2통 19,900원'
     ],
     event: [
       '물티슈 100매 10팩 2+1 18,900원 무료배송',
       '물티슈 70매 20팩 1+1 18,900원',
       '생수 2L 12병 1+1 6,900원 배송비 3,000원',
-      '원두 200g x 2봉 2+1 19,800원 30,000원 이상 무료배송'
+      '원두 200g x 2봉 2+1 19,800원 30,000원 이상 무료배송',
+      '키친타월 150매 12롤 2+1 13,900원',
+      '즉석밥 210g 24개 1+1 21,900원',
+      '비타민C 180정 2통 2+1 19,900원'
     ]
   };
   var PLACEHOLDERS = {
