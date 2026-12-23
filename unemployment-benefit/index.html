@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
-<title>2027 실업급여 하한 역전 판독기</title>
-<meta name="description" content="2027년 이직자의 실업급여 하한 68,480원과 현행 상한 68,100원 역전 구간을 판독하고, 1일 구직급여, 소정급여일수, 총 예상액, 신청 D-day와 180일 체크리스트를 계산합니다.">
+<title>실업급여 예상액 계산기</title>
+<meta name="description" content="이직일 기준 1일 구직급여, 소정급여일수, 총 예상액, 신청 D-day와 180일 체크리스트를 계산합니다.">
 <style>
 /* ============================================================
-   포핑거 D 2호 2027 실업급여 하한 역전 판독기
+   포핑거 생활 계산기 실업급여 예상액 계산기
    토스 스타일 UX 다이어트 / 단일 파일 / 외부 CDN 없음
    ============================================================ */
 :root{
@@ -115,6 +115,7 @@ button{ -webkit-tap-highlight-color: transparent; }
 .topline{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
 .brand{ display:inline-flex; align-items:center; gap:8px; font-size:.82rem; font-weight:700; color:var(--muted); letter-spacing:.01em; }
 .brand::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--a); flex:0 0 auto; }
+.eyebrow{ margin:6px 0 0; font-size:.76rem; font-weight:800; letter-spacing:.04em; color:var(--a); }
 .theme-btn{
   min-height:44px; min-width:44px; padding:0 10px; border-radius:999px;
   border:0; background:transparent; color:var(--muted);
@@ -441,8 +442,9 @@ details.more > .pills{ margin:12px 16px; }
       <span class="brand">포핑거 생활 계산기</span>
       <button type="button" id="theme-toggle" class="theme-btn" aria-label="화면 테마 바꾸기">테마 자동</button>
     </div>
-    <h1>2027년 이직이면<br><span class="hl">하한이 상한을 넘어요</span></h1>
-    <p class="lead">하한 68,480원이 현행 상한 68,100원을 넘어요.</p>
+    <p class="eyebrow">실업급여 예상액 계산기</p>
+    <h1>실업급여,<br><span class="hl">얼마 받을 수 있을까요</span></h1>
+    <p class="lead">이직일과 평균임금을 넣으면 1일 구직급여와 총 예상액을 바로 계산해요.</p>
   </div>
 </header>
 
@@ -588,7 +590,7 @@ details.more > .pills{ margin:12px 16px; }
   <section class="fold" aria-labelledby="flip-title">
     <details class="more" id="flip-details">
       <summary>
-        <span class="sum-t" id="flip-title">하한 역전 비교표</span>
+        <span class="sum-t" id="flip-title">2026~2027 기준 최소(하한), 최대(상한) 비교표</span>
         <span class="verdict" id="flip-badge">이직일 입력 대기</span>
       </summary>
       <div class="more-body">
@@ -728,7 +730,7 @@ details.more > .pills{ margin:12px 16px; }
   <!-- 6. CTA -->
   <section class="card cta" id="stibee-cta" aria-labelledby="stibee-cta-title">
     <h2 id="stibee-cta-title"><span id="cta-title">바뀌는 기준 알림 받기</span></h2>
-    <p class="cta-lead" id="cta-note">2027 실업급여와 생활금융 기준 변경 소식을 이메일로 보내 드려요. 버튼을 누르면 새 창에서 스티비 구독 폼이 열려요.</p>
+    <p class="cta-lead" id="cta-note">실업급여와 생활금융 기준 변경 소식을 이메일로 보내 드려요. 버튼을 누르면 새 창에서 스티비 구독 폼이 열려요.</p>
     <a class="btn btn-primary" id="stibee-cta-btn" href="https://page.stibee.com/subscriptions/537659" target="_blank" rel="noopener noreferrer" data-utm-source="calc_d2">무료 체크리스트 받기</a>
     <a class="btn btn-ghost" id="cta-guide" href="https://fourfinger.tistory.com/133?utm_source=calc_d2" data-utm-source="calc_d2" target="_blank" rel="noopener">실업급여 180일 계산 글 보기</a>
   </section>
@@ -740,13 +742,13 @@ details.more > .pills{ margin:12px 16px; }
   <div class="result-bar" id="result-bar" role="region" aria-label="실시간 결과 요약">
     <div class="wrap result-bar-in">
       <div class="result-bar-text">
-        <span class="result-bar-k" id="rb-kicker">2027 실업급여 1일 구직급여</span>
+        <span class="result-bar-k" id="rb-kicker">실업급여 1일 구직급여</span>
         <strong class="result-bar-v" id="rb-main">계산 결과를 준비하고 있어요</strong>
       </div>
       <button type="button" class="result-bar-btn" id="rb-jump">상세 보기</button>
     </div>
   </div>
-  <footer class="disclosure" id="notice-line" role="note">기준일 2026-12-21. 실제 수급 자격과 금액은 고용센터 최종 심사 기준이며 2027년 최대(상한)액은 미고시 상태입니다.</footer>
+  <footer class="disclosure" id="notice-line" role="note">2026~2027 기준 반영. 기준일 2026-12-21. 실제 수급 자격과 금액은 고용센터 최종 심사 기준이며 2027년 최대(상한)액은 미고시 상태입니다.</footer>
 </div>
 
 <noscript>
@@ -1384,7 +1386,7 @@ details.more > .pills{ margin:12px 16px; }
 
     if (barMain) {
       barMain.textContent = '1일 ' + Core.formatWon(res.daily) + ' / 총 ' + Core.formatWon(res.total) +
-        ' (' + (res.basis === 'inversion' ? '역전 적용' : res.basisLabel) + ')';
+        ' (' + (res.basis === 'inversion' ? '하한 적용' : res.basisLabel) + ')';
     }
 
     $('#bd-sixty').textContent = Core.formatWon(Math.round(res.raw60));
