@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
-<title>퇴사일 손익 판독기 (12월 31일 vs 1월 퇴사)</title>
-<meta name="description" content="입사일, 두 후보 퇴사일(12월 31일 vs 1월), 월급을 넣으면 퇴직금, 퇴직소득세, 연차수당, 추가 근무 급여, 실업급여 하한까지 항목별로 세전과 세후 차이를 계산합니다.">
+<title>퇴사일 손익 비교 계산기</title>
+<meta name="description" content="입사일, 두 후보 퇴사일, 월급을 넣으면 퇴직금, 퇴직소득세, 연차수당, 추가 근무 급여, 실업급여 하한까지 항목별로 세전과 세후 차이를 계산합니다.">
 <style>
 /* ============================================================
-   포핑거 D 3호 퇴사일 손익 판독기 (12/31 vs 1월)
+   포핑거 생활 계산기 퇴사일 손익 비교 계산기
    토스 스타일 UX 다이어트 / 단일 파일 / 외부 CDN 없음
    ============================================================ */
 :root{
@@ -109,6 +109,7 @@ button{ -webkit-tap-highlight-color: transparent; }
 .topline{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
 .brand{ display:inline-flex; align-items:center; gap:8px; font-size:.82rem; font-weight:700; color:var(--muted); letter-spacing:.01em; }
 .brand::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--a); flex:0 0 auto; }
+.eyebrow{ margin:6px 0 0; font-size:.76rem; font-weight:800; letter-spacing:.04em; color:var(--a); }
 .theme-btn{
   min-height:44px; min-width:44px; padding:0 10px; border-radius:999px;
   border:0; background:transparent; color:var(--muted);
@@ -408,7 +409,8 @@ details.more .check-item.checked{ background:var(--good-bg); }
       <span class="brand">포핑거 생활 계산기</span>
       <button type="button" id="theme-toggle" class="theme-btn" aria-label="화면 테마 바꾸기">테마 자동</button>
     </div>
-    <h1>12월 31일 vs 1월 퇴사,<br><span class="hl">세후로 얼마 차이날까요</span></h1>
+    <p class="eyebrow">퇴사일 손익 비교 계산기</p>
+    <h1>두 퇴사일 후보,<br><span class="hl">세후로 얼마 차이날까요</span></h1>
     <p class="lead">입사일과 월급만 넣으면 바로 계산해요.</p>
   </div>
 </header>
@@ -482,6 +484,7 @@ details.more .check-item.checked{ background:var(--good-bg); }
       <button type="button" class="mini-btn mini-primary" id="btn-example">예시 값 넣어보기</button>
       <button type="button" class="mini-btn" id="btn-reset">초기화</button>
     </div>
+    <p class="tiny" id="preset-note">예시 버튼은 12월 31일 퇴사와 1월 퇴사를 비교하는 값으로 채워요. 두 퇴사일은 어떤 날짜로도 바꿀 수 있어요.</p>
     <details class="more" id="input-details">
       <summary>입력 기준과 계산 가정 자세히 보기</summary>
       <div class="more-body">
