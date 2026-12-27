@@ -61,11 +61,11 @@ button{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
 a{ color:inherit; text-decoration:none; }
 :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:12px; }
 [hidden]{ display:none !important; }
-.app{ width:100%; max-width:480px; margin:0 auto; padding:0 14px 30px; }
+.app{ width:100%; max-width:480px; margin:0 auto; padding:0 14px 92px; }
 .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 
 /* ---------- 상단바 ---------- */
-.topbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; height:52px; padding:0 2px; }
+.topbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; height:44px; padding:0 2px; }
 .back{ display:inline-flex; align-items:center; gap:3px; min-height:40px; font-size:13.5px; font-weight:700; color:var(--sub); }
 .back b{ color:var(--ink); }
 .safe{ flex:none; font-size:11.5px; font-weight:800; color:var(--accent-strong); background:var(--accent-soft); padding:6px 10px; border-radius:999px; white-space:nowrap; letter-spacing:0; }
@@ -74,16 +74,16 @@ a{ color:inherit; text-decoration:none; }
 .hero{
   display:flex; align-items:center; gap:10px;
   background:linear-gradient(140deg, var(--hero-a), var(--hero-b));
-  border-radius:28px;
-  padding:16px 16px 16px 20px;
-  margin:2px 0 12px;
+  border-radius:24px;
+  padding:12px 12px 12px 16px;
+  margin:0 0 8px;
 }
 .hero-txt{ flex:1; min-width:0; }
-.eyebrow{ display:inline-block; font-size:12px; font-weight:800; letter-spacing:0; color:var(--accent-strong); background:#fff; padding:5px 10px; border-radius:999px; box-shadow:0 1px 2px rgba(25,31,40,.05); }
-h1{ margin:8px 0 5px; font-size:25px; line-height:1.22; font-weight:800; letter-spacing:-0.035em; }
-.lead{ margin:0; font-size:13.5px; line-height:1.45; color:#4E5968; font-weight:500; }
+.eyebrow{ display:inline-block; font-size:11px; line-height:1.25; font-weight:800; letter-spacing:0; color:var(--accent-strong); background:#fff; padding:4px 9px; border-radius:999px; box-shadow:0 1px 2px rgba(25,31,40,.05); }
+h1{ margin:5px 0 3px; font-size:22px; line-height:1.18; font-weight:800; letter-spacing:-0.035em; }
+.lead{ margin:0; font-size:12.5px; line-height:1.4; color:#4E5968; font-weight:500; }
 .hint-inline{ font-size:11.5px; line-height:1.4; color:var(--muted); text-align:right; }
-.hero-img{ flex:none; width:118px; height:118px; border-radius:26px; object-fit:cover; border:3px solid rgba(255,255,255,.9); box-shadow:0 12px 22px -14px rgba(25,31,40,.35); }
+.hero-img{ flex:none; width:88px; height:88px; border-radius:20px; object-fit:cover; border:2px solid rgba(255,255,255,.9); box-shadow:0 10px 18px -12px rgba(25,31,40,.35); }
 
 /* ---------- 카드 ---------- */
 .card{ background:var(--card); border-radius:var(--r); padding:18px 18px; margin-top:10px; box-shadow:0 1px 2px rgba(25,31,40,.03); }
@@ -209,12 +209,12 @@ h1{ margin:8px 0 5px; font-size:25px; line-height:1.22; font-weight:800; letter-
 .foot b{ color:var(--sub); font-weight:700; }
 
 /* ---------- 토스트 ---------- */
-.toast{ position:fixed; left:50%; bottom:26px; z-index:99; transform:translate(-50%, 16px); max-width:calc(100vw - 40px); padding:12px 18px; border-radius:999px; background:#191F28; color:#fff; font-size:14px; font-weight:700; text-align:center; opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; box-shadow:0 10px 24px -10px rgba(0,0,0,.45); }
+.toast{ position:fixed; left:50%; bottom:84px; z-index:99; transform:translate(-50%, 16px); max-width:calc(100vw - 40px); padding:12px 18px; border-radius:999px; background:#191F28; color:#fff; font-size:14px; font-weight:700; text-align:center; opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; box-shadow:0 10px 24px -10px rgba(0,0,0,.45); }
 .toast.show{ opacity:1; transform:translate(-50%, 0); }
 
 @media (max-width:350px){
-  .hero-img{ width:98px; height:98px; }
-  h1{ font-size:22px; }
+  .hero-img{ width:78px; height:78px; }
+  h1{ font-size:20px; }
   .big{ font-size:33px; }
 }
 
@@ -296,6 +296,25 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
   .stat b{ font-size:15px; }
   .act-item{ font-size:13px; }
 }
+/* ---------- 2027 변경 안내 (접이식) ---------- */
+details.next2027{ background:var(--accent-soft); border-radius:var(--r); padding:0 16px; margin-top:10px; box-shadow:0 1px 2px rgba(25,31,40,.03); }
+details.next2027 summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:52px; padding:12px 0; font-size:13.5px; font-weight:800; color:var(--accent-strong); letter-spacing:-.02em; }
+details.next2027 summary::-webkit-details-marker{ display:none; }
+details.next2027 summary::after{ content:"\2304"; flex:none; font-size:16px; line-height:1; color:var(--accent-strong); transition:transform .15s; }
+details.next2027[open] summary::after{ transform:rotate(180deg); }
+.next2027-body{ padding:12px 0 14px; border-top:1px solid rgba(49,130,246,.18); font-size:12.5px; line-height:1.6; color:#2B4A78; }
+
+/* ---------- 하단 고정 미니 요약바 ---------- */
+.minibar{ position:fixed; left:50%; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:60; width:calc(100% - 28px); max-width:452px; min-height:56px; padding:8px 16px; border:0; border-radius:18px; background:#191F28; color:#fff; display:flex; align-items:center; gap:12px; text-align:left; box-shadow:0 12px 28px -10px rgba(25,31,40,.55); transform:translateX(-50%); transition:opacity .2s ease, transform .2s ease, visibility 0s linear 0s; }
+.minibar:active{ transform:translate(-50%, 0) scale(.985); }
+.minibar.is-hidden{ opacity:0; transform:translate(-50%, 24px); visibility:hidden; pointer-events:none; transition:opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+.mb-main{ flex:none; display:flex; flex-direction:column; gap:1px; }
+.mb-l{ font-size:11px; font-weight:700; line-height:1.25; color:#B0B8C1; letter-spacing:0; }
+.mb-v{ font-size:17px; font-weight:800; line-height:1.2; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.mb-sep{ flex:none; width:1px; height:26px; background:rgba(255,255,255,.22); }
+.mb-tag{ flex:1; min-width:0; font-size:13px; font-weight:800; line-height:1.3; color:#8EC5FF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mb-arrow{ flex:none; font-size:18px; line-height:1; color:#8B95A1; }
+
 </style>
 </head>
 <body class="t-blue">
@@ -406,21 +425,18 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
       <span class="res-note">기준일 2026-12-27</span>
     </div>
 
-    <div class="verdict" style="margin-top:0">
-      <span class="verdict-k">한 줄 판정</span>
-      <p id="verdictHead"></p>
-      <p class="verdict-sub" id="verdictSub"></p>
-    </div>
+    <div id="resTop">
+      <div class="verdict" style="margin-top:0">
+        <span class="verdict-k">한 줄 판정</span>
+        <p id="verdictHead"></p>
+        <p class="verdict-sub" id="verdictSub"></p>
+      </div>
 
-    <div class="stat-grid">
-      <div class="stat"><span class="stat-l">예상 소득공제</span><b id="dedNum">—</b><small id="dedSub">—</small></div>
-      <div class="stat"><span class="stat-l">예상 절세</span><b id="saveNum">—</b><small id="saveSub">—</small></div>
-      <div class="stat"><span class="stat-l">남은 공제 여력</span><b id="remainNum">—</b><small id="remainSub">—</small></div>
-    </div>
-
-    <div class="warn-box">
-      <b>2027년 1월 1일부터 바뀌어요</b>
-      대중교통 40% 공제가 없어지고 신용카드 15%, 체크카드와 현금영수증 30%로 합쳐져요. 추가한도도 7천만원 이하 300만원에서 200만원, 7천만원 초과 200만원에서 100만원으로 줄어요. 대신 도서, 공연, 헬스장 30%는 총급여와 상관없이 받게 돼요. 2026년 12월 31일까지 쓴 금액은 지금 규정 그대로예요.
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-l">예상 소득공제</span><b id="dedNum">—</b><small id="dedSub">—</small></div>
+        <div class="stat"><span class="stat-l">예상 절세</span><b id="saveNum">—</b><small id="saveSub">—</small></div>
+        <div class="stat"><span class="stat-l">남은 공제 여력</span><b id="remainNum">—</b><small id="remainSub">—</small></div>
+      </div>
     </div>
 
     <details class="more" id="calcMore">
@@ -465,6 +481,12 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
     <button class="btn" id="btnCopy" type="button">결과 복사하기</button>
   </section>
 
+  <!-- 2027년 변경 안내 (접이식) -->
+  <details class="next2027" id="next2027">
+    <summary>2027년 1월 1일부터 바뀌어요</summary>
+    <div class="next2027-body">대중교통 40% 공제가 없어지고 신용카드 15%, 체크카드와 현금영수증 30%로 합쳐져요. 추가한도도 7천만원 이하 300만원에서 200만원, 7천만원 초과 200만원에서 100만원으로 줄어요. 대신 도서, 공연, 헬스장 30%는 총급여와 상관없이 받게 돼요. 2026년 12월 31일까지 쓴 금액은 지금 규정 그대로예요.</div>
+  </details>
+
   <!-- 관련 글 -->
   <section class="card" aria-labelledby="linksTitle">
     <h2 class="card-title" id="linksTitle">같이 보면 좋은 글</h2>
@@ -480,7 +502,7 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
       <a class="link-row" href="https://fourfinger.tistory.com/134">
         <span class="link-ico" aria-hidden="true">👨‍👩‍👧</span>
         <span class="link-txt">
-          <span class="link-title">부양가족 소득요건, 300만 원은 내년</span>
+          <span class="link-title">부양가족 소득요건, 300만원은 내년</span>
           <span class="link-desc">자녀와 부모님 기본공제 대상 조건 확인</span>
         </span>
         <span class="link-arrow" aria-hidden="true">›</span>
@@ -501,6 +523,13 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
   <p class="foot"><b>모든 계산은 이 브라우저 안에서만</b><br>입력한 금액은 어디에도 저장, 전송되지 않아요.</p>
   <p class="foot-note">기준일 2026-12-27. 국세청 안내와 조세특례제한법 제126조의2(2026년 귀속)를 바탕으로 한 공식 기준 참고용 추정치예요. 실제 공제액은 회사 연말정산과 홈택스 간소화 자료로 확정되고, 이 화면은 세무 자문이 아니에요.</p>
 </div>
+
+<button class="minibar" id="minibar" type="button" aria-label="결과 카드로 이동">
+  <span class="mb-main"><span class="mb-l">예상 절세</span><b class="mb-v" id="mbSave">—</b></span>
+  <span class="mb-sep" aria-hidden="true"></span>
+  <span class="mb-tag" id="mbTag">—</span>
+  <span class="mb-arrow" aria-hidden="true">›</span>
+</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -699,10 +728,16 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
       var mcAfter = Math.round(deductionOf({ gross: s.gross, kids: s.kids, credit: c.M + STEP, debit: c.debit, market: c.market, culture: c.culture }).ded - bd);
       out.push('신용카드로 ' + man(c.M - c.credit) + ' 더 채우면 지금 1만원당 ' + fmt(mc) + '원 공제로 체크카드와 같아져요.');
       out.push('문턱을 신용카드로 다 채운 뒤부터는 체크카드, 현금영수증이 1만원당 ' + fmt(mdAfter) + '원, 신용카드가 ' + fmt(mcAfter) + '원이에요.');
-      out.push('남은 기본한도 ' + man(c.remainBase) + '. 전통시장, 대중교통은 40%(' + fmt(mm) + '원/1만원). 보험료, 공과금, 관리비, 상품권, 해외결제는 빼고 계산하세요.');
+      out.push(c.remainBase > 0
+        ? '남은 기본한도 ' + man(c.remainBase) + '. 전통시장, 대중교통은 40%(' + fmt(mm) + '원/1만원). 보험료, 공과금, 관리비, 상품권, 해외결제는 빼고 계산하세요.'
+        : '기본한도는 이미 다 채웠어요! 이제 추가한도(전통시장, 대중교통, 도서, 공연, 헬스장)만 챙기시면 돼요. 보험료, 공과금, 관리비, 상품권, 해외결제는 빼고 계산하세요.');
     } else if (v.key === 'debit'){
       out.push('12월 31일까지 쓸 돈은 체크카드, 현금영수증으로. 1만원당 소득공제 ' + fmt(md) + '원 (신용카드는 ' + fmt(mc) + '원).');
-      out.push('남은 기본한도 ' + man(c.remainBase) + '. 체크카드, 현금영수증으로 ' + man(c.remainBase / (md / 10000)) + ' 더 쓰면 기본한도를 꽉 채워요 (예상 절세 +' + won(c.remainBase * c.rate) + ').');
+      if (c.remainBase > 0){
+        out.push('남은 기본한도 ' + man(c.remainBase) + '. 체크카드, 현금영수증으로 ' + man(c.remainBase / (md / 10000)) + ' 더 쓰면 기본한도를 꽉 채워요 (예상 절세 +' + won(c.remainBase * c.rate) + ').');
+      } else {
+        out.push('기본한도는 이미 다 채웠어요! 이제 추가한도(전통시장, 대중교통, 도서, 공연, 헬스장)만 챙기시면 돼요.');
+      }
       out.push('전통시장, 대중교통은 40%(' + fmt(mm) + '원/1만원). 12월 31일 결제분까지 2026년 귀속이고, 보험료, 공과금, 통신비, 관리비, 상품권, 해외결제, 신차는 공제에서 빠져요.');
     } else if (v.key === 'addonly'){
       out.push('기본한도 ' + man(c.B) + '은 이미 꽉 찼어요. 남은 지출은 전통시장, 대중교통으로 보내면 40%(' + fmt(mm) + '원/1만원) 공제가 돼요.');
@@ -730,6 +765,14 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
   function shareFull(s, c, v){
     var body = shareBody(s, c, v);
     return s.tail ? (body + '\n' + TAIL) : body;
+  }
+
+  function shortTag(key){
+    if (key === 'below') return '아직 25% 문턱 전';
+    if (key === 'threshold') return '신용카드로 문턱 먼저';
+    if (key === 'debit') return '체크카드 2배 유리';
+    if (key === 'addonly') return '추가한도만 남음';
+    return '한도까지 다 채움';
   }
 
   /* ---------- 렌더 ---------- */
@@ -813,6 +856,9 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
     $('act3').textContent = acts[2];
 
     $('shareText').textContent = shareBody(state, c, v);
+
+    $('mbSave').textContent = won(Math.round(c.saving / 10) * 10);
+    $('mbTag').textContent = shortTag(v.key);
   }
 
   /* ---------- 이벤트 ---------- */
@@ -852,6 +898,19 @@ input[type=range]:focus-visible{ outline:3px solid var(--accent); outline-offset
   });
 
   render();
+
+  $('minibar').addEventListener('click', function(){
+    var res = document.querySelector('section.result');
+    if (res && res.scrollIntoView) res.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  (function(){
+    var bar = $('minibar'), target = $('resTop');
+    if (!bar || !target || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      bar.classList.toggle('is-hidden', entries[0].isIntersecting);
+    }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+    io.observe(target);
+  })();
 
   window.CARD_RATIO = {
     TAIL: TAIL, LIMIT_GROSS: LIMIT_GROSS, THRESHOLD: THRESHOLD, MIX: MIX,
