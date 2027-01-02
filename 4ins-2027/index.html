@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F4F6">
 <title>2027 4대보험 실수령액 변화 5초 판독기 | 기발한 5초 판독기</title>
-<meta name="description" content="월급만 넣으면 2027년 1월부터 근로자 4대보험 공제가 2026년보다 얼마나 늘어나는지 5초 만에 판정해요. 국민연금 5.0%, 건강보험 7.19% 동결, 장기요양 13.90%, 고용보험 0.9% 기준. 소득세는 빼고 4대보험만 계산해요.">
+<meta name="description" content="월급만 넣으면 2027년 1월부터 근로자 4대보험 공제가 2026년보다 얼마나 늘어나는지 5초 만에 판정해요. 국민연금 5.0%, 건강보험 7.19% 동결, 장기요양 13.90%, 고용보험 1.0% 기준. 소득세는 빼고 4대보험만 계산해요.">
 <style>
 /* ============================================================
    기발한 5초 판독기 공통 스타일 (토스 UI 미니멀)
@@ -66,7 +66,7 @@ a{ color:inherit; text-decoration:none; }
 
 /* ---------- 상단바 ---------- */
 .topbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; padding:env(safe-area-inset-top) 2px 0; }
-.back{ display:inline-flex; align-items:center; gap:3px; min-height:40px; font-size:13.5px; font-weight:700; color:var(--sub); }
+.back{ display:inline-flex; align-items:center; gap:3px; min-height:44px; font-size:13.5px; font-weight:700; color:var(--sub); }
 .back b{ color:var(--ink); }
 .safe{ flex:none; font-size:11.5px; font-weight:800; color:var(--accent-strong); background:var(--accent-soft); padding:6px 10px; border-radius:999px; white-space:nowrap; letter-spacing:0; }
 
@@ -111,18 +111,18 @@ h1{ margin:5px 0 3px; font-size:22px; line-height:1.18; font-weight:800; letter-
 .chip:active{ transform:scale(.96); }
 .chip[aria-pressed="true"]{ background:var(--accent-soft); color:var(--accent-strong); font-weight:800; box-shadow:inset 0 0 0 1.5px var(--accent); }
 .chip.warn[aria-pressed="true"]{ background:var(--warn-soft); color:var(--warn-strong); box-shadow:inset 0 0 0 1.5px var(--warn); }
-.chip.small{ min-height:40px; padding:8px 12px; font-size:13.5px; border-radius:12px; }
+.chip.small{ min-height:44px; padding:8px 12px; font-size:13.5px; border-radius:12px; }
 .chip .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.45; flex:none; }
 
 /* ---------- 금액 입력 ---------- */
 .amt-row{ display:flex; align-items:center; gap:8px; height:52px; padding:0 14px; border-radius:16px; background:var(--ghost); box-shadow:inset 0 0 0 1.5px transparent; }
 .amt-row:focus-within{ background:#fff; box-shadow:inset 0 0 0 1.5px var(--accent); }
-.amt-row input{ flex:1; min-width:0; border:0; outline:none; background:transparent; text-align:right; font-size:20px; font-weight:800; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.amt-row input{ flex:1; min-width:0; height:44px; border:0; outline:none; background:transparent; text-align:right; font-size:20px; font-weight:800; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
 .amt-row input::placeholder{ color:#B0B8C1; font-weight:600; font-size:14px; }
 .amt-row .unit{ flex:none; font-size:15px; font-weight:700; color:var(--sub); }
 
 /* ---------- 스위치 ---------- */
-.switch{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:40px; font-size:13.5px; font-weight:700; color:#4E5968; cursor:pointer; }
+.switch{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:13.5px; font-weight:700; color:#4E5968; cursor:pointer; }
 .switch input{ position:absolute; opacity:0; width:0; height:0; }
 .track{ flex:none; position:relative; width:44px; height:26px; border-radius:999px; background:#D1D6DB; transition:background .15s; }
 .track::after{ content:""; position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:transform .15s; }
@@ -206,7 +206,7 @@ h1{ margin:5px 0 3px; font-size:22px; line-height:1.18; font-weight:800; letter-
 
 /* ---------- 4세대 실손 할증 전용 ---------- */
 .months{ display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
-.months .chip{ width:100%; min-height:42px; padding:0; font-size:13.5px; border-radius:12px; }
+.months .chip{ width:100%; min-height:44px; padding:0; font-size:13.5px; border-radius:12px; }
 .period{ margin-top:12px; padding:12px 14px; border-radius:16px; background:var(--ghost); font-size:12.5px; line-height:1.55; color:#4E5968; }
 .period .p-line{ display:flex; gap:8px; align-items:baseline; }
 .period .p-line + .p-line{ margin-top:3px; }
@@ -286,7 +286,7 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
 
 /* ---------- 4대보험 전용 ---------- */
 .salary-chips{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
-.salary-chips .chip{ width:100%; min-height:42px; padding:0; font-size:13px; border-radius:12px; }
+.salary-chips .chip{ width:100%; min-height:44px; padding:0; font-size:13px; border-radius:12px; }
 @media (max-width:360px){ .salary-chips{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .range{ -webkit-appearance:none; appearance:none; display:block; width:100%; height:8px; margin:12px 0 0; border-radius:999px; background:linear-gradient(90deg,var(--accent) 0%,var(--accent) var(--fill,22%),#DDE3EA var(--fill,22%),#DDE3EA 100%); outline:none; cursor:pointer; }
 .range::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:26px; height:26px; border-radius:50%; background:#fff; border:2px solid var(--accent); box-shadow:0 2px 6px rgba(25,31,40,.2); cursor:pointer; }
@@ -307,6 +307,8 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
 .info.policy{ margin-top:8px; background:var(--warn-soft); color:#6B4A00; font-size:12.5px; line-height:1.55; }
 .info.policy b{ color:var(--warn-strong); }
 .info.policy .pv{ display:block; margin-top:5px; font-size:14px; font-weight:800; color:var(--warn-strong); font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+.info.done{ background:var(--accent-soft); color:#2B4A78; font-size:12.5px; line-height:1.55; }
+.info.done b{ color:var(--accent-strong); }
 .capnote{ margin:8px 0 0; padding:11px 13px; border-radius:14px; background:var(--accent-soft); font-size:12px; line-height:1.5; color:#2B4A78; }
 .links{ display:flex; flex-direction:column; gap:8px; }
 .link-row{ display:flex; align-items:center; gap:12px; padding:12px 13px; border-radius:18px; background:var(--ghost); }
@@ -321,7 +323,7 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
 <body class="t-blue">
 <div class="app">
   <nav class="topbar" aria-label="상단">
-    <a class="back" href="../5sec/">‹ <b>기발한 5초 판독기</b></a>
+    <a class="back" href="../">‹ <b>5초 계산기 모음</b></a>
     <span class="safe">서버 전송 0</span>
   </nav>
 
@@ -365,8 +367,8 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
         <span class="res-kicker" id="resTitle">2027년 1월부터 4대보험</span>
         <span class="res-note" id="resNote">월급 300만 원 기준</span>
       </div>
-      <div class="big neg"><span id="diffMonth">+8,320</span><span class="won">원</span></div>
-      <p class="big-sub" id="diffSub">한 달에 더 빠져요. 1년이면 <b>+99,840원</b>.</p>
+      <div class="big neg"><span id="diffMonth">+11,320</span><span class="won">원</span></div>
+      <p class="big-sub" id="diffSub">한 달에 더 빠져요. 1년이면 <b>+135,840원</b>.</p>
     </div>
 
     <div class="items" id="items">
@@ -396,22 +398,22 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
       </div>
       <div class="item-row">
         <div class="item-top">
-          <span class="item-name">고용보험 <span class="tag w">공포 전</span></span>
-          <span class="item-diff" id="eiDiff">0원</span>
+          <span class="item-name">고용보험 <span class="tag a">확정</span></span>
+          <span class="item-diff up" id="eiDiff">+3,000원</span>
         </div>
-        <div class="item-mid"><span id="eiAmt">27,000원 → 27,000원</span><span class="item-rate" id="eiRate">0.9% 유지</span></div>
-        <div class="bar"><i id="eiBar" style="width:0%"></i></div>
+        <div class="item-mid"><span id="eiAmt">27,000원 → 30,000원</span><span class="item-rate" id="eiRate">0.9% → 1.0%</span></div>
+        <div class="bar"><i id="eiBar" style="width:11%"></i></div>
       </div>
     </div>
 
     <div class="info" id="totalBox" style="margin-top:14px">
       <div class="kv"><span>2026년 4대보험 합계 (근로자)</span><b id="t26">291,520원</b></div>
-      <div class="kv"><span>2027년 4대보험 합계 (근로자)</span><b id="t27">299,840원</b></div>
-      <div class="kv total"><span>한 달에 더 빠지는 돈</span><b id="tDiff">+8,320원</b></div>
+      <div class="kv"><span>2027년 4대보험 합계 (근로자)</span><b id="t27">302,840원</b></div>
+      <div class="kv total"><span>한 달에 더 빠지는 돈</span><b id="tDiff">+11,320원</b></div>
     </div>
     <p class="capnote" id="capNote" hidden></p>
-    <div class="info policy" id="eiBox"></div>
-    <p class="est-foot">소득세와 지방소득세는 빼고 4대보험만 계산했어요. 월급 = 국민연금 기준소득월액 가정, 비과세 수당 제외. 2026-12-29 기준 법령과 고시 반영.</p>
+    <div class="info done" id="eiBox"><b>고용보험 실업급여 2.0% 시행 중</b><br>고용산재보험료징수법 시행령이 2026-12-31 대통령령 제37053호로 공포돼 2027-01-01 시행됐어요. 실업급여 보험료율이 1.8%에서 2.0%로 올라 근로자 몫은 0.9% → 1.0%이고, 부칙에 따라 2027년 1월분부터 적용돼요.</div>
+    <p class="est-foot">소득세와 지방소득세는 빼고 4대보험만 계산했어요. 월급 = 국민연금 기준소득월액 가정, 비과세 수당 제외. 2027-01-01 기준 법령과 고시 반영.</p>
   </section>
 
   <!-- 2. 복사 -->
@@ -428,12 +430,12 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
   </div>
 
   <details class="tips">
-    <summary>알아두기 <span class="tw">기준소득월액, 장기요양 13.90%, 확정 여부</span></summary>
+    <summary>알아두기 <span class="tw">기준소득월액, 장기요양 13.90%, 고용보험 1.0%</span></summary>
     <div class="tip"><b>국민연금 9.5% → 10.0% (확정).</b> 근로자와 사업주가 각각 5.0%씩 내요(2026년은 각 4.75%). 국민연금법 부칙 제4조에 적힌 법률이라 확정이에요. 2028년 5.25%, 2032년 6.25%까지 매년 0.25%포인트씩 올라요.</div>
     <div class="tip"><b>기준소득월액은 월급과 다를 수 있어요.</b> 국민연금은 월급이 아니라 공단이 정한 기준소득월액(천 원 미만 절사, 41만~659만 원, 2026년 7월~2027년 6월 적용)에 붙어요. 전년도 소득으로 정해져 7월부터 다음 해 6월까지 쓰이고, 비과세 식대 등은 빠져요. 이 계산은 월급 = 기준소득월액으로 가정했어요.</div>
     <div class="tip"><b>건강보험 7.19% 동결 (확정).</b> 2026년 제15차 건정심(9월 8일)에서 2027년도 보험료율을 7.19%로 동결했어요. 근로자 몫은 3.595%.</div>
     <div class="tip"><b>장기요양 0.9448% → 0.9994% (확정).</b> 건강보험료에 곱하는 비율이 13.14% → 13.90%로 올라요. 월급에 13.90%를 곱하는 게 아니고, 내 건강보험료에 곱하는 비율이에요. 노인장기요양보험법 시행령이 2026-12-29 대통령령 제37003호로 공포돼 2027-01-01 시행, 1월분부터 적용돼요.</div>
-    <div class="tip"><b>고용보험 실업급여 1.8% 유지 (개정안 공포 전).</b> 2.0%(근로자 1.0%)로 올리는 시행령 개정안이 2026-12-29 국무회의를 통과했지만 아직 공포 전이에요. 그래서 계산에는 현행 0.9%를 넣었고, 공포되면 위 안내대로 월 +0.1%포인트가 더해져요.</div>
+    <div class="tip"><b>고용보험 실업급여 1.8% → 2.0% (확정, 시행 중).</b> 「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」이 2026-12-31 대통령령 제37053호로 공포돼 2027-01-01 시행됐어요. 제12조 제1항 제2호에 따라 실업급여 보험료율이 1천분의 20(2.0%)이고, 노사가 절반씩 부담해 근로자 몫은 0.9%에서 1.0%로 올라요. 부칙에 따라 2027년 1월분부터 적용돼요.</div>
     <div class="tip"><b>10원 미만 절사.</b> 국민연금, 건강보험, 장기요양, 고용보험 모두 항목별로 10원 미만을 버려요(4대사회보험 정보연계센터 모의계산 방식). 산재보험은 회사 전액 부담이라 급여에서 빠지지 않아요.</div>
     <div class="tip"><b>2027년 7월부터 기준소득월액 상한과 하한이 바뀌어요.</b> 새 상한과 하한은 별도 고시 예정이라 이 계산은 2026년 7월~2027년 6월 고시(41만~659만 원) 기준이에요.</div>
   </details>
@@ -460,25 +462,25 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
     </div>
   </section>
 
-  <a class="next" href="../5sec/">
-    <span class="next-ico" aria-hidden="true">⚡</span>
+  <a class="next" href="../resignation-date/">
+    <span class="next-ico" aria-hidden="true">🚪</span>
     <span class="next-txt">
       <span class="next-kicker">다음엔 이거 어때요?</span>
-      <span class="next-title">기발한 5초 판독기 모음</span>
-      <span class="next-desc">경조사 봉투, 연말정산 카드, 자동차세 연납까지 5초면 끝나요.</span>
+      <span class="next-title">퇴사일 손익 비교 계산기</span>
+      <span class="next-desc">두 퇴사일의 퇴직금, 연차수당, 실업급여 차이를 세후로 비교해요.</span>
     </span>
     <span class="next-arrow" aria-hidden="true">›</span>
   </a>
 
-  <p class="disclaim"><b>참고용 추정치예요.</b> 급여 조건, 비과세 항목에 따라 실제 원천징수액과 다를 수 있습니다. 2026-12-29 기준 국민연금법, 제15차 건정심 의결, 노인장기요양보험법 시행령(대통령령 제37003호)을 반영했고, 고용보험 2.0% 개정안은 공포 전이라 현행 0.9%로 계산했어요. 최종 금액은 1월 급여명세서와 국민건강보험공단, 국민연금공단 고지로 확인하세요.</p>
+  <p class="disclaim"><b>참고용 추정치예요.</b> 급여 조건, 비과세 항목에 따라 실제 원천징수액과 다를 수 있습니다. 2027-01-01 기준 국민연금법, 제15차 건정심 의결, 노인장기요양보험법 시행령(대통령령 제37003호), 고용산재보험료징수법 시행령(대통령령 제37053호)을 반영했어요. 최종 금액은 1월 급여명세서와 국민건강보험공단, 국민연금공단 고지로 확인하세요.</p>
 
   <p class="foot"><b>모든 계산은 이 브라우저 안에서만</b><br>입력한 금액은 어디에도 저장, 전송되지 않아요.</p>
 </div>
 
 <button class="minibar" id="minibar" type="button" aria-label="결과 카드로 이동">
-  <span class="mb-main"><span class="mb-l">2027년 1월부터</span><b class="mb-v" id="mbMonth">+8,320원</b></span>
+  <span class="mb-main"><span class="mb-l">2027년 1월부터</span><b class="mb-v" id="mbMonth">+11,320원</b></span>
   <span class="mb-sep" aria-hidden="true"></span>
-  <span class="mb-tag" id="mbYear">1년이면 +99,840원</span>
+  <span class="mb-tag" id="mbYear">1년이면 +135,840원</span>
   <span class="mb-arrow" aria-hidden="true">›</span>
 </button>
 
@@ -490,9 +492,8 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
   var TAIL = '(계산: lifecalc.pages.dev)';
   var RATE = {
     2026: { np: 0.0475, hi: 0.03595, ltc: 0.1314, ei: 0.009 },
-    2027: { np: 0.0500, hi: 0.03595, ltc: 0.1390, ei: 0.009 }
+    2027: { np: 0.0500, hi: 0.03595, ltc: 0.1390, ei: 0.0100 }
   };
-  var EI_REFORM = 0.0100;                 /* 실업급여 2.0% 공포 시 근로자 몫 */
   var CAP_LO = 410000, CAP_HI = 6590000; /* 기준소득월액 하한, 상한 (2026.7~2027.6) */
   var MAX_SALARY = 100000000;
   var RANGE_LO = 1000000, RANGE_HI = 10000000, RANGE_STEP = 100000;
@@ -536,20 +537,18 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
     var np26 = floor10(base * RATE[2026].np), np27 = floor10(base * RATE[2027].np);
     var hi = floor10(s * RATE[2026].hi);                 /* 건강보험 2026, 2027 동일 */
     var ltc26 = floor10(hi * RATE[2026].ltc), ltc27 = floor10(hi * RATE[2027].ltc);
-    var ei = floor10(s * RATE[2026].ei);                 /* 현행 1.8% (근로자 0.9%) */
-    var eiFull = floor10(s * EI_REFORM);                /* 공포 시 2.0% (근로자 1.0%) */
-    var tot26 = np26 + hi + ltc26 + ei;
-    var tot27 = np27 + hi + ltc27 + ei;
+    var ei26 = floor10(s * RATE[2026].ei);               /* 2026년 1.8% (근로자 0.9%) */
+    var ei27 = floor10(s * RATE[2027].ei);               /* 2027년 2.0% (근로자 1.0%) */
+    var tot26 = np26 + hi + ltc26 + ei26;
+    var tot27 = np27 + hi + ltc27 + ei27;
     var diff = tot27 - tot26;
-    var diffFull = (np27 + hi + ltc27 + eiFull) - tot26;
     return {
       salary: s, base: base, cappedHigh: s > CAP_HI, cappedLow: s > 0 && s < CAP_LO,
       np26: np26, np27: np27, npDiff: np27 - np26,
       hi: hi, hiDiff: 0,
       ltc26: ltc26, ltc27: ltc27, ltcDiff: ltc27 - ltc26,
-      ei: ei, eiDiff: 0, eiFull: eiFull, eiExtra: eiFull - ei,
-      tot26: tot26, tot27: tot27, diff: diff, diffYear: diff * 12,
-      diffFull: diffFull, diffFullYear: diffFull * 12
+      ei26: ei26, ei27: ei27, eiDiff: ei27 - ei26,
+      tot26: tot26, tot27: tot27, diff: diff, diffYear: diff * 12
     };
   }
 
@@ -567,8 +566,7 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
     lines.push('- 국민연금 ' + fmt(c.np26) + ' → ' + fmt(c.np27) + ' (' + signedWon(c.npDiff) + ')');
     lines.push('- 건강보험 ' + fmt(c.hi) + ' (7.19% 동결, 0원)');
     lines.push('- 장기요양 ' + fmt(c.ltc26) + ' → ' + fmt(c.ltc27) + ' (' + signedWon(c.ltcDiff) + ')');
-    lines.push('- 고용보험 ' + fmt(c.ei) + ' (0.9% 유지, 0원)');
-    lines.push('고용보험 2.0% 공포 시 월 ' + signedWon(c.diffFull) + ' / 연 ' + signedWon(c.diffFullYear));
+    lines.push('- 고용보험 ' + fmt(c.ei26) + ' → ' + fmt(c.ei27) + ' (' + signedWon(c.eiDiff) + ')');
     if(state.tail) lines.push(TAIL);
     return lines.join('\n');
   }
@@ -597,7 +595,7 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
       ? ('한 달에 더 빠져요. 1년이면 <b>' + signedWon(c.diffYear) + '</b>. 2026년 ' + won(c.tot26) + ' → 2027년 ' + won(c.tot27))
       : '월급을 넣으면 2027년 4대보험 인상분이 바로 나와요.';
 
-    var maxDiff = Math.max(c.npDiff, c.ltcDiff, 1);
+    var maxDiff = Math.max(c.npDiff, c.ltcDiff, c.eiDiff, 1);
     $('npAmt').textContent = won(c.np26) + ' → ' + won(c.np27);
     $('npDiff').textContent = signedWon(c.npDiff);
     $('npDiff').className = 'item-diff' + (c.npDiff > 0 ? ' up' : '');
@@ -615,10 +613,11 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
     $('ltcRate').textContent = '13.14% → 13.90%';
     $('ltcBar').style.width = Math.round(c.ltcDiff / maxDiff * 100) + '%';
 
-    $('eiAmt').textContent = won(c.ei) + ' → ' + won(c.ei);
-    $('eiDiff').textContent = '0원';
-    $('eiRate').textContent = '0.9% 유지';
-    $('eiBar').style.width = '0%';
+    $('eiAmt').textContent = won(c.ei26) + ' → ' + won(c.ei27);
+    $('eiDiff').textContent = signedWon(c.eiDiff);
+    $('eiDiff').className = 'item-diff' + (c.eiDiff > 0 ? ' up' : '');
+    $('eiRate').textContent = '0.9% → 1.0%';
+    $('eiBar').style.width = Math.round(c.eiDiff / maxDiff * 100) + '%';
 
     $('t26').textContent = won(c.tot26);
     $('t27').textContent = won(c.tot27);
@@ -635,11 +634,6 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
       cap.hidden = true;
       cap.textContent = '';
     }
-
-    $('eiBox').innerHTML =
-      '<b>고용보험 실업급여 2.0%가 공포되면</b><br>' +
-      '2026-12-29 국무회의 의결만 마치고 공포 전이라 지금 계산은 현행 0.9%예요. 공포되면 근로자 몫이 1.0%가 되고, 월 +' + fmt(c.eiExtra) + '원이 더해져요.' +
-      '<span class="pv">공포 시 월 ' + signedWon(c.diffFull) + ' / 연 ' + signedWon(c.diffFullYear) + '</span>';
 
     $('shareText').textContent = shareLine(c);
 
@@ -689,7 +683,7 @@ details.tips .tip b{ color:var(--ink); font-weight:800; }
   })();
 
   window.FOURINS = {
-    TAIL: TAIL, RATE: RATE, EI_REFORM: EI_REFORM, CAP_LO: CAP_LO, CAP_HI: CAP_HI,
+    TAIL: TAIL, RATE: RATE, CAP_LO: CAP_LO, CAP_HI: CAP_HI,
     compute: compute, shareLine: shareLine, shareFull: shareFull, state: state,
     setState: function(patch){ Object.keys(patch).forEach(function(k){ state[k] = patch[k]; }); render(); return compute(state); }
   };
