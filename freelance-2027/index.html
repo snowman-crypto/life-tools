@@ -66,7 +66,7 @@ a{ color:inherit; text-decoration:none; }
 
 /* ---------- 상단바 ---------- */
 .topbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; padding:env(safe-area-inset-top) 2px 0; }
-.back{ display:inline-flex; align-items:center; gap:3px; min-height:40px; font-size:13.5px; font-weight:700; color:var(--sub); }
+.back{ display:inline-flex; align-items:center; gap:3px; min-height:44px; font-size:13.5px; font-weight:700; color:var(--sub); }
 .back b{ color:var(--ink); }
 .safe{ flex:none; font-size:11.5px; font-weight:800; color:var(--accent-strong); background:var(--accent-soft); padding:6px 10px; border-radius:999px; white-space:nowrap; letter-spacing:0; }
 
@@ -111,18 +111,18 @@ h1{ margin:5px 0 3px; font-size:22px; line-height:1.18; font-weight:800; letter-
 .chip:active{ transform:scale(.96); }
 .chip[aria-pressed="true"]{ background:var(--accent-soft); color:var(--accent-strong); font-weight:800; box-shadow:inset 0 0 0 1.5px var(--accent); }
 .chip.warn[aria-pressed="true"]{ background:var(--warn-soft); color:var(--warn-strong); box-shadow:inset 0 0 0 1.5px var(--warn); }
-.chip.small{ min-height:40px; padding:8px 12px; font-size:13.5px; border-radius:12px; }
+.chip.small{ min-height:44px; padding:8px 12px; font-size:13.5px; border-radius:12px; }
 .chip .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.45; flex:none; }
 
 /* ---------- 금액 입력 ---------- */
 .amt-row{ display:flex; align-items:center; gap:8px; height:52px; padding:0 14px; border-radius:16px; background:var(--ghost); box-shadow:inset 0 0 0 1.5px transparent; }
 .amt-row:focus-within{ background:#fff; box-shadow:inset 0 0 0 1.5px var(--accent); }
-.amt-row input{ flex:1; min-width:0; border:0; outline:none; background:transparent; text-align:right; font-size:20px; font-weight:800; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.amt-row input{ flex:1; min-width:0; height:44px; border:0; outline:none; background:transparent; text-align:right; font-size:20px; font-weight:800; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
 .amt-row input::placeholder{ color:#B0B8C1; font-weight:600; font-size:14px; }
 .amt-row .unit{ flex:none; font-size:15px; font-weight:700; color:var(--sub); }
 
 /* ---------- 스위치 ---------- */
-.switch{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:40px; font-size:13.5px; font-weight:700; color:#4E5968; cursor:pointer; }
+.switch{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:13.5px; font-weight:700; color:#4E5968; cursor:pointer; }
 .switch input{ position:absolute; opacity:0; width:0; height:0; }
 .track{ flex:none; position:relative; width:44px; height:26px; border-radius:999px; background:#D1D6DB; transition:background .15s; }
 .track::after{ content:""; position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:transform .15s; }
@@ -206,7 +206,7 @@ h1{ margin:5px 0 3px; font-size:22px; line-height:1.18; font-weight:800; letter-
 
 /* ---------- 4세대 실손 할증 전용 ---------- */
 .months{ display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
-.months .chip{ width:100%; min-height:42px; padding:0; font-size:13.5px; border-radius:12px; }
+.months .chip{ width:100%; min-height:44px; padding:0; font-size:13.5px; border-radius:12px; }
 .period{ margin-top:12px; padding:12px 14px; border-radius:16px; background:var(--ghost); font-size:12.5px; line-height:1.55; color:#4E5968; }
 .period .p-line{ display:flex; gap:8px; align-items:baseline; }
 .period .p-line + .p-line{ margin-top:3px; }
