@@ -128,6 +128,8 @@ button{ -webkit-tap-highlight-color: transparent; }
 /* ---------- hero ---------- */
 .hero{ padding:8px 0 2px; }
 .topline{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
+.back-home{ display:inline-flex; align-items:center; gap:3px; min-height:44px; font-size:.82rem; font-weight:700; color:var(--muted); text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.back-home:active{ opacity:.65; }
 .brand{ display:inline-flex; align-items:center; gap:8px; font-size:.8rem; font-weight:700; color:var(--muted); letter-spacing:.01em; }
 .brand::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--good); flex:0 0 auto; }
 .theme-btn{
@@ -168,7 +170,7 @@ button{ -webkit-tap-highlight-color: transparent; }
 .chip[aria-pressed="true"]{ background:var(--btn); color:var(--btn-ink); border-color:var(--btn); }
 .chip-custom{ border-style:dashed; }
 .chips-more{ margin-top:8px; }
-.chips-more summary{ display:flex; align-items:center; min-height:40px; padding:4px 2px; font-size:.82rem; font-weight:700; color:var(--a); cursor:pointer; }
+.chips-more summary{ display:flex; align-items:center; min-height:44px; padding:4px 2px; font-size:.82rem; font-weight:700; color:var(--a); cursor:pointer; }
 .chips-more[open] summary{ margin-bottom:8px; }
 .chips-hint{ margin:8px 0 0; font-size:.78rem; color:var(--muted); line-height:1.45; }
 .chips-hint strong{ color:var(--ink-2); }
@@ -517,6 +519,7 @@ details.more .tiny{ margin-top:8px; }
 
 <header class="hero">
   <div class="wrap">
+    <nav aria-label="상단"><a class="back-home" href="../">‹ 5초 계산기 모음</a></nav>
     <div class="topline">
       <span class="brand">뭉치로그 생활 계산기</span>
       <button type="button" id="theme-toggle" class="theme-btn" aria-label="화면 테마 바꾸기">테마 자동</button>
