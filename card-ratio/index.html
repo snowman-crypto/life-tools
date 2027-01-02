@@ -66,7 +66,7 @@ a{ color:inherit; text-decoration:none; }
 
 /* ---------- 상단바 ---------- */
 .topbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; height:44px; padding:0 2px; }
-.back{ display:inline-flex; align-items:center; gap:3px; min-height:40px; font-size:13.5px; font-weight:700; color:var(--sub); }
+.back{ display:inline-flex; align-items:center; gap:3px; min-height:44px; font-size:13.5px; font-weight:700; color:var(--sub); }
 .back b{ color:var(--ink); }
 .safe{ flex:none; font-size:11.5px; font-weight:800; color:var(--accent-strong); background:var(--accent-soft); padding:6px 10px; border-radius:999px; white-space:nowrap; letter-spacing:0; }
 
@@ -110,7 +110,7 @@ h1{ margin:5px 0 3px; font-size:22px; line-height:1.18; font-weight:800; letter-
 .chip:active{ transform:scale(.96); }
 .chip[aria-pressed="true"]{ background:var(--accent-soft); color:var(--accent-strong); font-weight:800; box-shadow:inset 0 0 0 1.5px var(--accent); }
 .chip.warn[aria-pressed="true"]{ background:var(--warn-soft); color:var(--warn-strong); box-shadow:inset 0 0 0 1.5px var(--warn); }
-.chip.small{ min-height:40px; padding:8px 12px; font-size:13.5px; border-radius:12px; }
+.chip.small{ min-height:44px; padding:8px 12px; font-size:13.5px; border-radius:12px; }
 .chip .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.45; flex:none; }
 
 /* ---------- 금액 입력 ---------- */
@@ -125,16 +125,16 @@ h1{ margin:5px 0 3px; font-size:22px; line-height:1.18; font-weight:800; letter-
 
 /* ---------- 스테퍼 ---------- */
 .stepper{ display:flex; align-items:center; gap:12px; }
-.step-btn{ width:42px; height:42px; border:0; border-radius:14px; background:var(--ghost); font-size:22px; font-weight:700; line-height:1; display:inline-flex; align-items:center; justify-content:center; color:var(--ink); }
+.step-btn{ width:44px; height:44px; border:0; border-radius:14px; background:var(--ghost); font-size:22px; font-weight:700; line-height:1; display:inline-flex; align-items:center; justify-content:center; color:var(--ink); }
 .step-btn:disabled{ opacity:.35; }
 .step-num{ min-width:44px; text-align:center; font-size:18px; font-weight:800; letter-spacing:-0.02em; }
 
 /* ---------- 이름 입력 ---------- */
-.name-input{ width:74px; border:0; outline:none; background:var(--ghost); border-radius:11px; padding:8px 8px; text-align:center; font-size:13.5px; font-weight:700; min-height:38px; }
+.name-input{ width:74px; border:0; outline:none; background:var(--ghost); border-radius:11px; padding:8px 8px; text-align:center; font-size:13.5px; font-weight:700; min-height:44px; }
 .name-input:focus{ background:#fff; box-shadow:inset 0 0 0 1.5px var(--accent); }
 
 /* ---------- 스위치 ---------- */
-.switch{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:40px; font-size:13.5px; font-weight:700; color:#4E5968; cursor:pointer; }
+.switch{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:13.5px; font-weight:700; color:#4E5968; cursor:pointer; }
 .switch input{ position:absolute; opacity:0; width:0; height:0; }
 .track{ flex:none; position:relative; width:44px; height:26px; border-radius:999px; background:#D1D6DB; transition:background .15s; }
 .track::after{ content:""; position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:transform .15s; }
@@ -320,7 +320,7 @@ details.next2027[open] summary::after{ transform:rotate(180deg); }
 <body class="t-blue">
 <div class="app">
   <nav class="topbar" aria-label="상단">
-    <a class="back" href="../5sec/">‹ <b>기발한 5초 판독기</b></a>
+    <a class="back" href="../">‹ <b>5초 계산기 모음</b></a>
     <span class="safe">서버 전송 0</span>
   </nav>
 
@@ -510,12 +510,12 @@ details.next2027[open] summary::after{ transform:rotate(180deg); }
     </div>
   </section>
 
-  <a class="next" href="../5sec/">
-    <span class="next-ico" aria-hidden="true">⚡</span>
+  <a class="next" href="../cartax-2027/">
+    <span class="next-ico" aria-hidden="true">🚗</span>
     <span class="next-txt">
       <span class="next-kicker">다음엔 이거 어때요?</span>
-      <span class="next-title">기발한 5초 판독기 모음</span>
-      <span class="next-desc">경조사 봉투, 연차 vs 수당, N빵까지 5초 만에 판독.</span>
+      <span class="next-title">자동차세 1월 연납 계산기</span>
+      <span class="next-desc">1월에 내면 아끼는 돈, 배기량과 차령만 넣으면 5초면 끝나요.</span>
     </span>
     <span class="next-arrow" aria-hidden="true">›</span>
   </a>
