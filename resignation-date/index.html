@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <title>퇴사일 손익 비교 계산기</title>
-<meta name="description" content="입사일, 두 후보 퇴사일, 월급을 넣으면 퇴직금, 퇴직소득세, 연차수당, 추가 근무 급여, 실업급여 하한까지 항목별로 세전과 세후 차이를 계산합니다.">
+<meta name="description" content="입사일, 두 후보 퇴사일, 월급을 넣으면 퇴직금, 퇴직소득세, 연차수당, 추가 근무 급여, 실업급여까지 항목별로 세전과 세후 차이를 계산합니다.">
 <style>
 /* ============================================================
    포핑거 생활 계산기 퇴사일 손익 비교 계산기
@@ -117,6 +117,8 @@ button{ -webkit-tap-highlight-color: transparent; }
 /* ---------- hero ---------- */
 .hero{ padding:10px 0 2px; }
 .topline{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
+.back-home{ display:inline-flex; align-items:center; gap:3px; min-height:44px; font-size:.82rem; font-weight:700; color:var(--muted); text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.back-home:active{ opacity:.65; }
 .brand{ display:inline-flex; align-items:center; gap:8px; font-size:.82rem; font-weight:700; color:var(--muted); letter-spacing:.01em; }
 .brand::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--a); flex:0 0 auto; }
 .hero-card{ display:flex; align-items:center; gap:12px; margin-top:8px; padding:16px 14px 16px 18px; border-radius:26px; background:linear-gradient(140deg, var(--hero-a), var(--hero-b)); border:1px solid var(--hero-line); }
@@ -419,6 +421,7 @@ details.more .check-item.checked{ background:var(--good-bg); }
 
 <header class="hero">
   <div class="wrap">
+    <nav aria-label="상단"><a class="back-home" href="../">‹ 5초 계산기 모음</a></nav>
     <div class="topline">
       <span class="brand">포핑거 생활 계산기</span>
       <button type="button" id="theme-toggle" class="theme-btn" aria-label="화면 테마 바꾸기">테마 자동</button>
@@ -645,7 +648,7 @@ details.more .check-item.checked{ background:var(--good-bg); }
 
           <div class="cmp-row" id="row-unemp">
             <div class="cmp-head">
-              <h3>⑥ 실업급여 하한 차이</h3>
+              <h3>⑥ 실업급여 차이</h3>
               <span class="cmp-delta muted" id="delta-unemp">—</span>
             </div>
             <div class="cmp-bar-track"><div class="cmp-bar-fill" id="bar-unemp"></div></div>
@@ -693,12 +696,12 @@ details.more .check-item.checked{ background:var(--good-bg); }
     <details class="more" id="assume-details">
       <summary>가정과 주의 사항 자세히 보기</summary>
       <div class="more-body">
-        <p class="tiny"><strong>기준일 2026-12-22.</strong> 실제 금액은 회사 취업규칙, 임금 구성(비과세 수당, 고정수당), 상여 지급 시기, 고용센터 판단에 따라 달라질 수 있어요. 이 계산기는 법적 효력이 없는 참고용 추정치예요.</p>
+        <p class="tiny"><strong>기준일 2027-01-01.</strong> 실제 금액은 회사 취업규칙, 임금 구성(비과세 수당, 고정수당), 상여 지급 시기, 고용센터 판단에 따라 달라질 수 있어요. 이 계산기는 법적 효력이 없는 참고용 추정치예요.</p>
         <p class="tiny"><strong>퇴직금</strong> 1일 평균임금은 (월 과세급여 × 3 + 연간 상여금 × 3/12) ÷ 퇴사일 직전 3개월 달력 일수로 어림했어요. 평균임금이 통상임금(월급 ÷ 209시간 × 8시간)보다 낮으면 통상임금을 적용해요(근로기준법 제2조, 근로기준법 시행령 제2조). 재직 1년 미만은 퇴직금이 없어요.</p>
         <p class="tiny"><strong>퇴직소득세</strong> 국세청 방식(근속연수공제, 환산급여, 환산급여공제, 기본세율, 근속연수 나누기)으로 계산하고 지방소득세 10%를 더했어요. 근속연수는 1년 미만 기간이 있으면 1년으로 올림해 계산해요(소득세법 제48조).</p>
         <p class="tiny"><strong>연차수당</strong> 회계연도 1월 1일 기준이면 1월 1일 재직으로 그해 연차(근로기준법 제60조, 3년 이상 2년마다 1일 가산, 최대 25일)가 새로 발생한다고 가정했어요. 입사일 기준이면 입사기념일 다음 날에 발생해요. 1일 연차수당은 통상임금(월급 ÷ 209시간 × 8시간) 기준이고, 입력한 미사용 연차는 두 후보 모두 정산된다고 봤어요. 회사가 퇴사 시 입사일 기준으로 재정산하거나 연초 연차를 회수하는 취업규칙이면 달라질 수 있어요.</p>
-        <p class="tiny"><strong>추가 근무 급여</strong> 두 후보 퇴사일 사이의 달력 일수를 그 달 일수로 나눈 단순 일할 추정치예요. 세후 계산에는 4대보험(국민연금 5%, 건강보험 3.595%, 장기요양 건보료의 13.9%, 고용보험 0.9%)과 연봉 기준 추정 한계세율을 적용했어요. 장기요양 13.9%는 의결됐고 시행령 개정 전, 고용보험 1.0% 인상안은 반영하지 않았어요.</p>
-        <p class="tiny"><strong>실업급여</strong> 이직일(마지막 근무일) 기준 최저임금으로 정해요. 2026년 이직 하한은 1일 66,048원(최저임금 10,320원), 2027년 이직 하한은 1일 68,480원(최저임금 10,700원)이고 2027년 상한은 미고시예요. 현행 시행령(상한 68,100원)을 유지하면 2027년에는 하한이 상한보다 커서 하한이 적용돼요. 비자발적 퇴사이고 피보험 단위기간 180일(재직일수의 약 6/7로 어림) 이상일 때만 계산에 넣었어요. 소정급여일수는 50세 미만 표 기준이고, 50세 이상은 30일에서 60일 더 받아요.</p>
+        <p class="tiny"><strong>추가 근무 급여</strong> 두 후보 퇴사일 사이의 달력 일수를 그 달 일수로 나눈 단순 일할 추정치예요. 세후 계산에는 4대보험(국민연금 2026년 4.75% → 2027년 5.0%, 건강보험 3.595%, 장기요양 건보료의 13.14% → 13.9%, 고용보험 0.9% → 1.0%)과 연봉 기준 추정 한계세율을 적용했어요. 장기요양(대통령령 제37003호)과 고용보험(대통령령 제37053호) 인상은 2027-01-01 시행이라 2027년 이직분부터 반영했어요.</p>
+        <p class="tiny"><strong>실업급여</strong> 이직일(마지막 근무일) 기준 최저임금으로 정해요. 2026년 이직은 하한 1일 66,048원(최저임금 10,320원), 상한 68,100원이고, 2027년 이직은 하한 68,480원, 상한 70,568원(최저임금 10,700원, 고용보험법 시행령 대통령령 제37052호로 기초일액 상한을 최저임금 × 8시간 × 1.374배로 연동)이에요. 2026-12-31까지 이직은 같은 시행령 부칙 제2조에 따라 종전 기준(66,048~68,100원)이 적용돼요. 비자발적 퇴사이고 피보험 단위기간 180일(재직일수의 약 6/7로 어림) 이상일 때만 계산에 넣었어요. 소정급여일수는 50세 미만 표 기준이고, 50세 이상은 30일에서 60일 더 받아요.</p>
         <p class="tiny"><strong>건강보험과 연말정산</strong> 1월 건강보험료는 소득, 재산, 세대 기준인 지역가입자 보험료와 피부양자 가능성에 따라 달라 합계에 넣지 않았어요. 12월 퇴사는 12월 급여 지급 시 연말정산이 끝나 간소화 자료를 쓰지 못하고, 놓친 공제는 이듬해 5월 종합소득세 신고로 되살려요. 1월 퇴사는 다음 해 2월분 급여 지급 시 정산해 간소화 자료를 반영할 수 있어요. 건강보험료는 매월 1일 기준 자격으로 부과돼서, 새 직장에 1일 입사하면 그 달부터 직장 보험료, 2일 이후 입사하면 그 달은 지역 보험료로 부과돼요.</p>
       </div>
     </details>
@@ -749,7 +752,7 @@ details.more .check-item.checked{ background:var(--good-bg); }
       <button type="button" class="result-bar-btn" id="rb-jump">상세 보기</button>
     </div>
   </div>
-  <footer class="disclosure" id="notice-line" role="note">기준일 2026-12-22. 고용센터 심사와 취업규칙에 따라 달라질 수 있어요. 참고용 추정치이며 2027년 상한 68,100원은 미고시예요.</footer>
+  <footer class="disclosure" id="notice-line" role="note">기준일 2027-01-01. 고용센터 심사와 취업규칙에 따라 달라질 수 있어요. 참고용 추정치이며 고용보험법 시행령 대통령령 제37052호(2027-01-01 시행)를 반영했어요.</footer>
 </div>
 
 <noscript>
@@ -841,7 +844,7 @@ details.more .check-item.checked{ background:var(--good-bg); }
     return y <= 2026 ? 2026 : 2027;
   }
 
-  /* ---------- 제도 기준 (2026-12-22 확인) ---------- */
+  /* ---------- 제도 기준 (2027-01-01 확인) ---------- */
   var RULES = {
     2026: {
       year: 2026,
@@ -861,13 +864,13 @@ details.more .check-item.checked{ background:var(--good-bg); }
       year: 2027,
       minWage: 10700,
       floor8: 68480,
-      cap: 68100,
-      draftCap: 70568,
+      cap: 70568,
+      draftCap: null,
       npEmployee: 0.05,
       npTotal: 0.10,
       hiEmployee: 0.03595,
       ltcRate: 0.1390,
-      eiEmployee: 0.009,
+      eiEmployee: 0.010,
       pensionCap: 6590000,
       pensionFloor: 410000
     }
@@ -1591,7 +1594,7 @@ details.more .check-item.checked{ background:var(--good-bg); }
       subUnemp.push('이직일(마지막 근무일) 기준: A는 ' + ua.year + '년 이직으로 1일 ' + Core.formatWon(ua.daily) + ', B는 ' + ub.year + '년 이직으로 1일 ' + Core.formatWon(ub.daily) + '.');
       subUnemp.push('차이 ' + Core.formatWon(ub.daily - ua.daily) + ' × 소정급여일수 ' + ub.payableDays + '일(50세 미만 기준, 피보험기간 어림) = ' + Core.formatWon(d.gross.unemp) + ' (비과세)');
       if (ub.year === 2027) {
-        subUnemp.push('2027년 상한 68,100원은 미고시예요. 상한 103% 연동 개정안(70,568원)이 확정되면 B는 1일 ' + Core.formatWon(ub.draftDaily) + '이 돼요.');
+        subUnemp.push('2027년 상한 70,568원은 고용보험법 시행령 제68조 제1항(대통령령 제37052호, 2027-01-01 시행)에 따른 기초일액 상한 117,614원 × 60%예요.');
       }
     }
     $('#sub-unemp').innerHTML = subUnemp.map(function (t) { return '<span class="line">' + t + '</span>'; }).join('');
@@ -1646,7 +1649,7 @@ details.more .check-item.checked{ background:var(--good-bg); }
     push('연차수당: 미사용 ' + Core.formatQty(rb.leave.days) + '일 (입력 ' + Core.formatQty(inp.unusedLeave) + '일 + 새 발생 ' + Core.formatQty(res.leaveGrant.newDays) + '일) × ' + Core.formatInt(res.ordinaryDaily) + '원 = ' + Core.formatWon(rb.leave.pay) + ' → 세후 ' + Core.formatWon(rb.leave.net.net));
     push('<strong>실업급여 (비자발적, 8시간 기준)</strong>');
     push('A: 이직일 ' + ra.quit + ' (' + ra.unemployment.year + '년) → 기초일액 ' + Core.formatInt(ra.unemployment.baseDaily) + '원 × 60% = ' + Core.formatInt(ra.unemployment.sixty) + '원 → 하한 ' + Core.formatWon(ra.unemployment.floor8) + ', 상한 ' + Core.formatWon(ra.unemployment.cap) + ' → 1일 ' + Core.formatWon(ra.unemployment.daily));
-    push('B: 이직일 ' + rb.quit + ' (' + rb.unemployment.year + '년) → 기초일액 ' + Core.formatInt(rb.unemployment.baseDaily) + '원 × 60% = ' + Core.formatInt(rb.unemployment.sixty) + '원 → 하한 ' + Core.formatWon(rb.unemployment.floor8) + ', 상한 ' + Core.formatWon(rb.unemployment.cap) + ' (현행 시행령) → 1일 ' + Core.formatWon(rb.unemployment.daily));
+    push('B: 이직일 ' + rb.quit + ' (' + rb.unemployment.year + '년) → 기초일액 ' + Core.formatInt(rb.unemployment.baseDaily) + '원 × 60% = ' + Core.formatInt(rb.unemployment.sixty) + '원 → 하한 ' + Core.formatWon(rb.unemployment.floor8) + ', 상한 ' + Core.formatWon(rb.unemployment.cap) + ' → 1일 ' + Core.formatWon(rb.unemployment.daily));
     if (ra.unemployment.eligible && rb.unemployment.eligible) {
       push('실업급여 차이: (' + Core.formatInt(rb.unemployment.daily) + ' − ' + Core.formatInt(ra.unemployment.daily) + ') × ' + rb.unemployment.payableDays + '일 = ' + Core.formatWon(d.gross.unemp));
     } else {
@@ -1664,13 +1667,13 @@ details.more .check-item.checked{ background:var(--good-bg); }
     if (!res.ok) { box.innerHTML = ''; return; }
     var pills = [];
     function add(text, level) { pills.push({ text: text, level: level || '' }); }
-    add('기준일 2026-12-22', '');
+    add('기준일 2027-01-01', '');
     if (res.a.severance.usedOrdinary || res.b.severance.usedOrdinary) add('통상임금 하한 적용 (평균임금 < 통상임금)', 'ok');
     if (res.diff.taxYearsChanged) add('근속연수 올림 ' + res.a.tenure.taxYears + '년 → ' + res.b.tenure.taxYears + '년', 'ok');
     if (res.leaveGrant.newDays > 0) add((res.leaveGrant.basis === 'fiscal' ? '1월 1일 재직으로 ' : '입사기념일 경과로 ') + '연차 ' + Core.formatQty(res.leaveGrant.newDays) + '일 신규 발생 가정', 'ok');
     if (!res.a.severance.eligible || !res.b.severance.eligible) add('1년 미만 재직: 퇴직금 0원', 'warn');
     if (res.inputs.reason === 'voluntary') add('자발적 퇴사: 실업급여 미반영', 'warn');
-    if (res.b.unemployment.year === 2027) add('2027 상한 68,100원은 미고시', 'warn');
+    if (res.b.unemployment.year === 2027) add('2027 상한 70,568원 (대통령령 제37052호)', 'ok');
     res.warnings.forEach(function (w) { add(w.text, 'warn'); });
     box.innerHTML = pills.map(function (p) {
       return '<span class="pill' + (p.level ? ' ' + p.level : '') + '">' + p.text + '</span>';
@@ -1687,7 +1690,7 @@ details.more .check-item.checked{ background:var(--good-bg); }
     else if (net < 0) head = '세후 기준 후보 A가 ' + Core.formatWon(-net) + ' 유리';
     else head = '세후 기준 두 후보 차이 없음';
     el.textContent = '후보 A ' + res.a.quit + ' 퇴사 vs 후보 B ' + res.b.quit + ' 퇴사: ' + head +
-      ' (추가 근무 ' + days + '일, 세전 차이 ' + Core.formatSignedWon(gross) + '). 기준일 2026-12-22, 회사 취업규칙과 고용센터 판단에 따라 달라질 수 있어요.';
+      ' (추가 근무 ' + days + '일, 세전 차이 ' + Core.formatSignedWon(gross) + '). 기준일 2027-01-01, 회사 취업규칙과 고용센터 판단에 따라 달라질 수 있어요.';
   }
 
   /* ---------- 하단 고정 결과바 ---------- */
